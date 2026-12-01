@@ -1,0 +1,30 @@
+{
+  "name": "webamp",
+  "version": "1.0.0",
+  "private": true,
+  "scripts": {
+    "dev": "next dev",
+    "build": "next build",
+    "start": "next start",
+    "lint": "tsc --noEmit",
+    "audit:site": "node scripts/audit-site.cjs http://localhost:3000",
+    "export:builder": "node scripts/builder-export/extract.cjs http://localhost:3000 && node scripts/builder-export/build.mjs"
+  },
+  "dependencies": {
+    "geist": "^1.5.1",
+    "lucide-react": "^1.83.0",
+    "next": "^15.5.29",
+    "react": "^19.1.1",
+    "react-dom": "^19.1.1"
+  },
+  "devDependencies": {
+    "@tailwindcss/cli": "^4.3.5",
+    "@tailwindcss/postcss": "^4.3.5",
+    "@types/node": "^22.20.7",
+    "@types/react": "^19.3.3",
+    "@types/react-dom": "^19.3.0",
+    "postcss": "^8.5.34",
+    "tailwindcss": "^4.3.5",
+    "typescript": "^5.9.3"
+  }
+}
