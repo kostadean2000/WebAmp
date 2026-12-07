@@ -18,7 +18,7 @@
      * and NOTHING is sent — it never pretends a lead was received.
      */
     formEndpoint: "",
-    /** Optional scheduling link (Calendly, Cal.com…). If set, "Book a Strategy Call" buttons open it. */
+    /** Optional scheduling link (Calendly, Cal.com…). If set, "Book a Consultation" buttons open it. */
     bookingUrl: "",
   };
   /* ═════════════════════════════════════════════════════════════════════════ */
@@ -90,9 +90,9 @@
     if (history.replaceState) history.replaceState(null, "", href);
   });
 
-  /* ── Booking link on the "Book a Strategy Call" buttons ── */
+  /* ── Booking link on the "Book a Consultation" buttons ── */
   if (CONFIG.bookingUrl) {
-    $$('a[data-intent="strategy-call"]').forEach(function (a) {
+    $$('a[data-intent="consultation"]').forEach(function (a) {
       a.setAttribute("href", CONFIG.bookingUrl);
       a.setAttribute("target", "_blank");
       a.setAttribute("rel", "noopener noreferrer");

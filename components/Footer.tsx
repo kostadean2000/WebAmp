@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { Mail, MapPin, Phone } from "lucide-react";
+import { Clock, Mail, MapPin, Phone } from "lucide-react";
 import { site, services, nav, cta } from "@/lib/site";
 import { LogoStacked } from "@/components/ui/Logo";
 import { Button } from "@/components/ui/Button";
@@ -17,10 +17,10 @@ export function Footer() {
           <div className="lg:col-span-4">
             <LogoStacked className="w-36" />
             <p className="mt-6 max-w-sm text-sm leading-relaxed text-fg-muted">
-              WebAmp builds and manages complete digital growth systems — websites, automation, CRM, SEO and reviews — for small and
-              medium-sized businesses.
+              WebAmp helps local businesses attract more customers, capture more leads and automate the busywork with modern websites,
+              CRM, AI automation, booking and review systems.
             </p>
-            <Button href={cta.strategyCall} size="sm" className="mt-6">
+            <Button href={cta.consultation} size="sm" className="mt-6">
               Book a free consultation
             </Button>
           </div>
@@ -41,7 +41,7 @@ export function Footer() {
           <nav aria-label="Company" className="lg:col-span-2">
             <h2 className="text-sm font-semibold text-fg">Company</h2>
             <ul className="mt-4 space-y-2.5 text-sm">
-              {[nav[0], { label: "Solutions", href: "/solutions" }, ...nav.slice(1)].map((n) => (
+              {nav.map((n) => (
                 <li key={n.href}>
                   <Link href={n.href} className="text-fg-muted transition-colors hover:text-fg">
                     {n.label}
@@ -61,6 +61,10 @@ export function Footer() {
               <li className="flex items-center gap-2.5">
                 <Phone aria-hidden className="size-4 text-fg-subtle" />
                 {site.contact.phone}
+              </li>
+              <li className="flex items-center gap-2.5">
+                <Clock aria-hidden className="size-4 text-fg-subtle" />
+                {site.contact.hours}
               </li>
               <li className="flex items-center gap-2.5">
                 <MapPin aria-hidden className="size-4 text-fg-subtle" />

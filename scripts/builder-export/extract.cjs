@@ -19,8 +19,8 @@ fs.mkdirSync(OUT, { recursive: true });
 const PAGES = [
   { key: "home", path: "/" },
   { key: "services", path: "/services" },
-  { key: "pricing", path: "/pricing" },
   { key: "about", path: "/about" },
+  { key: "pricing", path: "/pricing" },
   { key: "contact", path: "/contact" },
 ];
 
@@ -98,42 +98,33 @@ function transformPage() {
   const browser = await chromium.launch();
   const page = await browser.newPage({ viewport: { width: 1440, height: 900 } });
 
-  /* ── Pages ── */
+  /* ── Pages, plus each page's own stage-tab data ── */
+  const steps = {};
   for (const p of PAGES) {
     await page.goto(BASE + p.path, { waitUntil: "networkidle" });
     if (p.key === "contact") await page.waitForSelector("#contact form");
     const html = await page.evaluate(transformPage);
     fs.writeFileSync(path.join(OUT, `${p.key}.html`), html);
-    console.log(`  ${p.key.padEnd(9)} ${(html.length / 1024).toFixed(0)} KB`);
+    const n = await page.locator("[data-wa-step]").count();
+    if (n) {
+      steps[p.key] = [];
+      for (let i = 0; i < n; i++) {
+        await page.click(`[data-wa-step="${i}"]`);
+        steps[p.key].push(
+          await page.evaluate(() => ({
+            n: document.querySelector('[data-wa="step-n"]').textContent,
+            title: document.querySelector('[data-wa="step-title"]').textContent,
+            summary: document.querySelector('[data-wa="step-summary"]').textContent,
+            details: [...document.querySelectorAll('[data-wa="step-details"] li')].map((li) => li.textContent.trim()),
+          })),
+        );
+      }
+    }
+    console.log(`  ${p.key.padEnd(9)} ${(html.length / 1024).toFixed(0)} KB${n ? ` · ${n} stages` : ""}`);
   }
 
-  /* ── Interactive data, read from the real components ── */
-  await page.goto(BASE + "/services", { waitUntil: "networkidle" });
-  const steps = [];
-  for (let i = 0; i < 5; i++) {
-    await page.click(`[data-wa-step="${i}"]`);
-    steps.push(
-      await page.evaluate(() => ({
-        n: document.querySelector('[data-wa="step-n"]').textContent,
-        title: document.querySelector('[data-wa="step-title"]').textContent,
-        summary: document.querySelector('[data-wa="step-summary"]').textContent,
-        details: [...document.querySelectorAll('[data-wa="step-details"] li')].map((li) => li.textContent.trim()),
-      })),
-    );
-  }
+  /* ── Mobile menu icons ── */
   await page.goto(BASE + "/", { waitUntil: "networkidle" });
-  const eco = [];
-  const ecoCount = await page.locator("button.group[data-wa-eco]").count();
-  for (let i = 0; i < ecoCount; i++) {
-    await page.click(`button.group[data-wa-eco="${i}"]`);
-    eco.push(
-      await page.evaluate(() => ({
-        title: document.querySelector('[data-wa="eco-title"]').textContent,
-        text: document.querySelector('[data-wa="eco-text"]').textContent,
-      })),
-    );
-  }
-
   const menuIcons = await page.evaluate(() => document.querySelector("[aria-controls=mobile-menu]").innerHTML);
   await page.setViewportSize({ width: 390, height: 844 });
   await page.click("[aria-controls=mobile-menu]");
@@ -141,7 +132,7 @@ function transformPage() {
   await page.click("[aria-controls=mobile-menu]");
   await page.setViewportSize({ width: 1440, height: 900 });
 
-  /* ── Form state markup ── */
+  /* ── Form state markup, captured from the real Contact form ── */
   await page.goto(BASE + "/contact", { waitUntil: "networkidle" });
   await page.waitForSelector("#contact form");
   await page.click("form button[type=submit]");
@@ -149,6 +140,10 @@ function transformPage() {
   await page.fill("#name", "Jordan Example");
   await page.fill("#business", "Example Co");
   await page.fill("#email", "jordan@example.com");
+  await page.fill("#phone", "555-123-4567");
+  await page.selectOption("#industry", "HVAC");
+  await page.locator('#contact label:has-text("Not sure yet")').click();
+  await page.fill("#message", "Example message for capturing markup.");
   await page.check("input[name=consent]");
   await page.route("**/api/contact", (r) =>
     r.fulfill({ status: 503, contentType: "application/json", body: JSON.stringify({ ok: false, message: "__MESSAGE__" }) }),
@@ -166,8 +161,8 @@ function transformPage() {
 
   fs.writeFileSync(
     path.join(OUT, "data.json"),
-    JSON.stringify({ pages: PAGES, steps, eco, menuIcons, closeIcon, fieldError, serverError, success, submitBusy }, null, 2),
+    JSON.stringify({ pages: PAGES, steps, menuIcons, closeIcon, fieldError, serverError, success, submitBusy }, null, 2),
   );
-  console.log(`data: ${steps.length} steps, ${eco.length} ecosystem nodes`);
+  console.log(`data: stage tabs on ${Object.keys(steps).join(", ") || "no pages"}`);
   await browser.close();
 })();

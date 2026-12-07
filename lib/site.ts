@@ -1,17 +1,15 @@
 /**
  * ────────────────────────────────────────────────────────────────────────────
- *  WebAmp — central site configuration
+ *  WebAmp — central site configuration and copy
  *
- *  Everything a non-developer is likely to edit lives here: contact details,
- *  social links, pricing, and policy answers. Anything wrapped in [brackets]
- *  or flagged `placeholder: true` is a PLACEHOLDER that must be replaced
- *  with real information before launch.
+ *  Contact details, social links, services, pricing and FAQ answers live here.
+ *  Anything wrapped in [brackets] is a PLACEHOLDER to replace before launch.
  * ────────────────────────────────────────────────────────────────────────────
  */
 
 export const siteUrl = (process.env.NEXT_PUBLIC_SITE_URL || "http://localhost:3000").replace(/\/$/, "");
 
-/** External scheduling link (Calendly / Cal.com…). Empty → CTAs route to /contact. */
+/** External scheduling link (Calendly / Cal.com…). Empty → consultation buttons go to /contact. */
 export const bookingUrl = process.env.NEXT_PUBLIC_BOOKING_URL || "";
 
 /** Client portal / login URL. Empty → the "Client login" link is hidden. */
@@ -20,15 +18,14 @@ export const portalUrl = process.env.NEXT_PUBLIC_PORTAL_URL || "";
 export const site = {
   name: "WebAmp",
   legalName: "[WebAmp legal entity name]",
-  tagline: "Your website shouldn't just look good. It should grow your business.",
   description:
-    "WebAmp builds and runs complete digital growth systems for small businesses: high-converting websites, AI-assisted lead response, CRM, local SEO and review automation — on one monthly plan.",
+    "WebAmp helps HVAC, plumbing, roofing, pest control, med spa, dental and other local businesses grow with modern websites, CRM and lead capture, AI automation, appointment booking and review management.",
   /** PLACEHOLDERS — replace before launch */
   contact: {
     email: "hello@[your-domain].com",
     phone: "[(000) 000-0000]",
     location: "[City, State]",
-    hours: "[Mon–Fri, 9am–6pm]",
+    hours: "[Mon–Fri, 9:00 am – 5:00 pm]",
   },
   /** Leave href empty to hide a social link. */
   socials: [
@@ -37,43 +34,41 @@ export const site = {
     { label: "Facebook", href: "" },
     { label: "X", href: "" },
   ],
-  /** Typical first-reply time shown near the form. Placeholder until you commit to one. */
+  /** Typical first-reply time shown after a form submission. Placeholder until you commit to one. */
   responseTime: "[within 1 business day]",
 };
 
+/** The five main pages, in navigation order. */
 export const nav = [
   { label: "Home", href: "/" },
   { label: "Services", href: "/services" },
-  { label: "Pricing", href: "/pricing" },
   { label: "About", href: "/about" },
+  { label: "Pricing", href: "/pricing" },
   { label: "Contact", href: "/contact" },
 ];
 
-/** Routes used by the main calls-to-action. */
+/** Routes used by the calls-to-action. */
 export const cta = {
-  strategyCall: bookingUrl || "/contact?intent=strategy-call",
-  audit: "/contact?intent=website-audit",
-  assessment: "/contact?intent=growth-assessment",
+  consultation: bookingUrl || "/contact?intent=consultation",
   contact: "/contact",
+  services: "/services",
+  pricing: "/pricing",
 };
 
 /* ────────────────────────────── Services ────────────────────────────── */
 
-export type ServiceSlug =
-  | "websites"
-  | "automation"
-  | "leads-crm"
-  | "seo"
-  | "marketing"
-  | "reputation"
-  | "analytics";
+export type ServiceSlug = "websites" | "ai-automation" | "leads-crm" | "booking" | "reputation" | "seo";
 
 export interface Service {
   slug: ServiceSlug;
   title: string;
+  /** Short name used on chips and form options. */
   short: string;
-  problem: string;
-  outcome: string;
+  summary: string;
+  what: string;
+  why: string;
+  how: string;
+  benefits: string[];
   features: string[];
 }
 
@@ -81,310 +76,257 @@ export const services: Service[] = [
   {
     slug: "websites",
     title: "Website Design & Development",
-    short: "Fast, mobile-first websites engineered to turn visitors into calls, bookings and quote requests.",
-    problem: "Most small-business sites look fine but leak customers: slow pages, buried phone numbers, no clear next step.",
-    outcome: "A site that loads fast, ranks, and makes it effortless for a visitor to become a lead — and we keep it updated for you.",
-    features: [
-      "Custom design — no recycled templates",
-      "Conversion-focused landing pages",
-      "Mobile-first, responsive builds",
-      "Performance & Core Web Vitals tuning",
-      "Hosting, security & maintenance",
-      "Ongoing content updates and support",
-    ],
+    short: "Website Design",
+    summary: "Fast, mobile-first websites built to turn visitors into calls, quote requests and bookings.",
+    what: "We design and build a professional website around your services, your service area and the one action you want visitors to take.",
+    why: "Most customers check your website before they call. A slow, dated or confusing site sends them to the next company in the search results.",
+    how: "We plan the pages with you, write conversion-focused layouts, connect every form to your CRM, and then host and maintain the site for you.",
+    benefits: ["More visitors become inquiries", "A site that works on every phone", "No more chasing a web developer for updates"],
+    features: ["Professional business websites", "Mobile-responsive design", "Landing pages", "Lead capture forms", "Conversion-focused layouts", "Website maintenance"],
   },
   {
-    slug: "automation",
-    title: "AI & Business Automation",
-    short: "Respond to every lead in seconds and let software handle the follow-ups, reminders and busywork.",
-    problem: "Leads go cold while you're on a job. Admin tasks eat evenings. The same questions get answered again and again.",
-    outcome: "An AI assistant and automated workflows that answer, qualify, book and remind — so nothing slips while you work.",
-    features: [
-      "AI chat assistant trained on your business",
-      "Automated appointment booking",
-      "Instant replies & follow-up sequences",
-      "Lead qualification questions",
-      "Team & customer notifications",
-      "Workflow and process automation",
-    ],
+    slug: "ai-automation",
+    title: "AI Automation & AI Receptionists",
+    short: "AI Automation",
+    summary: "Answer, qualify and follow up with every inquiry automatically, even after hours.",
+    what: "AI chat, an AI receptionist and automated replies respond to calls, texts and website inquiries the moment they come in.",
+    why: "Leads go cold fast. When the phone rings during a job or after hours, the business that answers first usually wins the work.",
+    how: "We train the assistant on your services, pricing guidelines and FAQs, set clear hand-off rules to your team, and connect everything to your CRM.",
+    benefits: ["Faster response to every lead", "Fewer missed calls turning into lost jobs", "Less time spent answering the same questions"],
+    features: ["AI-powered customer communication", "Automated responses to inquiries", "AI website chat", "AI receptionist solutions", "Missed-call text-back", "Automated customer follow-up"],
   },
   {
     slug: "leads-crm",
-    title: "Lead Generation & CRM",
-    short: "Capture every inquiry in one place and see exactly where each opportunity stands.",
-    problem: "Leads are scattered across voicemail, email, DMs and sticky notes — and some never get a call back.",
-    outcome: "One pipeline for every lead, with automatic follow-ups so prospects move forward without you chasing them.",
-    features: [
-      "High-converting lead capture forms",
-      "CRM setup and integration",
-      "Visual sales pipelines",
-      "Automated follow-up & nurturing",
-      "Lead source tracking",
-      "Customer history in one place",
-    ],
+    title: "Lead Generation & CRM Systems",
+    short: "Lead Gen & CRM",
+    summary: "Capture every lead in one place and always know who needs a follow-up.",
+    what: "A CRM and lead capture system that collects calls, forms and messages into one organized sales pipeline.",
+    why: "When leads live in voicemail, email, sticky notes and DMs, some never get called back. Each one that slips is revenue you already paid to attract.",
+    how: "We set up your CRM, design pipeline stages that match how you sell, connect your lead sources and build automated nurturing sequences.",
+    benefits: ["Every lead tracked from first contact to closed job", "A clear view of your sales pipeline", "Consistent follow-up without extra effort"],
+    features: ["Lead capture systems", "CRM implementation", "Customer pipeline management", "Lead tracking", "Automated lead nurturing", "Sales pipeline organization"],
   },
   {
-    slug: "seo",
-    title: "Search Engine Optimization",
-    short: "Show up when nearby customers search for what you do — on Google Search and Maps.",
-    problem: "If customers can't find you on page one or in the map pack, they call your competitor instead.",
-    outcome: "A technically sound, locally optimized presence that earns more organic traffic month over month.",
-    features: [
-      "Local SEO & map pack visibility",
-      "Google Business Profile optimization",
-      "On-page & technical SEO",
-      "Keyword and content strategy",
-      "Site speed & structure improvements",
-      "Monthly ranking & traffic reviews",
-    ],
-  },
-  {
-    slug: "marketing",
-    title: "Digital Marketing & Growth",
-    short: "Funnels, email campaigns and retention programs that turn one-time buyers into repeat customers.",
-    problem: "Marketing happens in bursts — when you have time — so results are unpredictable.",
-    outcome: "Always-on campaigns that bring past customers back and move new prospects toward a purchase.",
-    features: [
-      "Marketing funnels & landing pages",
-      "Email marketing campaigns",
-      "Campaign automation",
-      "Customer retention & win-back",
-      "Conversion rate optimization",
-      "Quarterly growth strategy",
-    ],
+    slug: "booking",
+    title: "Appointment Booking & Follow-Up",
+    short: "Booking & Follow-Up",
+    summary: "Let customers book online, then remind and follow up with them automatically.",
+    what: "Online scheduling with automated reminders, confirmations and follow-up messages by email and text.",
+    why: "Phone tag slows down bookings, and no-shows waste your team's time. Automated reminders and follow-ups fix both.",
+    how: "We connect online booking to your calendar and CRM, then set up reminder, confirmation, no-show and follow-up sequences that sound like you.",
+    benefits: ["More booked appointments", "Fewer no-shows", "Customers stay informed without extra calls"],
+    features: ["Online appointment scheduling", "Automated appointment reminders", "Customer follow-up", "Missed appointment follow-up", "Automated email and SMS communication"],
   },
   {
     slug: "reputation",
-    title: "Reputation & Reviews",
-    short: "Ask every happy customer for a review automatically — and catch unhappy ones before they post.",
-    problem: "Great service doesn't turn into reviews unless someone asks. Most businesses forget to.",
-    outcome: "A steady, authentic stream of reviews and feedback that builds trust before a customer ever calls.",
-    features: [
-      "Automated review requests",
-      "Review monitoring & alerts",
-      "Reply templates and workflows",
-      "Private feedback collection",
-      "Reputation growth strategy",
-    ],
+    title: "Reputation & Review Management",
+    short: "Review Management",
+    summary: "Ask every happy customer for a review and catch concerns before they go public.",
+    what: "Automated review requests and feedback workflows that run after every completed job or visit.",
+    why: "Most people read reviews before choosing a local business. Great service doesn't turn into reviews unless someone asks.",
+    how: "We set up review requests that send at the right moment, route unhappy feedback to you privately, and monitor new reviews so you can respond.",
+    benefits: ["A steady flow of genuine reviews", "A chance to resolve issues privately", "A stronger first impression online"],
+    features: ["Automated review requests", "Customer feedback workflows", "Online reputation management", "Review monitoring"],
   },
   {
-    slug: "analytics",
-    title: "Analytics & Reporting",
-    short: "Know where your leads come from, what converts, and what to improve next — in plain English.",
-    problem: "Without tracking, you can't tell which marketing works, so you keep paying for what doesn't.",
-    outcome: "Clear dashboards and monthly reports that tie your website and marketing to real leads and revenue.",
-    features: [
-      "Website & traffic analytics",
-      "Lead and call tracking",
-      "Conversion tracking",
-      "Marketing performance reports",
-      "Growth dashboards",
-      "Actionable monthly recommendations",
-    ],
+    slug: "seo",
+    title: "SEO & Digital Growth",
+    short: "SEO & Growth",
+    summary: "Show up when nearby customers search for what you do, on Google Search and Maps.",
+    what: "Local SEO, website optimization and Google Business Profile support that improve how often you appear in local searches.",
+    why: "If customers can't find you on the first page or in the map results, they call a competitor instead.",
+    how: "We fix technical and on-page issues, strengthen your Google Business Profile, target the services and areas you want, and review progress with you.",
+    benefits: ["More visibility in local search", "More organic traffic over time", "A clear plan for growth"],
+    features: ["Local SEO", "Website optimization", "Google Business Profile support", "Search visibility improvements", "Digital growth strategy"],
   },
 ];
+
+/* ────────────────────────────── Why WebAmp ────────────────────────────── */
+
+export const advantages = [
+  { title: "All-in-one digital growth", text: "Website, CRM, automation, booking, reviews and SEO from one team, built to work together." },
+  { title: "AI-powered automation", text: "AI chat and receptionist tools handle routine conversations so your team can focus on the work." },
+  { title: "Faster lead response", text: "New inquiries get an instant reply, day or night, instead of waiting for someone to call back." },
+  { title: "Better customer communication", text: "Confirmations, reminders and follow-ups go out on time, every time." },
+  { title: "Simpler operations", text: "Leads, conversations and appointments live in one place instead of five different apps." },
+  { title: "Technology that scales", text: "Start with what you need now and add automation and integrations as you grow." },
+  { title: "Built around your business", text: "Every system is configured for your services, your area and the way your team works." },
+];
+
+/* ────────────────────────────── Industries ────────────────────────────── */
+
+export const industries = [
+  { name: "HVAC", icon: "Snowflake", note: "Capture urgent service calls around the clock" },
+  { name: "Plumbing", icon: "Wrench", note: "Respond to emergencies before a competitor does" },
+  { name: "Roofing", icon: "Hammer", note: "Follow up on every estimate automatically" },
+  { name: "Pest Control", icon: "Bug", note: "Book treatments and recurring service plans" },
+  { name: "Med Spas", icon: "Flower2", note: "Fill consultations and rebook treatments" },
+  { name: "Dental", icon: "Toothbrush", note: "Reduce no-shows and grow new patients" },
+  { name: "Local Service Businesses", icon: "Store", note: "Win more of the customers searching nearby" },
+] as const;
 
 /* ────────────────────────────── Pricing ────────────────────────────── */
 
 export interface Plan {
-  id: string;
+  id: "launch" | "growth" | "scale";
   name: string;
-  headline: string;
-  description: string;
-  /** PLACEHOLDER — set your real monthly price, e.g. "$349". */
-  price: string;
-  /** PLACEHOLDER — set your setup / onboarding fee, or "No setup fee". */
-  setup: string;
+  tagline: string;
+  price: number;
+  setup: number;
   featured?: boolean;
   includesLabel?: string;
   features: string[];
   cta: string;
 }
 
-export const pricingIsPlaceholder = true;
-
 export const plans: Plan[] = [
   {
     id: "launch",
     name: "Launch",
-    headline: "Establish your online presence",
-    description: "A professional, fast website and the digital foundation every business needs.",
-    price: "$[___]",
-    setup: "[Setup fee TBD]",
+    tagline: "For businesses that need a professional digital foundation.",
+    price: 297,
+    setup: 500,
     features: [
-      "Custom professional website",
-      "Mobile-responsive design",
-      "Hosting, SSL & security",
-      "Monthly maintenance & updates",
-      "Foundational on-page SEO",
-      "Contact & lead capture forms",
-      "Basic monthly reporting",
+      "CRM setup",
+      "Lead capture forms",
+      "Basic sales pipeline",
+      "Website integration",
+      "Missed-call text-back",
+      "Basic email automation",
+      "Review request automation",
+      "Basic support",
     ],
-    cta: "Get started with Launch",
+    cta: "Get Started",
   },
   {
     id: "growth",
     name: "Growth",
-    headline: "Generate more leads",
-    description: "Turn your website into a lead engine with a CRM, AI assistant and automated follow-ups.",
-    price: "$[___]",
-    setup: "[Setup fee TBD]",
+    tagline: "For businesses that want to improve lead conversion and automate customer communication.",
+    price: 597,
+    setup: 1000,
     featured: true,
     includesLabel: "Everything in Launch, plus",
     features: [
-      "CRM setup & lead pipeline",
-      "AI chat assistant",
-      "Automated email follow-ups",
-      "SMS follow-ups (with customer consent)",
-      "Online appointment booking",
-      "Review request automation",
-      "Enhanced local SEO",
-      "Analytics dashboard",
+      "Advanced CRM customization",
+      "Automated lead follow-up",
+      "SMS and email workflows",
+      "Appointment booking",
+      "Appointment reminders",
+      "AI website chat",
+      "Review management workflows",
+      "Lead nurturing",
+      "Monthly performance reporting",
     ],
     cta: "Choose Growth",
   },
   {
     id: "scale",
     name: "Scale",
-    headline: "Automate and scale",
-    description: "A complete growth system with advanced automation, nurturing and priority support.",
-    price: "$[___]",
-    setup: "[Setup fee TBD]",
+    tagline: "For businesses that want a more comprehensive automation and growth system.",
+    price: 997,
+    setup: 2000,
     includesLabel: "Everything in Growth, plus",
     features: [
-      "Advanced, multi-step automations",
-      "AI-powered workflows",
-      "Advanced CRM workflows",
-      "Lead nurturing campaigns",
-      "Marketing automation",
-      "Advanced reporting",
-      "Conversion rate optimization",
+      "AI receptionist solutions",
+      "Advanced lead qualification",
+      "Estimate follow-up automation",
+      "Customer reactivation campaigns",
+      "Advanced workflow automation",
       "Custom integrations",
+      "Multiple lead capture funnels",
       "Priority support",
+      "Advanced reporting",
     ],
-    cta: "Talk to us about Scale",
+    cta: "Choose Scale",
   },
 ];
 
-/** Comparison matrix for the /pricing page. true = included, string = detail, false = not included. */
-export const planMatrix: { group: string; rows: { label: string; values: [boolean | string, boolean | string, boolean | string] }[] }[] = [
+export const usageNote =
+  "Usage-based charges for phone calls, SMS, email sending, AI usage and other third-party services may apply where applicable. These are billed separately based on actual usage, and we review expected usage with you before you sign up.";
+
+type Cell = boolean | string;
+/** Feature comparison for /pricing. */
+export const planMatrix: { group: string; rows: { label: string; values: [Cell, Cell, Cell] }[] }[] = [
   {
-    group: "Website",
+    group: "Leads & CRM",
     rows: [
-      { label: "Custom website design", values: [true, true, true] },
-      { label: "Hosting, SSL & maintenance", values: [true, true, true] },
-      { label: "Content updates", values: ["[x/mo]", "[x/mo]", "Priority"] },
-      { label: "Conversion-focused landing pages", values: [false, "[x]", "[x]"] },
-    ],
-  },
-  {
-    group: "Leads & automation",
-    rows: [
+      { label: "CRM setup", values: [true, true, true] },
       { label: "Lead capture forms", values: [true, true, true] },
-      { label: "CRM & lead pipeline", values: [false, true, true] },
-      { label: "AI chat assistant", values: [false, true, true] },
-      { label: "Automated email & SMS follow-up", values: [false, true, true] },
+      { label: "Sales pipeline", values: ["Basic", "Advanced", "Advanced"] },
+      { label: "Website integration", values: [true, true, true] },
+      { label: "Automated lead follow-up & nurturing", values: [false, true, true] },
+      { label: "Advanced lead qualification", values: [false, false, true] },
+      { label: "Multiple lead capture funnels", values: [false, false, true] },
+    ],
+  },
+  {
+    group: "Communication & AI",
+    rows: [
+      { label: "Missed-call text-back", values: [true, true, true] },
+      { label: "Email automation", values: ["Basic", "Workflows", "Advanced"] },
+      { label: "SMS workflows", values: [false, true, true] },
+      { label: "AI website chat", values: [false, true, true] },
+      { label: "AI receptionist", values: [false, false, true] },
+    ],
+  },
+  {
+    group: "Booking & follow-up",
+    rows: [
       { label: "Appointment booking", values: [false, true, true] },
-      { label: "Advanced multi-step workflows", values: [false, false, true] },
+      { label: "Appointment reminders", values: [false, true, true] },
+      { label: "Estimate follow-up automation", values: [false, false, true] },
+      { label: "Customer reactivation campaigns", values: [false, false, true] },
+    ],
+  },
+  {
+    group: "Reviews, reporting & support",
+    rows: [
+      { label: "Review request automation", values: [true, true, true] },
+      { label: "Review management workflows", values: [false, true, true] },
+      { label: "Reporting", values: [false, "Monthly", "Advanced"] },
       { label: "Custom integrations", values: [false, false, true] },
-    ],
-  },
-  {
-    group: "Visibility & reputation",
-    rows: [
-      { label: "On-page SEO", values: ["Foundational", "Enhanced", "Advanced"] },
-      { label: "Google Business Profile optimization", values: [false, true, true] },
-      { label: "Review request automation", values: [false, true, true] },
-      { label: "Lead nurturing & marketing campaigns", values: [false, false, true] },
-    ],
-  },
-  {
-    group: "Reporting & support",
-    rows: [
-      { label: "Reporting", values: ["Basic", "Dashboard", "Advanced"] },
-      { label: "Conversion rate optimization", values: [false, false, true] },
-      { label: "Support", values: ["Standard", "Standard", "Priority"] },
+      { label: "Support", values: ["Basic", "Standard", "Priority"] },
     ],
   },
 ];
 
-/* ────────────────────────────── FAQ ────────────────────────────── */
-
-export const faqs: { q: string; a: string }[] = [
+export const pricingFaqs: { q: string; a: string }[] = [
   {
-    q: "What exactly does WebAmp do?",
-    a: "We design, build and run the digital systems that bring a small business new customers: your website, lead capture, CRM, AI-assisted responses, automated follow-ups, local SEO, review requests and reporting. Instead of hiring five vendors, you get one team and one monthly plan.",
+    q: "What does the setup fee cover?",
+    a: "The one-time setup fee covers building and configuring your system: CRM and pipeline setup, forms, automations, integrations and testing before launch. It is charged once, when your project starts.",
   },
   {
-    q: "Who is WebAmp designed for?",
-    a: "Owner-led and growing small-to-medium businesses — especially service businesses like contractors, home services, clinics, studios and local shops — that want more leads and less admin, without hiring an in-house marketing team.",
+    q: "Are there any other costs?",
+    a: "Your monthly plan covers our work and the platform. Phone calls, text messages, email sending, AI usage and some third-party tools are usage-based and may be billed separately where applicable. We'll estimate these with you up front so there are no surprises.",
   },
   {
-    q: "Do I need an existing website?",
-    a: "No. Many clients start with nothing or with a site they've outgrown. If you already have one, we'll audit it first and recommend whether to improve it or rebuild.",
+    q: "Is a website included in every plan?",
+    a: "Every plan includes website integration, which connects your existing website's forms and calls to your CRM and automations. If you need a new website built, we'll quote it during your consultation. [Confirm how new website builds are priced.]",
   },
   {
-    q: "Can WebAmp build a website from scratch?",
-    a: "Yes. Every plan includes a custom-designed website built around your services, your customers and the action you want visitors to take.",
+    q: "Can I change plans later?",
+    a: "Yes. You can move up to a larger plan as your business grows. [Confirm how upgrades and downgrades are handled and billed.]",
   },
   {
-    q: "What is included in the monthly subscription?",
-    a: "It depends on the plan: Launch covers your website, hosting, maintenance, foundational SEO and lead forms; Growth adds the CRM, AI assistant, automated follow-ups, booking and review automation; Scale adds advanced automation, campaigns, CRO and priority support. See the pricing page for the full comparison.",
+    q: "Is there a contract or minimum term?",
+    a: "[Policy placeholder — state your term length, notice period and cancellation process here.]",
   },
   {
-    q: "Can WebAmp automate my customer follow-ups?",
-    a: "Yes, on the Growth and Scale plans. We set up email — and SMS where customers have opted in — sequences that respond to new inquiries instantly, remind people about appointments and follow up on quotes automatically.",
+    q: "How do I pay?",
+    a: "[Policy placeholder — state accepted payment methods and when the first monthly payment is due.] No payment is taken on this website; we confirm everything with you first.",
   },
   {
-    q: "Can I manage my leads and customers?",
-    a: "Yes. Growth and Scale include a CRM with a visual pipeline, so every lead, conversation and appointment lives in one place you can access from desktop or phone.",
-  },
-  {
-    q: "Can WebAmp help me get more Google reviews?",
-    a: "Yes. We automate polite review requests after each job or visit and help you monitor and respond to reviews. We only ever request reviews from real customers — we never buy, write or filter reviews in ways that break Google's policies.",
-  },
-  {
-    q: "Do you offer SEO?",
-    a: "Yes. Every plan includes on-page SEO fundamentals. Growth and Scale add local SEO, Google Business Profile optimization and ongoing improvements based on what your data shows.",
-  },
-  {
-    q: "Can I cancel my subscription?",
-    a: "[Policy placeholder — state your term length, notice period and cancellation process here, e.g. month-to-month after an initial term.]",
-  },
-  {
-    q: "How long does it take to launch?",
-    a: "[Timeline placeholder — e.g. most Launch sites launch within X weeks of receiving your content; Growth and Scale systems typically take X–X weeks.] We'll give you a specific timeline after the discovery call.",
-  },
-  {
-    q: "What happens after my website is built?",
-    a: "That's when the real work starts. We host and maintain the site, keep it updated, monitor performance, review your results with you and keep improving your pages, automations and SEO month after month.",
-  },
-  {
-    q: "Do I own my website?",
-    a: "[Ownership placeholder — define what the client owns (domain, content, design, code) and what happens to the site and data if they cancel.] Your domain and your customer data should always remain yours.",
-  },
-  {
-    q: "What platforms and software do you use?",
-    a: "We choose proven, well-supported tools for each job — modern web frameworks and hosting for your site, and established CRM, scheduling, email/SMS and analytics platforms for your growth system. [List your standard stack here.] Where you already use tools you like, we'll integrate with them where possible.",
+    q: "Which plan is right for me?",
+    a: "Launch is a strong foundation if you mainly need leads captured and organized. Growth adds booking, AI chat and automated follow-up for businesses that want to convert more leads. Scale adds an AI receptionist and advanced automation for busier teams. Book a consultation and we'll recommend one.",
   },
 ];
 
-/* ────────────────────────────── Industries ────────────────────────────── */
+/* ────────────────────────────── About ────────────────────────────── */
 
-export const industries = [
-  { name: "Home Services", icon: "House", note: "Book more jobs from local searches" },
-  { name: "HVAC", icon: "Snowflake", note: "Capture urgent service calls 24/7" },
-  { name: "Plumbing", icon: "Wrench", note: "Answer emergencies instantly" },
-  { name: "Roofing", icon: "Hammer", note: "Turn storm-season traffic into quotes" },
-  { name: "Contractors", icon: "HardHat", note: "Showcase projects, qualify bids" },
-  { name: "Auto Detailing", icon: "SprayCan", note: "Online booking and rebooking" },
-  { name: "Automotive", icon: "Car", note: "Fill service bays consistently" },
-  { name: "Real Estate", icon: "Building", note: "Nurture buyers and sellers automatically" },
-  { name: "Med Spas", icon: "Flower2", note: "Book consults and rebook treatments" },
-  { name: "Dental Offices", icon: "Toothbrush", note: "Fill the chair, cut no-shows" },
-  { name: "Fitness Studios", icon: "Dumbbell", note: "Convert trials into members" },
-  { name: "Personal Trainers", icon: "HeartPulse", note: "Book sessions without the back-and-forth" },
-  { name: "Restaurants", icon: "UtensilsCrossed", note: "Drive reservations and repeat visits" },
-  { name: "Professional Services", icon: "Briefcase", note: "Qualify inquiries before the call" },
-  { name: "Local Businesses", icon: "Store", note: "Be the obvious choice nearby" },
-] as const;
+export const aboutDifferences = [
+  { title: "We focus on business outcomes.", text: "We measure our work by calls, bookings and revenue, not by the number of features we install." },
+  { title: "We simplify complicated technology.", text: "You get a working system and plain-English explanations, without having to learn five new tools." },
+  { title: "We provide connected digital solutions.", text: "Your website, CRM, automation, booking and reviews share information instead of working in silos." },
+  { title: "We prioritize customer experience.", text: "Every message and workflow is designed to make your customers feel looked after." },
+  { title: "We build systems that scale.", text: "Start with what you need now and add capabilities as your business grows." },
+];

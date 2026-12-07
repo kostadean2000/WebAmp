@@ -17,7 +17,7 @@
      * and NOTHING is sent — it never pretends a lead was received.
      */
     formEndpoint: "",
-    /** Optional scheduling link (Calendly, Cal.com…). If set, "Book a Strategy Call" buttons open it. */
+    /** Optional scheduling link (Calendly, Cal.com…). If set, "Book a Consultation" buttons open it. */
     bookingUrl: "",
   };
   /* ═════════════════════════════════════════════════════════════════════════ */
@@ -28,57 +28,46 @@
     "steps": [
       {
         "n": "01",
-        "title": "Discover",
-        "summary": "We analyze your business, goals, current website and the opportunities you're missing.",
+        "title": "Understand",
+        "summary": "We learn how your business works today, where leads come from and where opportunities are being missed.",
         "details": [
-          "Free website & growth audit",
-          "Competitor and local search review",
-          "Goals, offers and ideal customer",
-          "A clear, written growth plan"
+          "Discovery consultation",
+          "Review of your website and lead sources",
+          "Your goals and service area",
+          "Opportunities ranked by impact"
         ]
       },
       {
         "n": "02",
-        "title": "Build",
-        "summary": "We design and develop your website, CRM and the digital infrastructure behind it.",
+        "title": "Strategize",
+        "summary": "We design a solution around your goals, choosing only the tools and automations that will make a difference.",
         "details": [
-          "Custom, conversion-focused design",
-          "Copy structured around your services",
-          "CRM and pipeline configuration",
-          "Tracking and analytics set up from day one"
+          "Recommended plan and scope",
+          "Pipeline and workflow design",
+          "Messaging that sounds like you",
+          "Clear timeline before we start"
         ]
       },
       {
         "n": "03",
-        "title": "Automate",
-        "summary": "We connect lead capture, AI responses, booking and follow-ups so nothing slips.",
+        "title": "Implement",
+        "summary": "We build, connect and test your website, CRM and automation systems, then launch them with your team.",
         "details": [
-          "Instant replies to new inquiries",
-          "AI assistant trained on your FAQs",
-          "Booking, reminders and follow-ups",
-          "Review requests after every job"
+          "System setup and integrations",
+          "Automation and AI configuration",
+          "End-to-end testing",
+          "Team walkthrough at launch"
         ]
       },
       {
         "n": "04",
-        "title": "Launch",
-        "summary": "We test everything end-to-end, go live, and make sure every lead lands where it should.",
+        "title": "Optimize",
+        "summary": "We monitor performance and keep improving the system as your business and goals change.",
         "details": [
-          "Speed, mobile and accessibility QA",
-          "Form and workflow testing",
-          "Google Business Profile alignment",
-          "Team walkthrough of your new tools"
-        ]
-      },
-      {
-        "n": "05",
-        "title": "Grow",
-        "summary": "We monitor, report and keep improving — your partner long after launch day.",
-        "details": [
-          "Monthly performance reporting",
-          "Ongoing SEO and page improvements",
-          "New automations as you grow",
-          "Regular strategy check-ins"
+          "Performance monitoring",
+          "Regular reporting",
+          "Workflow improvements",
+          "New capabilities as you grow"
         ]
       }
     ]
@@ -146,9 +135,9 @@
     if (history.replaceState) history.replaceState(null, "", href);
   });
 
-  /* ── Booking link on the "Book a Strategy Call" buttons ── */
+  /* ── Booking link on the "Book a Consultation" buttons ── */
   if (CONFIG.bookingUrl) {
-    $$('a[data-intent="strategy-call"]').forEach(function (a) {
+    $$('a[data-intent="consultation"]').forEach(function (a) {
       a.setAttribute("href", CONFIG.bookingUrl);
       a.setAttribute("target", "_blank");
       a.setAttribute("rel", "noopener noreferrer");

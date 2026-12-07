@@ -1,5 +1,5 @@
 import { Plus } from "lucide-react";
-import { faqs, cta } from "@/lib/site";
+import { cta } from "@/lib/site";
 import { Section, SectionHeader, PlaceholderBadge } from "@/components/ui/Section";
 import { Reveal } from "@/components/ui/Reveal";
 
@@ -10,7 +10,7 @@ function Answer({ text }: { text: string }) {
     <p className="pr-8 leading-relaxed text-fg-muted">
       {parts.map((p, i) =>
         p.startsWith("[") ? (
-          <mark key={i} className="rounded bg-amber-300/10 px-1 text-warn">
+          <mark key={i} className="rounded bg-amber-300/15 px-1 text-warn">
             {p}
           </mark>
         ) : (
@@ -21,35 +21,44 @@ function Answer({ text }: { text: string }) {
   );
 }
 
-export function FAQ() {
-  const hasPlaceholders = faqs.some((f) => f.a.includes("["));
+/** Accessible FAQ accordion built on native <details>/<summary>. */
+export function FAQ({
+  items,
+  title = "Frequently asked questions",
+  eyebrow = "FAQ",
+  id = "faq",
+}: {
+  items: { q: string; a: string }[];
+  title?: string;
+  eyebrow?: string;
+  id?: string;
+}) {
+  const hasPlaceholders = items.some((f) => f.a.includes("["));
   return (
-    <Section id="faq" labelledBy="faq-title">
+    <Section id={id} labelledBy={`${id}-title`}>
       <div className="grid gap-12 lg:grid-cols-[0.8fr_1.2fr] lg:gap-20">
         <div>
           <SectionHeader
-            id="faq-title"
+            id={`${id}-title`}
             align="left"
-            eyebrow="FAQ"
-            title="Straight answers"
+            eyebrow={eyebrow}
+            title={title}
             description={
               <>
                 Have a question that isn&apos;t covered here?{" "}
-                <a href={cta.contact} className="text-fg underline decoration-amp-400/60 underline-offset-4 hover:decoration-amp-400">
-                  Ask us directly
+                <a href={cta.contact} className="font-medium text-fg underline decoration-amp-400/60 underline-offset-4 hover:decoration-amp-400">
+                  Contact us
                 </a>
                 .
               </>
             }
           />
-          {hasPlaceholders && (
-            <PlaceholderBadge className="mt-6">Highlighted answers are policy placeholders</PlaceholderBadge>
-          )}
+          {hasPlaceholders && <PlaceholderBadge className="mt-6">Highlighted answers are policy placeholders</PlaceholderBadge>}
         </div>
 
         <Reveal>
           <div className="divide-y divide-line border-y border-line">
-            {faqs.map((f) => (
+            {items.map((f) => (
               <details key={f.q} className="group py-1 [&_summary::-webkit-details-marker]:hidden">
                 <summary className="flex cursor-pointer list-none items-center justify-between gap-6 rounded-lg py-5 text-left text-[17px] font-medium text-fg transition-colors hover:text-accent">
                   <h3>{f.q}</h3>

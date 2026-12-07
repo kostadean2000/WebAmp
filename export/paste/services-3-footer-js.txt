@@ -18,71 +18,14 @@
      * and NOTHING is sent — it never pretends a lead was received.
      */
     formEndpoint: "",
-    /** Optional scheduling link (Calendly, Cal.com…). If set, "Book a Strategy Call" buttons open it. */
+    /** Optional scheduling link (Calendly, Cal.com…). If set, "Book a Consultation" buttons open it. */
     bookingUrl: "",
   };
   /* ═════════════════════════════════════════════════════════════════════════ */
 
   var DATA = {
     "menuIcons": "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"24\" height=\"24\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" class=\"lucide lucide-menu size-5\" aria-hidden=\"true\"><path d=\"M4 5h16\"></path><path d=\"M4 12h16\"></path><path d=\"M4 19h16\"></path></svg>",
-    "closeIcon": "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"24\" height=\"24\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" class=\"lucide lucide-x size-5\" aria-hidden=\"true\"><path d=\"M18 6 6 18\"></path><path d=\"m6 6 12 12\"></path></svg>",
-    "steps": [
-      {
-        "n": "01",
-        "title": "Discover",
-        "summary": "We analyze your business, goals, current website and the opportunities you're missing.",
-        "details": [
-          "Free website & growth audit",
-          "Competitor and local search review",
-          "Goals, offers and ideal customer",
-          "A clear, written growth plan"
-        ]
-      },
-      {
-        "n": "02",
-        "title": "Build",
-        "summary": "We design and develop your website, CRM and the digital infrastructure behind it.",
-        "details": [
-          "Custom, conversion-focused design",
-          "Copy structured around your services",
-          "CRM and pipeline configuration",
-          "Tracking and analytics set up from day one"
-        ]
-      },
-      {
-        "n": "03",
-        "title": "Automate",
-        "summary": "We connect lead capture, AI responses, booking and follow-ups so nothing slips.",
-        "details": [
-          "Instant replies to new inquiries",
-          "AI assistant trained on your FAQs",
-          "Booking, reminders and follow-ups",
-          "Review requests after every job"
-        ]
-      },
-      {
-        "n": "04",
-        "title": "Launch",
-        "summary": "We test everything end-to-end, go live, and make sure every lead lands where it should.",
-        "details": [
-          "Speed, mobile and accessibility QA",
-          "Form and workflow testing",
-          "Google Business Profile alignment",
-          "Team walkthrough of your new tools"
-        ]
-      },
-      {
-        "n": "05",
-        "title": "Grow",
-        "summary": "We monitor, report and keep improving — your partner long after launch day.",
-        "details": [
-          "Monthly performance reporting",
-          "Ongoing SEO and page improvements",
-          "New automations as you grow",
-          "Regular strategy check-ins"
-        ]
-      }
-    ]
+    "closeIcon": "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"24\" height=\"24\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" class=\"lucide lucide-x size-5\" aria-hidden=\"true\"><path d=\"M18 6 6 18\"></path><path d=\"m6 6 12 12\"></path></svg>"
   };
 
   var root = document.querySelector(".webamp-site");
@@ -147,9 +90,9 @@
     if (history.replaceState) history.replaceState(null, "", href);
   });
 
-  /* ── Booking link on the "Book a Strategy Call" buttons ── */
+  /* ── Booking link on the "Book a Consultation" buttons ── */
   if (CONFIG.bookingUrl) {
-    $$('a[data-intent="strategy-call"]').forEach(function (a) {
+    $$('a[data-intent="consultation"]').forEach(function (a) {
       a.setAttribute("href", CONFIG.bookingUrl);
       a.setAttribute("target", "_blank");
       a.setAttribute("rel", "noopener noreferrer");
@@ -157,42 +100,6 @@
   }
 
 
-  /* ── "How it works" step tabs ── */
-  var stepTabs = $$("[data-wa-step]");
-  var detailTpl = $('[data-wa="step-details"] li');
-  detailTpl = detailTpl && detailTpl.cloneNode(true);
-  function selectStep(i, focus) {
-    var s = DATA.steps[i];
-    stepTabs.forEach(function (t, j) {
-      t.setAttribute("aria-selected", String(i === j));
-      t.setAttribute("data-done", String(j <= i));
-      t.tabIndex = i === j ? 0 : -1;
-    });
-    if (focus) stepTabs[i].focus();
-    var bar = $('[data-wa="step-progress"]');
-    if (bar) bar.style.width = (i / (stepTabs.length - 1)) * 100 + "%";
-    $("#step-panel").setAttribute("aria-labelledby", "step-tab-" + i);
-    $('[data-wa="step-n"]').textContent = s.n;
-    $('[data-wa="step-title"]').textContent = s.title;
-    $('[data-wa="step-summary"]').textContent = s.summary;
-    var ul = $('[data-wa="step-details"]');
-    ul.innerHTML = "";
-    s.details.forEach(function (d) {
-      var item = detailTpl.cloneNode(true);
-      item.lastElementChild.textContent = d;
-      ul.appendChild(item);
-    });
-    restartAnimation($('[data-wa="step-text"]'));
-    restartAnimation(ul);
-  }
-  stepTabs.forEach(function (t, i) {
-    t.addEventListener("click", function () { selectStep(i); });
-    t.addEventListener("keydown", function (e) {
-      var n = stepTabs.length;
-      if (e.key === "ArrowRight") selectStep((i + 1) % n, true);
-      if (e.key === "ArrowLeft") selectStep((i - 1 + n) % n, true);
-    });
-  });
 
 
 

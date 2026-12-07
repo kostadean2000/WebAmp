@@ -17,7 +17,7 @@
      * and NOTHING is sent — it never pretends a lead was received.
      */
     formEndpoint: "",
-    /** Optional scheduling link (Calendly, Cal.com…). If set, "Book a Strategy Call" buttons open it. */
+    /** Optional scheduling link (Calendly, Cal.com…). If set, "Book a Consultation" buttons open it. */
     bookingUrl: "",
   };
   /* ═════════════════════════════════════════════════════════════════════════ */
@@ -86,9 +86,9 @@
     if (history.replaceState) history.replaceState(null, "", href);
   });
 
-  /* ── Booking link on the "Book a Strategy Call" buttons ── */
+  /* ── Booking link on the "Book a Consultation" buttons ── */
   if (CONFIG.bookingUrl) {
-    $$('a[data-intent="strategy-call"]').forEach(function (a) {
+    $$('a[data-intent="consultation"]').forEach(function (a) {
       a.setAttribute("href", CONFIG.bookingUrl);
       a.setAttribute("target", "_blank");
       a.setAttribute("rel", "noopener noreferrer");
@@ -187,95 +187,93 @@
   /*<module:form>*/
   /* ── Contact form ── */
   var form = $("#contact form");
-  var REQUEST_LABELS = {
-    "strategy-call": "Book a free strategy call", "website-audit": "Free website audit", "growth-assessment": "Free business growth assessment",
-    "plan-launch": "Launch plan", "plan-growth": "Growth plan", "plan-scale": "Scale plan", general: "General question",
-  };
-  var requestType = "strategy-call";
-
-  function setRequestType(value) {
-    if (!form || !REQUEST_LABELS[value]) return;
-    requestType = value;
-    var radio = form.querySelector('input[name="requestType"][value="' + value + '"]');
-    form.querySelectorAll('input[name="requestType"]').forEach(function (r) { r.checked = r === radio; });
-    var note = form.querySelector('[data-wa="plan-note"]');
-    if (note) {
-      note.hidden = !!radio;
-      form.querySelector('[data-wa="plan-note-label"]').textContent = REQUEST_LABELS[value];
-    }
-  }
-
   if (form) {
-    form.querySelectorAll('input[name="requestType"]').forEach(function (r) {
-      r.addEventListener("change", function () { if (r.checked) setRequestType(r.value); });
-    });
-    // Buttons on other pages link to /contact?intent=… — preselect that option.
-    try {
-      var urlIntent = new URLSearchParams(window.location.search).get("intent");
-      if (urlIntent) setRequestType(urlIntent);
-    } catch (_) {}
-
     var EMAIL = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
     var PHONE = /^[+()\d\s.-]{7,20}$/;
-    var INVALID = "border-rose-400/60", VALID = "border-line";
+    var INVALID = "border-rose-400/70", VALID = "border-line";
+    var FIELDS = ["name", "business", "email", "phone", "website", "industry", "services", "message", "consent"];
+    var sending = false;
 
+    var el = function (name) { return form.elements[name]; };
+    var val = function (name) { var e = el(name); return e && e.value != null ? String(e.value) : ""; };
     var normalizeWebsite = function (v) { v = v.trim(); return !v ? "" : /^https?:\/\//i.test(v) ? v : "https://" + v; };
-    var val = function (name) { var el = form.elements[name]; return el ? String(el.value || "") : ""; };
+    var optionLabel = function (select, value) {
+      var o = select && Array.prototype.find.call(select.options, function (x) { return x.value === value; });
+      return o ? o.textContent.trim() : value;
+    };
+    var serviceLabel = function (value) {
+      var input = form.querySelector('input[name="services"][value="' + value + '"]');
+      return input ? input.parentElement.textContent.trim() : value;
+    };
+
+    // Preselect from links such as contact?package=growth, ?service=seo or ?intent=consultation.
+    try {
+      var q = new URLSearchParams(window.location.search);
+      var pkg = q.get("package"), svc = q.get("service"), intent = q.get("intent");
+      if (pkg && el("package") && Array.prototype.some.call(el("package").options, function (o) { return o.value === pkg; })) el("package").value = pkg;
+      if (svc) { var chip = form.querySelector('input[name="services"][value="' + svc + '"]'); if (chip) chip.checked = true; }
+      if (intent === "consultation" && el("consultation")) el("consultation").checked = true;
+    } catch (_) {}
 
     function collect() {
+      var services = $$('input[name="services"]:checked', form).map(function (c) { return c.value; });
       return {
-        requestType: requestType,
-        requestLabel: REQUEST_LABELS[requestType],
         name: val("name").trim(),
         business: val("business").trim(),
         email: val("email").trim(),
         phone: val("phone").trim(),
         website: normalizeWebsite(val("website")),
         industry: val("industry"),
-        services: $$('input[name="services"]:checked', form).map(function (c) { return c.value; }),
-        challenge: val("challenge"),
+        services: services,
+        package: val("package"),
         message: val("message").trim(),
-        consent: form.elements.consent.checked,
+        consultation: !!(el("consultation") && el("consultation").checked),
+        consent: !!(el("consent") && el("consent").checked),
         company_url: val("company_url"),
-        submittedAt: new Date().toISOString(),
-        source: "webamp-website",
       };
     }
 
     function validate(d) {
       var e = {};
-      if (d.name.length < 2) e.name = "Please enter your name.";
+      if (d.name.length < 2) e.name = "Please enter your full name.";
       else if (d.name.length > 100) e.name = "That name is a little long.";
       if (!d.business) e.business = "Please enter your business name.";
       if (!d.email) e.email = "Please enter your email address.";
-      else if (!EMAIL.test(d.email) || d.email.length > 200) e.email = "Please enter a valid email address.";
-      if (d.phone && !PHONE.test(d.phone)) e.phone = "Please enter a valid phone number.";
+      else if (!EMAIL.test(d.email) || d.email.length > 200) e.email = "Please enter a valid email address, like name@business.com.";
+      if (!d.phone) e.phone = "Please enter a phone number we can reach you on.";
+      else if (!PHONE.test(d.phone)) e.phone = "Please enter a valid phone number.";
       if (d.website) {
         try { if (new URL(d.website).hostname.indexOf(".") < 0) throw 0; }
-        catch (_) { e.website = "Please enter a valid web address (e.g. yourbusiness.com)."; }
+        catch (_) { e.website = "Please enter a valid web address, like yourbusiness.com."; }
       }
-      if (d.message.length > 3000) e.message = "Please keep additional information under 3,000 characters.";
-      if (!d.consent) e.consent = "Please confirm we can contact you about your request.";
+      if (!d.industry) e.industry = "Please choose your industry or business type.";
+      if (!d.services.length) e.services = "Please choose at least one service (or “Not sure yet”).";
+      if (d.message.length < 10) e.message = "Please tell us a little about your business and goals (at least 10 characters).";
+      else if (d.message.length > 3000) e.message = "Please keep this under 3,000 characters.";
+      if (!d.consent) e.consent = "Please confirm we can contact you about your inquiry.";
       return e;
     }
 
-    function fieldContainer(name) {
-      var el = form.elements[name];
-      if (!el) return null;
-      if (name === "consent") return el.closest("label").parentElement;
-      return el.parentElement;
+    function container(name) {
+      if (name === "services") return form.querySelector("fieldset");
+      if (name === "consent") return el("consent").closest("label").parentElement;
+      return el(name) ? el(name).parentElement : null;
+    }
+    function control(name) {
+      return name === "services" ? null : el(name);
     }
     function clearError(name) {
       var old = form.querySelector("#" + name + "-error");
       if (old) old.remove();
-      var el = form.elements[name];
-      if (el && el.classList) { el.classList.remove(INVALID); if (name !== "consent") el.classList.add(VALID); el.setAttribute("aria-invalid", "false"); }
+      var c = control(name);
+      if (c && c.classList && name !== "consent") { c.classList.remove(INVALID); c.classList.add(VALID); }
+      if (c) c.setAttribute("aria-invalid", "false");
       var hint = form.querySelector("#" + name + "-hint");
       if (hint) hint.hidden = false;
     }
     function showError(name, msg) {
       clearError(name);
-      var box = fieldContainer(name);
+      var box = container(name);
       if (!box) return;
       var tpl = document.createElement("div");
       tpl.innerHTML = DATA.fieldError;
@@ -283,73 +281,88 @@
       p.id = name + "-error";
       p.lastChild.textContent = " " + msg;
       box.appendChild(p);
-      var el = form.elements[name];
-      if (name !== "consent") { el.classList.remove(VALID); el.classList.add(INVALID); }
-      el.setAttribute("aria-invalid", "true");
-      el.setAttribute("aria-describedby", p.id);
+      var c = control(name);
+      if (c) {
+        if (name !== "consent") { c.classList.remove(VALID); c.classList.add(INVALID); }
+        c.setAttribute("aria-invalid", "true");
+        c.setAttribute("aria-describedby", p.id);
+      }
       var hint = form.querySelector("#" + name + "-hint");
       if (hint) hint.hidden = true;
     }
-    ["name", "business", "email", "phone", "website", "message", "consent"].forEach(function (n) {
-      var el = form.elements[n];
-      if (el) el.addEventListener(n === "consent" ? "change" : "input", function () { clearError(n); });
+    FIELDS.forEach(function (n) {
+      var handler = function () { clearError(n); };
+      if (n === "services") $$('input[name="services"]', form).forEach(function (c) { c.addEventListener("change", handler); });
+      else if (el(n)) el(n).addEventListener(n === "consent" || n === "industry" ? "change" : "input", handler);
     });
 
     var submitBtn = form.querySelector('button[type="submit"]');
     var submitHTML = submitBtn.innerHTML;
     function showServerError(message) {
-      var old = form.querySelector(":scope > [data-wa='server-error']");
+      var old = form.querySelector("[data-wa='server-error']");
       if (old) old.remove();
       var tpl = document.createElement("div");
       tpl.innerHTML = DATA.serverError;
       var box = tpl.firstElementChild;
       box.setAttribute("data-wa", "server-error");
-      var msgEl = box.querySelector("p");
-      msgEl.lastChild.textContent = " " + message;
+      box.querySelector("p").lastChild.textContent = " " + message;
       form.insertBefore(box, submitBtn);
     }
 
     form.addEventListener("submit", function (ev) {
       ev.preventDefault();
+      if (sending) return; // prevent duplicate submissions
       var d = collect();
       var errors = validate(d);
-      ["name", "business", "email", "phone", "website", "message", "consent"].forEach(clearError);
+      FIELDS.forEach(clearError);
       var keys = Object.keys(errors);
       keys.forEach(function (k) { showError(k, errors[k]); });
-      if (keys.length) { form.elements[keys[0]].focus(); return; }
+      if (keys.length) {
+        var first = keys[0] === "services" ? form.querySelector('input[name="services"]') : el(keys[0]);
+        if (first) first.focus();
+        return;
+      }
       if (d.company_url) return; // honeypot: silently ignore bots
+      var old = form.querySelector("[data-wa='server-error']");
+      if (old) old.remove();
 
       if (!CONFIG.formEndpoint) {
         showServerError("Our contact form isn't connected yet, so your message was not sent.");
         return;
       }
+      sending = true;
       submitBtn.disabled = true;
       submitBtn.innerHTML = DATA.submitBusy;
-      delete d.company_url;
+      var lead = {
+        name: d.name, business: d.business, email: d.email, phone: d.phone, website: d.website, industry: d.industry,
+        services: d.services.map(serviceLabel),
+        package: d.package ? optionLabel(el("package"), d.package) : "",
+        message: d.message, consultationRequested: d.consultation,
+        submittedAt: new Date().toISOString(), source: "webamp-website",
+      };
       fetch(CONFIG.formEndpoint, {
         method: "POST",
         headers: { "Content-Type": "application/json", Accept: "application/json" },
-        body: JSON.stringify(d),
+        body: JSON.stringify(lead),
       })
         .then(function (res) {
           if (!res.ok) throw new Error("HTTP " + res.status);
           var tpl = document.createElement("div");
           tpl.innerHTML = DATA.success;
           var ok = tpl.firstElementChild;
-          var first = d.name.split(" ")[0];
-          ok.querySelector("h3").textContent = "Thanks, " + first + " — we’ve got it.";
+          ok.querySelector("h3").textContent = "Thanks, " + d.name.split(" ")[0] + ". Your message was sent.";
           var emailSpan = ok.querySelector("p span");
           if (emailSpan) emailSpan.textContent = d.email;
           form.replaceWith(ok);
         })
         .catch(function () {
           showServerError("We couldn't deliver your message just now.");
+          sending = false;
           submitBtn.disabled = false;
           submitBtn.innerHTML = submitHTML;
         });
     });
   }
-
   /*</module:form>*/
 
   /* ── Footer year ── */

@@ -75,8 +75,8 @@ export function Navbar() {
               Client login
             </a>
           )}
-          <Button href={cta.strategyCall} size="sm">
-            Book a Free Strategy Call
+          <Button href={cta.consultation} size="sm">
+            Book a Consultation
           </Button>
         </div>
 
@@ -123,11 +123,11 @@ export function Navbar() {
           </ul>
         </nav>
         <div className="mt-3 grid gap-2 border-t border-line pt-4">
-          <Button href={cta.strategyCall} className="w-full" onClick={() => setOpen(false)}>
-            Book a Free Strategy Call
+          <Button href={cta.consultation} className="w-full" onClick={() => setOpen(false)}>
+            Book a Consultation
           </Button>
-          <Button href={cta.audit} variant="secondary" className="w-full" onClick={() => setOpen(false)}>
-            Get a Free Website Audit
+          <Button href={cta.pricing} variant="secondary" className="w-full" onClick={() => setOpen(false)}>
+            View Pricing
           </Button>
         </div>
       </div>

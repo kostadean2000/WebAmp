@@ -1,24 +1,25 @@
 import type { Metadata } from "next";
 import { Check, Minus } from "lucide-react";
-import { planMatrix, plans } from "@/lib/site";
+import { planMatrix, plans, pricingFaqs, cta } from "@/lib/site";
 import { PageHero } from "@/components/sections/PageHero";
-import { Pricing } from "@/components/sections/Pricing";
+import { PricingCards, PricingCTA, UsageNotice } from "@/components/sections/Pricing";
 import { FAQ } from "@/components/sections/FAQ";
 import { CTABand } from "@/components/sections/CTABand";
 import { Reveal } from "@/components/ui/Reveal";
 import { cn } from "@/lib/cn";
 
 export const metadata: Metadata = {
-  title: "Pricing — Monthly Website, Automation & Growth Plans",
+  title: "Pricing — Launch, Growth & Scale Plans",
   description:
-    "Compare WebAmp's Launch, Growth and Scale plans: managed websites, CRM, AI chat, automated follow-ups, local SEO, review automation and reporting on one monthly subscription.",
+    "WebAmp plans from $297/month: CRM, lead capture, missed-call text-back, AI chat, appointment booking, review automation and AI receptionist. Setup fees and usage charges shown up front.",
   alternates: { canonical: "/pricing" },
+  openGraph: { url: "/pricing", title: "WebAmp Pricing — Launch, Growth & Scale" },
 };
 
 function Cell({ v, featured }: { v: boolean | string; featured: boolean }) {
-  if (v === true) return <Check aria-label="Included" className={cn("mx-auto size-4.5", featured ? "text-accent" : "text-fg")} strokeWidth={2.5} />;
+  if (v === true) return <Check aria-label="Included" className={cn("mx-auto size-4.5", featured ? "text-accent" : "text-signal")} strokeWidth={2.5} />;
   if (v === false) return <Minus aria-label="Not included" className="mx-auto size-4 text-fg-subtle/60" />;
-  return <span className={cn("text-sm", v.startsWith("[") ? "font-mono text-warn" : "text-fg")}>{v}</span>;
+  return <span className="text-sm text-fg">{v}</span>;
 }
 
 export default function PricingPage() {
@@ -26,25 +27,44 @@ export default function PricingPage() {
     <>
       <PageHero
         eyebrow="Pricing"
-        title={<>One monthly plan. <span className="text-gradient">Your whole growth system.</span></>}
-        description="Every plan includes design, build, hosting and ongoing management by the WebAmp team. Upgrade as your business grows."
+        title={
+          <>
+            Simple plans. <span className="text-gradient">No hidden costs.</span>
+          </>
+        }
+        description="Choose the level of automation your business needs today. Every plan is set up and managed by the WebAmp team, and you can upgrade as you grow."
       />
-      <div className="-mt-24 sm:-mt-28">
-        <Pricing showHeader={false} />
-      </div>
 
-      <section aria-labelledby="compare-title" className="mx-auto max-w-5xl px-5 pb-12 sm:px-8">
+      <section aria-label="Plans" className="mx-auto max-w-7xl px-5 pt-6 pb-10 sm:px-8">
+        <PricingCards />
+        <div className="mx-auto mt-14 max-w-4xl">
+          <UsageNotice />
+        </div>
+        <div className="mt-12">
+          <PricingCTA />
+        </div>
+      </section>
+
+      <section aria-labelledby="compare-title" className="mx-auto max-w-5xl px-5 py-20 sm:px-8">
         <Reveal>
-          <h2 id="compare-title" className="text-center text-3xl font-semibold text-fg sm:text-4xl">Compare plans in detail</h2>
-          <div className="mt-10 overflow-x-auto rounded-3xl border border-line">
+          <h2 id="compare-title" className="text-center text-3xl font-semibold text-fg sm:text-4xl">
+            Compare plans
+          </h2>
+          <p className="mx-auto mt-3 max-w-xl text-center text-fg-muted">Everything included in each plan, side by side.</p>
+          <div className="mt-10 overflow-x-auto rounded-3xl border border-line bg-surface">
             <table className="w-full min-w-[640px] border-collapse text-left">
               <caption className="sr-only">Feature comparison of WebAmp plans</caption>
               <thead>
-                <tr className="border-b border-line bg-tint">
-                  <th scope="col" className="p-5 text-sm font-medium text-fg-subtle">Feature</th>
+                <tr className="border-b border-line bg-surface-2">
+                  <th scope="col" className="p-5 text-sm font-medium text-fg-subtle">
+                    Feature
+                  </th>
                   {plans.map((p) => (
-                    <th key={p.id} scope="col" className={cn("p-5 text-center text-sm font-semibold", p.featured ? "bg-amp-500/[0.08] text-accent" : "text-fg")}>
-                      {p.name}
+                    <th key={p.id} scope="col" className={cn("p-5 text-center", p.featured && "bg-amp-500/[0.07]")}>
+                      <span className={cn("block text-sm font-semibold", p.featured ? "text-accent" : "text-fg")}>{p.name}</span>
+                      <span className="mt-0.5 block text-xs font-normal text-fg-subtle tabular-nums">
+                        ${p.price}/mo · ${p.setup.toLocaleString("en-US")} setup
+                      </span>
                     </th>
                   ))}
                 </tr>
@@ -52,15 +72,17 @@ export default function PricingPage() {
               {planMatrix.map((g) => (
                 <tbody key={g.group}>
                   <tr>
-                    <th colSpan={4} scope="colgroup" className="bg-surface-2 px-5 pt-6 pb-2 text-xs font-medium tracking-wider text-accent uppercase">
+                    <th colSpan={4} scope="colgroup" className="bg-surface-2/60 px-5 pt-6 pb-2 text-xs font-semibold tracking-wider text-accent uppercase">
                       {g.group}
                     </th>
                   </tr>
                   {g.rows.map((r) => (
                     <tr key={r.label} className="border-t border-line">
-                      <th scope="row" className="px-5 py-3.5 text-sm font-normal text-fg-muted">{r.label}</th>
+                      <th scope="row" className="px-5 py-3.5 text-sm font-normal text-fg-muted">
+                        {r.label}
+                      </th>
                       {r.values.map((v, i) => (
-                        <td key={i} className={cn("px-5 py-3.5 text-center", plans[i].featured && "bg-amp-500/[0.05]")}>
+                        <td key={i} className={cn("px-5 py-3.5 text-center", plans[i].featured && "bg-amp-500/[0.04]")}>
                           <Cell v={v} featured={!!plans[i].featured} />
                         </td>
                       ))}
@@ -70,14 +92,16 @@ export default function PricingPage() {
               ))}
             </table>
           </div>
-          <p className="mt-4 text-center text-xs text-fg-subtle">
-            SMS messaging is only sent to contacts who have given consent, in line with applicable messaging regulations. Third-party software and messaging usage fees, if any, are [placeholder — define how these are billed].
-          </p>
         </Reveal>
       </section>
 
-      <FAQ />
-      <CTABand title="Not sure which plan is right?" description="Get a free growth assessment. We'll look at where your leads come from today and recommend the plan that fits — even if that's the smallest one." />
+      <FAQ items={pricingFaqs} title="Pricing questions" eyebrow="Pricing FAQ" />
+      <CTABand
+        title="Find the right plan for your business"
+        description="Book a free consultation. We'll look at how leads reach you today and recommend the plan that fits, even if it's the smallest one."
+        primary={{ label: "Book a Free Consultation", href: cta.consultation }}
+        secondary={{ label: "Contact Us", href: cta.contact }}
+      />
     </>
   );
 }

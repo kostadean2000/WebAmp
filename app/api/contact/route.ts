@@ -1,15 +1,17 @@
 import { NextResponse } from "next/server";
-import { validateContact, normalizeWebsite, requestTypes, type ContactPayload } from "@/lib/contact";
+import {
+  validateContact, normalizeWebsite, labelForService, labelForPackage, type ContactPayload,
+} from "@/lib/contact";
 
 /**
  * POST /api/contact
  *
  * Delivers contact-form submissions to one or both of:
  *   A) Email via Resend  → RESEND_API_KEY + CONTACT_TO_EMAIL (+ CONTACT_FROM_EMAIL)
- *   B) A JSON webhook    → CONTACT_WEBHOOK_URL (Zapier, Make, n8n, HubSpot, GoHighLevel…)
+ *   B) A JSON webhook    → CONTACT_WEBHOOK_URL (Zapier, Make, n8n, your CRM's inbound webhook…)
  *
  * If neither is configured the endpoint returns 503 so the visitor sees an honest
- * error (with a direct-email fallback) — it never pretends a lead was received.
+ * error (with a direct-email fallback). It never pretends a lead was received.
  */
 
 export const runtime = "nodejs";
@@ -35,16 +37,16 @@ const escapeHtml = (s: string) =>
 
 function toLead(p: ContactPayload) {
   return {
-    requestType: requestTypes.find((r) => r.value === p.requestType)?.label ?? p.requestType,
     name: p.name.trim(),
     business: p.business.trim(),
     email: p.email.trim(),
     phone: p.phone.trim(),
     website: normalizeWebsite(p.website),
     industry: p.industry,
-    services: p.services,
-    challenge: p.challenge,
+    services: p.services.map(labelForService),
+    package: p.package ? labelForPackage(p.package) : "",
     message: p.message.trim(),
+    consultationRequested: p.consultation,
     submittedAt: new Date().toISOString(),
     source: "webamp-website",
   };
@@ -52,16 +54,16 @@ function toLead(p: ContactPayload) {
 
 async function sendEmail(lead: ReturnType<typeof toLead>) {
   const rows = Object.entries({
-    "Request": lead.requestType,
-    "Name": lead.name,
-    "Business": lead.business,
-    "Email": lead.email,
-    "Phone": lead.phone || "—",
-    "Website": lead.website || "—",
-    "Industry": lead.industry || "—",
-    "Interested in": lead.services.join(", ") || "—",
-    "Biggest challenge": lead.challenge || "—",
-    "Additional info": lead.message || "—",
+    "Full name": lead.name,
+    Business: lead.business,
+    Email: lead.email,
+    Phone: lead.phone,
+    Website: lead.website || "—",
+    Industry: lead.industry,
+    "Services interested in": lead.services.join(", "),
+    Package: lead.package || "—",
+    "Wants a consultation call": lead.consultationRequested ? "Yes" : "No",
+    "Business & goals": lead.message,
   })
     .map(([k, v]) => `<tr><td style="padding:6px 12px;color:#666;vertical-align:top">${k}</td><td style="padding:6px 12px">${escapeHtml(v).replace(/\n/g, "<br>")}</td></tr>`)
     .join("");
@@ -73,8 +75,8 @@ async function sendEmail(lead: ReturnType<typeof toLead>) {
       from: process.env.CONTACT_FROM_EMAIL || "WebAmp Website <onboarding@resend.dev>",
       to: process.env.CONTACT_TO_EMAIL!.split(",").map((s) => s.trim()),
       reply_to: lead.email,
-      subject: `New lead: ${lead.business} — ${lead.requestType}`,
-      html: `<h2 style="font-family:sans-serif">New WebAmp website lead</h2><table style="font-family:sans-serif;font-size:14px;border-collapse:collapse">${rows}</table>`,
+      subject: `New inquiry: ${lead.business}${lead.package ? ` — ${lead.package.split(" — ")[0]} plan` : ""}`,
+      html: `<h2 style="font-family:sans-serif">New WebAmp website inquiry</h2><table style="font-family:sans-serif;font-size:14px;border-collapse:collapse">${rows}</table>`,
     }),
   });
   if (!res.ok) throw new Error(`Resend responded ${res.status}: ${await res.text()}`);
@@ -106,7 +108,6 @@ export async function POST(req: Request) {
   if (body.company_url) return NextResponse.json({ ok: true });
 
   const payload: ContactPayload = {
-    requestType: String(body.requestType ?? ""),
     name: String(body.name ?? ""),
     business: String(body.business ?? ""),
     email: String(body.email ?? ""),
@@ -114,8 +115,9 @@ export async function POST(req: Request) {
     website: String(body.website ?? ""),
     industry: String(body.industry ?? ""),
     services: Array.isArray(body.services) ? body.services.map(String).slice(0, 12) : [],
-    challenge: String(body.challenge ?? ""),
+    package: String(body.package ?? ""),
     message: String(body.message ?? ""),
+    consultation: body.consultation === true,
     consent: body.consent === true,
   };
 
@@ -145,10 +147,7 @@ export async function POST(req: Request) {
   results.forEach((r) => r.status === "rejected" && console.error("[contact] delivery failed:", r.reason));
 
   if (!delivered) {
-    return NextResponse.json(
-      { ok: false, error: "delivery_failed", message: "We couldn't deliver your message just now." },
-      { status: 502 },
-    );
+    return NextResponse.json({ ok: false, error: "delivery_failed", message: "We couldn't deliver your message just now." }, { status: 502 });
   }
   return NextResponse.json({ ok: true });
 }

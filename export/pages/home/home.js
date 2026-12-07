@@ -17,7 +17,7 @@
      * and NOTHING is sent — it never pretends a lead was received.
      */
     formEndpoint: "",
-    /** Optional scheduling link (Calendly, Cal.com…). If set, "Book a Strategy Call" buttons open it. */
+    /** Optional scheduling link (Calendly, Cal.com…). If set, "Book a Consultation" buttons open it. */
     bookingUrl: "",
   };
   /* ═════════════════════════════════════════════════════════════════════════ */
@@ -25,46 +25,61 @@
   var DATA = {
     "menuIcons": "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"24\" height=\"24\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" class=\"lucide lucide-menu size-5\" aria-hidden=\"true\"><path d=\"M4 5h16\"></path><path d=\"M4 12h16\"></path><path d=\"M4 19h16\"></path></svg>",
     "closeIcon": "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"24\" height=\"24\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" class=\"lucide lucide-x size-5\" aria-hidden=\"true\"><path d=\"M18 6 6 18\"></path><path d=\"m6 6 12 12\"></path></svg>",
-    "eco": [
+    "steps": [
       {
-        "title": "Website",
-        "text": "Your always-on storefront. Every page is built to guide visitors toward a call, booking or quote request."
+        "n": "01",
+        "title": "ATTRACT",
+        "summary": "Bring potential customers to your business with a strong website, local SEO and a well-managed Google Business Profile.",
+        "details": [
+          "Conversion-focused website",
+          "Local SEO",
+          "Google Business Profile support",
+          "More visibility in local search"
+        ]
       },
       {
-        "title": "Leads",
-        "text": "Form fills, chats, calls and messages are captured automatically and routed into one place."
+        "n": "02",
+        "title": "CAPTURE",
+        "summary": "Make sure every call, form and message becomes a tracked lead instead of a missed opportunity.",
+        "details": [
+          "Lead capture forms",
+          "Missed-call text-back",
+          "AI website chat",
+          "Every lead logged in your CRM"
+        ]
       },
       {
-        "title": "AI assistant",
-        "text": "Answers common questions instantly, qualifies inquiries and hands warm leads to you or your calendar."
+        "n": "03",
+        "title": "CONVERT",
+        "summary": "Turn inquiries into booked appointments and paying customers with fast replies and easy scheduling.",
+        "details": [
+          "Instant lead response",
+          "Online appointment booking",
+          "Estimate follow-up",
+          "Organized sales pipeline"
+        ]
       },
       {
-        "title": "Booking",
-        "text": "Customers pick a time that works — reminders go out automatically to reduce no-shows."
+        "n": "04",
+        "title": "AUTOMATE",
+        "summary": "Hand repetitive tasks to automation so your team spends time on customers, not admin.",
+        "details": [
+          "Appointment reminders",
+          "Automated follow-ups",
+          "AI receptionist",
+          "SMS and email workflows"
+        ]
       },
       {
-        "title": "CRM",
-        "text": "Every contact, conversation and deal stage in one pipeline, so you always know who to follow up with."
-      },
-      {
-        "title": "Email & SMS",
-        "text": "Timely follow-ups, confirmations and nurture messages — SMS only to customers who've opted in."
-      },
-      {
-        "title": "Automations",
-        "text": "The connective tissue: triggers and workflows that move information between tools without manual work."
-      },
-      {
-        "title": "Reviews",
-        "text": "Happy customers get a friendly review request after each job; feedback is monitored for you."
-      },
-      {
-        "title": "Campaigns",
-        "text": "Email campaigns and funnels that bring past customers back and convert new prospects."
-      },
-      {
-        "title": "Analytics",
-        "text": "Dashboards that connect traffic and marketing to real leads, bookings and revenue."
+        "n": "05",
+        "title": "RETAIN",
+        "summary": "Keep customers coming back and turn great service into reviews and referrals.",
+        "details": [
+          "Automated review requests",
+          "Customer feedback workflows",
+          "Reactivation campaigns",
+          "Repeat-business reminders"
+        ]
       }
     ]
   };
@@ -131,9 +146,9 @@
     if (history.replaceState) history.replaceState(null, "", href);
   });
 
-  /* ── Booking link on the "Book a Strategy Call" buttons ── */
+  /* ── Booking link on the "Book a Consultation" buttons ── */
   if (CONFIG.bookingUrl) {
-    $$('a[data-intent="strategy-call"]').forEach(function (a) {
+    $$('a[data-intent="consultation"]').forEach(function (a) {
       a.setAttribute("href", CONFIG.bookingUrl);
       a.setAttribute("target", "_blank");
       a.setAttribute("rel", "noopener noreferrer");
@@ -159,33 +174,43 @@
     }, 3200);
   }
 
-
-  /* ── Growth-system diagram ── */
-  var ecoBtns = $$("[data-wa-eco]");
-  function selectEco(i) {
-    ecoBtns.forEach(function (b) { b.setAttribute("aria-pressed", String(+b.getAttribute("data-wa-eco") === i)); });
-    $$("[data-wa-eco-line]").forEach(function (l) { l.setAttribute("data-on", String(+l.getAttribute("data-wa-eco-line") === i)); });
-    $$("[data-wa-eco-bar]").forEach(function (b) { b.setAttribute("data-on", String(+b.getAttribute("data-wa-eco-bar") === i)); });
-    $('[data-wa="eco-title"]').textContent = DATA.eco[i].title;
-    $('[data-wa="eco-text"]').textContent = DATA.eco[i].text;
-    var srcIcon = $('[data-wa-eco="' + i + '"] svg');
-    var icon = $('[data-wa="eco-icon"]');
-    if (srcIcon && icon) {
-      var svg = srcIcon.cloneNode(true);
-      svg.setAttribute("class", "size-5");
-      icon.innerHTML = "";
-      icon.appendChild(svg);
-    }
-    restartAnimation($('[data-wa="eco-detail"]'));
+  /* ── "How it works" step tabs ── */
+  var stepTabs = $$("[data-wa-step]");
+  var detailTpl = $('[data-wa="step-details"] li');
+  detailTpl = detailTpl && detailTpl.cloneNode(true);
+  function selectStep(i, focus) {
+    var s = DATA.steps[i];
+    stepTabs.forEach(function (t, j) {
+      t.setAttribute("aria-selected", String(i === j));
+      t.setAttribute("data-done", String(j <= i));
+      t.tabIndex = i === j ? 0 : -1;
+    });
+    if (focus) stepTabs[i].focus();
+    var bar = $('[data-wa="step-progress"]');
+    if (bar) bar.style.width = (i / (stepTabs.length - 1)) * 100 + "%";
+    $("#step-panel").setAttribute("aria-labelledby", "step-tab-" + i);
+    $('[data-wa="step-n"]').textContent = s.n;
+    $('[data-wa="step-title"]').textContent = s.title;
+    $('[data-wa="step-summary"]').textContent = s.summary;
+    var ul = $('[data-wa="step-details"]');
+    ul.innerHTML = "";
+    s.details.forEach(function (d) {
+      var item = detailTpl.cloneNode(true);
+      item.lastElementChild.textContent = d;
+      ul.appendChild(item);
+    });
+    restartAnimation($('[data-wa="step-text"]'));
+    restartAnimation(ul);
   }
-  var ecoActive = 0;
-  ecoBtns.forEach(function (b) {
-    var i = +b.getAttribute("data-wa-eco");
-    var go = function () { if (ecoActive !== i) { ecoActive = i; selectEco(i); } };
-    b.addEventListener("click", go);
-    b.addEventListener("mouseenter", go);
-    b.addEventListener("focus", go);
+  stepTabs.forEach(function (t, i) {
+    t.addEventListener("click", function () { selectStep(i); });
+    t.addEventListener("keydown", function (e) {
+      var n = stepTabs.length;
+      if (e.key === "ArrowRight") selectStep((i + 1) % n, true);
+      if (e.key === "ArrowLeft") selectStep((i - 1 + n) % n, true);
+    });
   });
+
 
 
   /* ── Footer year ── */

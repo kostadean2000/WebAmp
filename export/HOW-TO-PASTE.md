@@ -4,10 +4,10 @@ Each tab of the site is its own page with its own stylesheet, HTML and script. T
 
 | Page | Builder address | Files | Script includes |
 |---|---|---|---|
-| Home | `/` | `pages/home/home.{css,html,js}` | lead notification, growth diagram |
-| Services | `/services` | `pages/services/…` | process tabs |
+| Home | `/` | `pages/home/home.{css,html,js}` | sample lead notification, growth-system stage tabs |
+| Services | `/services` | `pages/services/…` | menu and animations only |
+| About | `/about` | `pages/about/…` | approach stage tabs |
 | Pricing | `/pricing` | `pages/pricing/…` | menu and animations only |
-| About | `/about` | `pages/about/…` | process tabs |
 | Contact | `/contact` | `pages/contact/…` | contact form |
 
 The `paste/` folder holds the same code already wrapped for pasting:
@@ -30,22 +30,22 @@ Then open http://localhost:8000.
 5. Hide the builder's own header and footer on that page.
 
 ## How the pages connect
-- The tabs link to `/`, `/services`, `/pricing`, `/about` and `/contact`. If your builder uses other addresses, find and replace them in each page's HTML.
+- The tabs link to `/`, `/services`, `/about`, `/pricing` and `/contact`. If your builder uses other addresses, find and replace them in each page's HTML.
 - On the Home page, "Learn more" on a service opens `/services#<service>` and jumps to that service.
-- Buttons such as "Choose Growth" or "Get a free audit" open `/contact?intent=…`, and the Contact page preselects the matching option in the form.
+- Pricing buttons open `/contact?package=…`, service buttons open `/contact?service=…`, and "Book a Consultation" opens `/contact?intent=consultation`. The Contact page preselects the matching option in the form.
 - The footer links to `/privacy` and `/terms`. Create those pages or change the links.
 
 ## Settings (top of each script)
 ```js
 var CONFIG = {
   formEndpoint: "",   // Formspree / Zapier / Make / CRM webhook. Used on the Contact page (the page with the form).
-  bookingUrl: "",     // optional Calendly/Cal.com link for every "Book a Strategy Call" button
+  bookingUrl: "",     // optional Calendly/Cal.com link for every "Book a Consultation" button
 };
 ```
 The Paste Kit fills these in for you if you type them into its settings box. Until `formEndpoint` is set, the form tells visitors it isn't connected yet and sends nothing.
 
 Each submission is sent as JSON:
-`requestType, requestLabel, name, business, email, phone, website, industry, services[], challenge, message, consent, submittedAt, source`
+`name, business, email, phone, website, industry, services[], package, message, consultationRequested, submittedAt, source`
 
 ## Good to know
 - **Scoped styles.** Every CSS rule is scoped to `.webamp-site`, so the code won't restyle anything else on your site.

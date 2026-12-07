@@ -1,19 +1,18 @@
 import type { Metadata } from "next";
 import { ContactSection } from "@/components/sections/Contact";
-import { FAQ } from "@/components/sections/FAQ";
 
 export const metadata: Metadata = {
-  title: "Contact — Book a Free Strategy Call or Growth Audit",
+  title: "Contact — Let's Talk About Growing Your Business",
   description:
-    "Request a free website audit, business growth assessment or strategy call with WebAmp. Tell us about your business and we'll recommend the highest-impact next steps.",
+    "Tell WebAmp about your business and goals. Request a free consultation about websites, CRM, AI automation, appointment booking, reviews or local SEO.",
   alternates: { canonical: "/contact" },
+  openGraph: { url: "/contact", title: "Contact WebAmp" },
 };
 
 export default function ContactPage() {
   return (
     <div className="pt-16">
-      <ContactSection headingLevel="h1" />
-      <FAQ />
+      <ContactSection />
     </div>
   );
 }

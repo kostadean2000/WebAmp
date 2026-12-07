@@ -1,23 +1,18 @@
 import {
-  House, Snowflake, Wrench, Hammer, HardHat, SprayCan, Car, Building, Flower2, Toothbrush,
-  Dumbbell, HeartPulse, UtensilsCrossed, Briefcase, Store, MonitorSmartphone, Bot, Funnel,
-  Search, Megaphone, Star, ChartLine, type LucideIcon,
+  Snowflake, Wrench, Hammer, Bug, Flower2, Toothbrush, Store, MonitorSmartphone, Bot, Funnel, CalendarCheck, Star, Search,
+  type LucideIcon,
 } from "lucide-react";
 import type { ServiceSlug } from "@/lib/site";
 
-export const industryIcons: Record<string, LucideIcon> = {
-  House, Snowflake, Wrench, Hammer, HardHat, SprayCan, Car, Building, Flower2, Toothbrush,
-  Dumbbell, HeartPulse, UtensilsCrossed, Briefcase, Store,
-};
+export const industryIcons: Record<string, LucideIcon> = { Snowflake, Wrench, Hammer, Bug, Flower2, Toothbrush, Store };
 
 export const serviceIcons: Record<ServiceSlug, LucideIcon> = {
   websites: MonitorSmartphone,
-  automation: Bot,
+  "ai-automation": Bot,
   "leads-crm": Funnel,
-  seo: Search,
-  marketing: Megaphone,
+  booking: CalendarCheck,
   reputation: Star,
-  analytics: ChartLine,
+  seo: Search,
 };
 
 /* Simple brand glyphs (lucide no longer ships brand icons). */

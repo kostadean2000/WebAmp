@@ -111,8 +111,7 @@ function buildJs(key, html) {
     js = used ? js.replace(new RegExp(`[ \\t]*/\\*</?module:${mod}>\\*/\\n`, "g"), "") : js.replace(re, "\n");
   }
   const pageData = { menuIcons: data.menuIcons, closeIcon: data.closeIcon };
-  if (uses.process) pageData.steps = data.steps;
-  if (uses.eco) pageData.eco = data.eco;
+  if (uses.process) pageData.steps = data.steps[key];
   if (uses.form) {
     Object.assign(pageData, {
       fieldError: data.fieldError,
