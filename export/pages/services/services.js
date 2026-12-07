@@ -1,6 +1,6 @@
 /*!
  * WebAmp — website builder JavaScript · Services page
- * Paste this AFTER the WebAmp HTML block, in this page's footer / "before </body>" code area.
+ * Go High Level: Page → Settings → Tracking Code → Footer Code (paste including the <script> tags).
  * No libraries, no build step. Everything is scoped to the `.webamp-site` element.
  */
 (function () {
@@ -9,14 +9,16 @@
   /* ═════════════════════════ SETTINGS — EDIT THESE ═════════════════════════ */
   var CONFIG = {
     /**
-     * Where contact-form submissions are POSTed as JSON. Paste ONE of:
-     *  - a Formspree endpoint ............ https://formspree.io/f/xxxxxxx
+     * Where contact-form submissions are sent. Paste ONE of:
+     *  - a Formspree endpoint ............ https://formspree.io/f/xxxxxxx   (use sendAs: "form")
      *  - a Zapier / Make / n8n webhook ... https://hooks.zapier.com/hooks/catch/...
-     *  - your CRM's inbound webhook (HubSpot, GoHighLevel, etc.)
-     * While this is empty, the form shows an honest "not connected yet" message
-     * and NOTHING is sent — it never pretends a lead was received.
+     *  - a Go High Level inbound webhook (Automation → Workflow → Inbound Webhook trigger).
+     *    Test it: if GHL blocks requests from the browser, the form shows an error (never a fake success).
+     * While this is empty, the form shows an honest "not connected yet" message and NOTHING is sent.
      */
     formEndpoint: "",
+    /** "json" (default) or "form" (URL-encoded; works with Formspree and endpoints that block JSON from browsers). */
+    sendAs: "json",
     /** Optional scheduling link (Calendly, Cal.com…). If set, "Book a Consultation" buttons open it. */
     bookingUrl: "",
   };

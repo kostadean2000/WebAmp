@@ -174,7 +174,7 @@ export function ContactForm() {
         <Field id="business" label="Business Name" required error={errors.business}>
           <input id="business" name="business" autoComplete="organization" value={data.business} onChange={(e) => set("business", e.target.value)}
             aria-invalid={!!errors.business} aria-describedby={describedBy("business")} aria-required
-            className={cn(inputCls, border("business"))} placeholder="Smith Heating & Air" />
+            className={cn(inputCls, border("business"))} placeholder="Smith Family Dental" />
         </Field>
         <Field id="email" label="Email Address" required error={errors.email}>
           <input id="email" name="email" type="email" inputMode="email" autoComplete="email" value={data.email} onChange={(e) => set("email", e.target.value)}
@@ -222,9 +222,9 @@ export function ContactForm() {
         {errors.services && <FieldError id="services" message={errors.services} />}
       </fieldset>
 
-      <Field id="package" label="Package" error={errors.package} hint="Pick a plan if you already know which one you want.">
+      <Field id="package" label="Plan" error={errors.package}>
         <select id="package" name="package" value={data.package} onChange={(e) => set("package", e.target.value)}
-          aria-describedby={describedBy("package", true)} className={cn(inputCls, selectArrow, border("package"))}>
+          aria-describedby={describedBy("package")} className={cn(inputCls, selectArrow, border("package"))}>
           {packageOptions.map((o) => (
             <option key={o.value} value={o.value} className="text-fg">{o.label}</option>
           ))}
@@ -232,7 +232,7 @@ export function ContactForm() {
       </Field>
 
       <Field id="message" label="Tell Us About Your Business and Goals" required error={errors.message}
-        hint="What do you want to improve? For example: more leads, faster follow-up, fewer no-shows, more reviews.">
+        hint="For example: more booked consults, faster follow-up, fewer missed calls.">
         <textarea id="message" name="message" rows={5} value={data.message} onChange={(e) => set("message", e.target.value)}
           aria-invalid={!!errors.message} aria-describedby={describedBy("message", true)} aria-required maxLength={3000}
           className={cn(inputCls, "resize-y", border("message"))} />

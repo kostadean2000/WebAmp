@@ -17,8 +17,7 @@ export function Footer() {
           <div className="lg:col-span-4">
             <LogoStacked className="w-36" />
             <p className="mt-6 max-w-sm text-sm leading-relaxed text-fg-muted">
-              WebAmp helps local businesses attract more customers, capture more leads and automate the busywork with modern websites,
-              CRM, AI automation, booking and review systems.
+              Websites, CRM and AI automation for high-ticket clinics and contractors.
             </p>
             <Button href={cta.consultation} size="sm" className="mt-6">
               Book a free consultation

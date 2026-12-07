@@ -1,43 +1,69 @@
-import { industries, cta } from "@/lib/site";
+import { HardHat, Stethoscope } from "lucide-react";
+import { markets, cta } from "@/lib/site";
 import { industryIcons } from "@/components/ui/icons";
 import { Section, SectionHeader } from "@/components/ui/Section";
 import { Reveal } from "@/components/ui/Reveal";
 import { Button } from "@/components/ui/Button";
+import { cn } from "@/lib/cn";
 
+const groupIcons = { healthcare: Stethoscope, contractors: HardHat };
+
+/** "Who we serve": the two high-ticket markets WebAmp focuses on. */
 export function Industries() {
   return (
     <Section id="industries" labelledBy="industries-title">
       <SectionHeader
         id="industries-title"
-        eyebrow="Industries we help"
+        eyebrow="Who we serve"
         title={
           <>
-            Built for businesses that run on <span className="text-gradient">calls, quotes and appointments</span>
+            Built for <span className="text-gradient">high-ticket</span> businesses
           </>
         }
-        description="We know how local service businesses win work, so every system is set up around the way your customers actually buy."
+        description="When a single patient or job is worth thousands, every missed call matters."
       />
 
-      <ul className="mt-16 flex flex-wrap justify-center gap-3">
-        {industries.map((ind, i) => {
-          const Icon = industryIcons[ind.icon];
+      <div className="mt-14 grid gap-5 lg:grid-cols-2">
+        {markets.map((m, i) => {
+          const GroupIcon = groupIcons[m.id];
+          const dark = i === 0;
           return (
-            <Reveal as="li" key={ind.name} delay={(i % 4) * 50} className="w-[calc(50%-0.375rem)] sm:w-[calc(33.333%-0.5rem)] lg:w-[calc(25%-0.5625rem)]">
-              <div className="group card-surface relative h-full overflow-hidden rounded-2xl p-5 transition-all duration-300 hover:-translate-y-1 hover:border-amp-400/40">
-                <div aria-hidden className="absolute inset-0 bg-gradient-to-br from-amp-500/0 to-volt-500/0 transition-colors duration-500 group-hover:from-amp-500/8 group-hover:to-volt-500/5" />
-                <span className="relative flex size-11 items-center justify-center rounded-xl bg-amp-500/10 text-accent">
-                  <Icon aria-hidden className="size-5.5" strokeWidth={1.8} />
-                </span>
-                <h3 className="relative mt-4 font-semibold text-fg">{ind.name}</h3>
-                <p className="relative mt-1 text-[13px] leading-snug text-fg-muted">{ind.note}</p>
+            <Reveal key={m.id} delay={i * 90} className="h-full">
+              <div
+                className={cn(
+                  "relative h-full overflow-hidden rounded-[2rem] p-7 sm:p-9",
+                  dark ? "theme-dark ring-gradient bg-surface-2 bg-gradient-to-br from-amp-600/30 via-surface-2 to-volt-500/15" : "card-surface",
+                )}
+              >
+                <div aria-hidden className="absolute -top-24 -right-24 size-72 rounded-full bg-[radial-gradient(closest-side,rgb(49_197_244/0.18),transparent)]" />
+                <div className="relative flex items-center gap-4">
+                  <span className="flex size-14 items-center justify-center rounded-2xl bg-gradient-to-br from-amp-500 to-volt-500 text-white shadow-[0_10px_30px_-10px_rgb(13_139_255/0.8)]">
+                    <GroupIcon aria-hidden className="size-6" />
+                  </span>
+                  <div>
+                    <h3 className="text-2xl font-semibold text-fg">{m.name}</h3>
+                    <p className="mt-1 text-fg-muted">{m.note}</p>
+                  </div>
+                </div>
+                <ul className="relative mt-7 grid gap-3 sm:grid-cols-2">
+                  {m.segments.map((seg) => {
+                    const Icon = industryIcons[seg.icon];
+                    return (
+                      <li key={seg.name} className="rounded-2xl border border-line bg-tint p-5">
+                        <Icon aria-hidden className="size-6 text-accent" strokeWidth={1.8} />
+                        <p className="mt-3 font-semibold text-fg">{seg.name}</p>
+                        <p className="mt-1 text-sm leading-snug text-fg-muted">{seg.detail}</p>
+                      </li>
+                    );
+                  })}
+                </ul>
               </div>
             </Reveal>
           );
         })}
-      </ul>
+      </div>
 
-      <Reveal className="mt-10 flex flex-col items-center gap-3 text-center">
-        <p className="text-fg-muted">Run a different kind of local business? We can likely help.</p>
+      <Reveal className="mt-10 flex justify-center">
         <Button href={cta.contact} variant="secondary">
           Contact Us
         </Button>

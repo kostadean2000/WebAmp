@@ -1,6 +1,6 @@
 /*!
  * WebAmp — website builder JavaScript · Home page
- * Paste this AFTER the WebAmp HTML block, in this page's footer / "before </body>" code area.
+ * Go High Level: Page → Settings → Tracking Code → Footer Code (paste including the <script> tags).
  * No libraries, no build step. Everything is scoped to the `.webamp-site` element.
  */
 (function () {
@@ -9,14 +9,16 @@
   /* ═════════════════════════ SETTINGS — EDIT THESE ═════════════════════════ */
   var CONFIG = {
     /**
-     * Where contact-form submissions are POSTed as JSON. Paste ONE of:
-     *  - a Formspree endpoint ............ https://formspree.io/f/xxxxxxx
+     * Where contact-form submissions are sent. Paste ONE of:
+     *  - a Formspree endpoint ............ https://formspree.io/f/xxxxxxx   (use sendAs: "form")
      *  - a Zapier / Make / n8n webhook ... https://hooks.zapier.com/hooks/catch/...
-     *  - your CRM's inbound webhook (HubSpot, GoHighLevel, etc.)
-     * While this is empty, the form shows an honest "not connected yet" message
-     * and NOTHING is sent — it never pretends a lead was received.
+     *  - a Go High Level inbound webhook (Automation → Workflow → Inbound Webhook trigger).
+     *    Test it: if GHL blocks requests from the browser, the form shows an error (never a fake success).
+     * While this is empty, the form shows an honest "not connected yet" message and NOTHING is sent.
      */
     formEndpoint: "",
+    /** "json" (default) or "form" (URL-encoded; works with Formspree and endpoints that block JSON from browsers). */
+    sendAs: "json",
     /** Optional scheduling link (Calendly, Cal.com…). If set, "Book a Consultation" buttons open it. */
     bookingUrl: "",
   };
@@ -29,56 +31,51 @@
       {
         "n": "01",
         "title": "ATTRACT",
-        "summary": "Bring potential customers to your business with a strong website, local SEO and a well-managed Google Business Profile.",
+        "summary": "Get found by people searching for your high-value services.",
         "details": [
-          "Conversion-focused website",
+          "Website",
           "Local SEO",
-          "Google Business Profile support",
-          "More visibility in local search"
+          "Google Business Profile"
         ]
       },
       {
         "n": "02",
         "title": "CAPTURE",
-        "summary": "Make sure every call, form and message becomes a tracked lead instead of a missed opportunity.",
+        "summary": "Turn every call, form and message into a tracked lead.",
         "details": [
-          "Lead capture forms",
           "Missed-call text-back",
-          "AI website chat",
-          "Every lead logged in your CRM"
+          "AI chat",
+          "CRM pipeline"
         ]
       },
       {
         "n": "03",
         "title": "CONVERT",
-        "summary": "Turn inquiries into booked appointments and paying customers with fast replies and easy scheduling.",
+        "summary": "Respond instantly and book the appointment.",
         "details": [
-          "Instant lead response",
-          "Online appointment booking",
-          "Estimate follow-up",
-          "Organized sales pipeline"
+          "Instant replies",
+          "Online booking",
+          "Estimate follow-up"
         ]
       },
       {
         "n": "04",
         "title": "AUTOMATE",
-        "summary": "Hand repetitive tasks to automation so your team spends time on customers, not admin.",
+        "summary": "Let automation handle reminders and follow-ups.",
         "details": [
-          "Appointment reminders",
-          "Automated follow-ups",
           "AI receptionist",
+          "Reminders",
           "SMS and email workflows"
         ]
       },
       {
         "n": "05",
         "title": "RETAIN",
-        "summary": "Keep customers coming back and turn great service into reviews and referrals.",
+        "summary": "Earn reviews, referrals and repeat business.",
         "details": [
-          "Automated review requests",
-          "Customer feedback workflows",
+          "Review requests",
           "Reactivation campaigns",
-          "Repeat-business reminders"
+          "Recall reminders"
         ]
       }
     ]

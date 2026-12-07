@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { Check, CircleHelp, Settings2, Sparkles, Target } from "lucide-react";
+import { Check } from "lucide-react";
 import { services, cta } from "@/lib/site";
 import { serviceIcons } from "@/components/ui/icons";
 import { PageHero } from "@/components/sections/PageHero";
@@ -9,9 +9,9 @@ import { CTABand } from "@/components/sections/CTABand";
 import { cn } from "@/lib/cn";
 
 export const metadata: Metadata = {
-  title: "Services — Websites, AI Automation, CRM, Booking, Reviews & SEO",
+  title: "Services — Websites, AI Receptionists, CRM, Booking, Reviews & SEO",
   description:
-    "Website design, AI automation and AI receptionists, lead generation and CRM, appointment booking and follow-up, review management and local SEO for local service businesses.",
+    "Websites, AI receptionists, CRM, booking, reviews and SEO for dental practices, imaging centers, plumbers and electricians.",
   alternates: { canonical: "/services" },
   openGraph: { url: "/services", title: "WebAmp Services" },
 };
@@ -23,12 +23,12 @@ export default function ServicesPage() {
         eyebrow="Services"
         title={
           <>
-            The systems that help <span className="text-gradient">local businesses grow</span>
+            Everything you need to <span className="text-gradient">win high-value clients</span>
           </>
         }
-        description="Six services that work on their own or together as one connected growth system. Here's what each one does, why it matters and how we set it up."
+        description="Use one service or combine them into a complete system."
       >
-        <nav aria-label="Jump to a service" className="mt-10 flex flex-wrap justify-center gap-2">
+        <nav aria-label="Jump to a service" className="mt-9 flex flex-wrap justify-center gap-2">
           {services.map((s) => {
             const Icon = serviceIcons[s.slug];
             return (
@@ -45,81 +45,40 @@ export default function ServicesPage() {
         </nav>
       </PageHero>
 
-      <div className="mx-auto max-w-7xl space-y-8 px-5 pb-8 sm:px-8">
+      <div className="mx-auto grid max-w-7xl gap-5 px-5 pb-8 sm:px-8 lg:grid-cols-2">
         {services.map((s, i) => {
           const Icon = serviceIcons[s.slug];
-          const dark = i % 2 === 1;
+          const dark = i === 1 || i === 2 || i === 5;
           return (
-            <Reveal key={s.slug}>
+            <Reveal key={s.slug} className="h-full">
               <section
                 id={s.slug}
                 aria-labelledby={`${s.slug}-title`}
                 className={cn(
-                  "relative scroll-mt-6 overflow-hidden rounded-[2rem] p-7 sm:p-10 lg:p-12",
-                  dark ? "theme-dark ring-gradient bg-surface-2 bg-gradient-to-br from-amp-600/20 via-surface-2 to-volt-500/10" : "card-surface",
+                  "relative flex h-full scroll-mt-6 flex-col overflow-hidden rounded-[2rem] p-7 sm:p-9",
+                  dark ? "theme-dark ring-gradient bg-surface-2 bg-gradient-to-br from-amp-600/25 via-surface-2 to-volt-500/10" : "card-surface",
                 )}
               >
-                <div aria-hidden className="absolute -top-40 -right-40 size-96 rounded-full bg-[radial-gradient(closest-side,rgb(13_139_255/0.14),transparent)]" />
-                <div className="relative grid gap-10 lg:grid-cols-[1.05fr_1fr] lg:gap-14">
-                  <div>
-                    <div className="flex items-center gap-4">
-                      <span className="flex size-14 items-center justify-center rounded-2xl bg-gradient-to-br from-amp-500 to-volt-500 text-white shadow-[0_10px_30px_-10px_rgb(13_139_255/0.8)]">
-                        <Icon aria-hidden className="size-6" />
-                      </span>
-                      <span className="font-mono text-sm text-fg-subtle">
-                        0{i + 1} / 0{services.length}
-                      </span>
-                    </div>
-                    <h2 id={`${s.slug}-title`} className="mt-6 text-3xl font-semibold text-fg sm:text-4xl">
-                      {s.title}
-                    </h2>
-                    <p className="mt-4 text-lg leading-relaxed text-fg-muted">{s.summary}</p>
-
-                    <dl className="mt-8 grid gap-4 sm:grid-cols-2">
-                      {[
-                        { icon: Sparkles, label: "What it does", text: s.what },
-                        { icon: CircleHelp, label: "Why your business needs it", text: s.why },
-                        { icon: Settings2, label: "How WebAmp implements it", text: s.how },
-                      ].map((b) => (
-                        <div key={b.label} className={cn("rounded-2xl border border-line bg-tint p-5", b.label.startsWith("How") && "sm:col-span-2")}>
-                          <dt className="flex items-center gap-2 text-xs font-semibold tracking-wide text-accent uppercase">
-                            <b.icon aria-hidden className="size-4" /> {b.label}
-                          </dt>
-                          <dd className="mt-2 text-sm leading-relaxed text-fg-muted">{b.text}</dd>
-                        </div>
-                      ))}
-                    </dl>
-                  </div>
-
-                  <div className="flex flex-col">
-                    <h3 className="text-sm font-semibold tracking-wide text-fg-subtle uppercase">What&apos;s included</h3>
-                    <ul className="mt-4 grid gap-2.5">
-                      {s.features.map((f) => (
-                        <li key={f} className="flex items-center gap-3 rounded-xl border border-line bg-surface px-4 py-3 text-fg">
-                          <Check aria-hidden className="size-4 shrink-0 text-accent" strokeWidth={2.5} /> {f}
-                        </li>
-                      ))}
-                    </ul>
-
-                    <h3 className="mt-8 flex items-center gap-2 text-sm font-semibold tracking-wide text-fg-subtle uppercase">
-                      <Target aria-hidden className="size-4" /> Benefits
-                    </h3>
-                    <ul className="mt-3 grid gap-2">
-                      {s.benefits.map((b) => (
-                        <li key={b} className="flex items-start gap-2.5 text-fg">
-                          <span aria-hidden className="mt-2 size-1.5 shrink-0 rounded-full bg-gradient-to-r from-amp-400 to-cyan-400" />
-                          {b}
-                        </li>
-                      ))}
-                    </ul>
-
-                    <div className="mt-8 flex flex-wrap gap-3 lg:mt-auto lg:pt-8">
-                      <Button href={`/contact?service=${s.slug}`}>Ask About {s.short}</Button>
-                      <Button href={cta.pricing} variant="secondary">
-                        View Pricing
-                      </Button>
-                    </div>
-                  </div>
+                <div aria-hidden className="absolute -top-32 -right-32 size-80 rounded-full bg-[radial-gradient(closest-side,rgb(13_139_255/0.14),transparent)]" />
+                <span className="relative flex size-13 items-center justify-center rounded-2xl bg-gradient-to-br from-amp-500 to-volt-500 text-white shadow-[0_10px_30px_-10px_rgb(13_139_255/0.8)]">
+                  <Icon aria-hidden className="size-6" />
+                </span>
+                <h2 id={`${s.slug}-title`} className="relative mt-6 text-2xl font-semibold text-fg sm:text-3xl">
+                  {s.title}
+                </h2>
+                <p className="relative mt-3 text-lg leading-relaxed text-fg-muted">{s.summary}</p>
+                <ul className="relative mt-6 grid gap-2.5 sm:grid-cols-2">
+                  {s.features.map((f) => (
+                    <li key={f} className="flex items-start gap-2.5 text-fg">
+                      <Check aria-hidden className="mt-1 size-4 shrink-0 text-accent" strokeWidth={2.5} /> {f}
+                    </li>
+                  ))}
+                </ul>
+                <p className="relative mt-6 rounded-2xl border border-line bg-tint px-4 py-3 text-sm font-medium text-fg">
+                  <span className="text-accent">Result:</span> {s.result}
+                </p>
+                <div className="relative mt-auto flex flex-wrap gap-3 pt-7">
+                  <Button href={`/contact?service=${s.slug}`}>Ask About {s.short}</Button>
                 </div>
               </section>
             </Reveal>
@@ -128,8 +87,8 @@ export default function ServicesPage() {
       </div>
 
       <CTABand
-        title="Not sure which services you need?"
-        description="Tell us about your business and we'll recommend the right combination, from a single service to a complete growth system."
+        title="Not sure what you need?"
+        description="We'll recommend the right setup on a free consultation."
         primary={{ label: "Book a Free Consultation", href: cta.consultation }}
         secondary={{ label: "View Pricing", href: cta.pricing }}
       />

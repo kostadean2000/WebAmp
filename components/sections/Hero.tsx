@@ -17,7 +17,7 @@ export function Hero() {
         <div className="text-center lg:text-left">
           <p className="inline-flex items-center gap-2 rounded-full border border-line bg-tint px-4 py-1.5 text-[13px] text-fg-muted">
             <span className="size-1.5 rounded-full bg-amp-500 shadow-[0_0_10px_2px_rgb(13_139_255/0.5)]" aria-hidden />
-            Websites, CRM, AI automation & reviews for local businesses
+            For dental, imaging & radiology, plumbing and electrical businesses
           </p>
 
           <h1
@@ -28,8 +28,7 @@ export function Hero() {
           </h1>
 
           <p className="mx-auto mt-6 max-w-xl text-lg leading-relaxed text-fg-muted sm:text-xl lg:mx-0">
-            WebAmp helps businesses attract more customers, capture more leads, automate operations, and grow with powerful websites,
-            AI-driven solutions, and intelligent business systems.
+            Websites, CRM and AI automation that turn more calls and inquiries into high-value patients and jobs.
           </p>
 
           <div className="mt-9 flex flex-col items-center gap-3 sm:flex-row sm:justify-center lg:justify-start">
@@ -43,7 +42,7 @@ export function Hero() {
           </div>
 
           <ul className="mt-8 flex flex-wrap items-center justify-center gap-x-6 gap-y-2 text-sm text-fg-muted lg:justify-start">
-            {["Built for HVAC, plumbing, roofing, dental & more", "Set up and managed for you"].map((t) => (
+            {["Built for high-ticket clinics and contractors", "Set up and managed for you"].map((t) => (
               <li key={t} className="flex items-center gap-1.5">
                 <Check aria-hidden className="size-4 text-signal" strokeWidth={2.5} />
                 {t}

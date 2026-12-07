@@ -77,7 +77,7 @@ function StageTabs({ stages, label }: { stages: Stage[]; label: string }) {
             {stage.summary}
           </p>
         </div>
-        <ul key={`d${active}`} data-wa="step-details" className="grid animate-fade-in content-center gap-3 sm:grid-cols-2">
+        <ul key={`d${active}`} data-wa="step-details" className="grid animate-fade-in content-center gap-3">
           {stage.details.map((d) => (
             <li key={d} className="flex items-start gap-3 rounded-2xl border border-line bg-surface p-4 text-sm text-fg">
               <span aria-hidden className="mt-0.5 flex size-5 shrink-0 items-center justify-center rounded-full bg-amp-500/15">
@@ -93,72 +93,18 @@ function StageTabs({ stages, label }: { stages: Stage[]; label: string }) {
 }
 
 const growthStages: Stage[] = [
-  {
-    n: "01",
-    title: "ATTRACT",
-    icon: Magnet,
-    summary: "Bring potential customers to your business with a strong website, local SEO and a well-managed Google Business Profile.",
-    details: ["Conversion-focused website", "Local SEO", "Google Business Profile support", "More visibility in local search"],
-  },
-  {
-    n: "02",
-    title: "CAPTURE",
-    icon: Inbox,
-    summary: "Make sure every call, form and message becomes a tracked lead instead of a missed opportunity.",
-    details: ["Lead capture forms", "Missed-call text-back", "AI website chat", "Every lead logged in your CRM"],
-  },
-  {
-    n: "03",
-    title: "CONVERT",
-    icon: CalendarCheck,
-    summary: "Turn inquiries into booked appointments and paying customers with fast replies and easy scheduling.",
-    details: ["Instant lead response", "Online appointment booking", "Estimate follow-up", "Organized sales pipeline"],
-  },
-  {
-    n: "04",
-    title: "AUTOMATE",
-    icon: Workflow,
-    summary: "Hand repetitive tasks to automation so your team spends time on customers, not admin.",
-    details: ["Appointment reminders", "Automated follow-ups", "AI receptionist", "SMS and email workflows"],
-  },
-  {
-    n: "05",
-    title: "RETAIN",
-    icon: HeartHandshake,
-    summary: "Keep customers coming back and turn great service into reviews and referrals.",
-    details: ["Automated review requests", "Customer feedback workflows", "Reactivation campaigns", "Repeat-business reminders"],
-  },
+  { n: "01", title: "ATTRACT", icon: Magnet, summary: "Get found by people searching for your high-value services.", details: ["Website", "Local SEO", "Google Business Profile"] },
+  { n: "02", title: "CAPTURE", icon: Inbox, summary: "Turn every call, form and message into a tracked lead.", details: ["Missed-call text-back", "AI chat", "CRM pipeline"] },
+  { n: "03", title: "CONVERT", icon: CalendarCheck, summary: "Respond instantly and book the appointment.", details: ["Instant replies", "Online booking", "Estimate follow-up"] },
+  { n: "04", title: "AUTOMATE", icon: Workflow, summary: "Let automation handle reminders and follow-ups.", details: ["AI receptionist", "Reminders", "SMS and email workflows"] },
+  { n: "05", title: "RETAIN", icon: HeartHandshake, summary: "Earn reviews, referrals and repeat business.", details: ["Review requests", "Reactivation campaigns", "Recall reminders"] },
 ];
 
 const approachStages: Stage[] = [
-  {
-    n: "01",
-    title: "Understand",
-    icon: Search,
-    summary: "We learn how your business works today, where leads come from and where opportunities are being missed.",
-    details: ["Discovery consultation", "Review of your website and lead sources", "Your goals and service area", "Opportunities ranked by impact"],
-  },
-  {
-    n: "02",
-    title: "Strategize",
-    icon: Lightbulb,
-    summary: "We design a solution around your goals, choosing only the tools and automations that will make a difference.",
-    details: ["Recommended plan and scope", "Pipeline and workflow design", "Messaging that sounds like you", "Clear timeline before we start"],
-  },
-  {
-    n: "03",
-    title: "Implement",
-    icon: Hammer,
-    summary: "We build, connect and test your website, CRM and automation systems, then launch them with your team.",
-    details: ["System setup and integrations", "Automation and AI configuration", "End-to-end testing", "Team walkthrough at launch"],
-  },
-  {
-    n: "04",
-    title: "Optimize",
-    icon: TrendingUp,
-    summary: "We monitor performance and keep improving the system as your business and goals change.",
-    details: ["Performance monitoring", "Regular reporting", "Workflow improvements", "New capabilities as you grow"],
-  },
+  { n: "01", title: "Understand", icon: Search, summary: "We learn your business and where leads are being lost.", details: ["Discovery call", "Lead-flow review", "Clear goals"] },
+  { n: "02", title: "Strategize", icon: Lightbulb, summary: "We design the system around your goals.", details: ["Plan and scope", "Workflow design", "Timeline"] },
+  { n: "03", title: "Implement", icon: Hammer, summary: "We build, connect, test and launch it.", details: ["Setup and integrations", "AI configuration", "Team walkthrough"] },
+  { n: "04", title: "Optimize", icon: TrendingUp, summary: "We track results and keep improving.", details: ["Reporting", "Ongoing improvements", "New automations"] },
 ];
 
 export function GrowthSystem() {
@@ -172,7 +118,6 @@ export function GrowthSystem() {
             Five stages. <span className="text-gradient">One connected system.</span>
           </>
         }
-        description="Every WebAmp system is built around the full customer journey, from the first search to the repeat booking. Select a stage to see what it includes."
       />
       <StageTabs stages={growthStages} label="Growth system stages" />
     </Section>
@@ -186,7 +131,6 @@ export function Approach() {
         id="approach-title"
         eyebrow="Our approach"
         title="How we work with you"
-        description="A clear four-stage process, so you always know what's happening and what comes next."
       />
       <StageTabs stages={approachStages} label="Our approach stages" />
     </Section>

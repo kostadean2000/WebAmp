@@ -1,33 +1,30 @@
 /** Shared (client + server) contact form schema and validation. */
 
 export const industryOptions = [
-  "HVAC",
+  "Dental practice",
+  "Medical imaging / radiology",
+  "Other healthcare clinic",
   "Plumbing",
-  "Roofing",
-  "Pest Control",
-  "Med Spa",
-  "Dental",
-  "Home Services",
-  "Other local service business",
+  "Electrical",
+  "Other contractor",
   "Other",
 ] as const;
 
 /** Service options shown as chips. `value` matches the service slug used in links (/contact?service=…). */
 export const serviceOptions = [
-  { value: "websites", label: "Website design" },
-  { value: "ai-automation", label: "AI automation & AI receptionist" },
-  { value: "leads-crm", label: "Lead generation & CRM" },
-  { value: "booking", label: "Booking & follow-up" },
-  { value: "reputation", label: "Reviews & reputation" },
-  { value: "seo", label: "SEO & digital growth" },
+  { value: "websites", label: "Website" },
+  { value: "ai-automation", label: "AI receptionist & automation" },
+  { value: "leads-crm", label: "CRM & lead follow-up" },
+  { value: "booking", label: "Booking & reminders" },
+  { value: "reputation", label: "Reviews" },
+  { value: "seo", label: "SEO" },
   { value: "not-sure", label: "Not sure yet" },
 ] as const;
 
 export const packageOptions = [
-  { value: "", label: "No package selected yet" },
-  { value: "launch", label: "Launch — $297/month + $500 setup" },
-  { value: "growth", label: "Growth — $597/month + $1,000 setup" },
-  { value: "scale", label: "Scale — $997/month + $2,000 setup" },
+  { value: "", label: "No plan selected yet" },
+  { value: "launch", label: "Launch — $1,000/month" },
+  { value: "scale", label: "Scale — $2,000/month" },
 ] as const;
 
 export interface ContactPayload {
@@ -102,7 +99,7 @@ export function validateContact(p: ContactPayload): ContactErrors {
   if (p.package && !packageOptions.some((o) => o.value === p.package)) e.package = "Please choose a package from the list.";
 
   const message = p.message?.trim() ?? "";
-  if (message.length < 10) e.message = "Please tell us a little about your business and goals (at least 10 characters).";
+  if (message.length < 10) e.message = "Please add a short description (at least 10 characters).";
   else if (message.length > 3000) e.message = "Please keep this under 3,000 characters.";
 
   if (!p.consent) e.consent = "Please confirm we can contact you about your inquiry.";

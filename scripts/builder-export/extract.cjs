@@ -90,6 +90,11 @@ function transformPage() {
     sec.before(document.createComment(` ═════ ${label(sec)} ═════ `));
   });
   header.before(document.createComment(" ═════ TOP ROW / NAVIGATION ═════ "));
+  const formCard = root.querySelector("#contact-form");
+  if (formCard) {
+    formCard.before(document.createComment(" ═════ CONTACT FORM START — to use a native Go High Level form instead, replace everything down to CONTACT FORM END ═════ "));
+    formCard.after(document.createComment(" ═════ CONTACT FORM END ═════ "));
+  }
   root.querySelector("footer").before(document.createComment(" ═════ FOOTER ═════ "));
   return root.outerHTML;
 }
@@ -141,7 +146,7 @@ function transformPage() {
   await page.fill("#business", "Example Co");
   await page.fill("#email", "jordan@example.com");
   await page.fill("#phone", "555-123-4567");
-  await page.selectOption("#industry", "HVAC");
+  await page.selectOption("#industry", "Plumbing");
   await page.locator('#contact label:has-text("Not sure yet")').click();
   await page.fill("#message", "Example message for capturing markup.");
   await page.check("input[name=consent]");

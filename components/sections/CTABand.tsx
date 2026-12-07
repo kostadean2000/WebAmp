@@ -5,7 +5,7 @@ import { Reveal } from "@/components/ui/Reveal";
 
 export function CTABand({
   title = "Ready to Take Your Business to the Next Level?",
-  description = "Let's build a smarter system that helps your business attract, convert, and retain more customers.",
+  description = "Let's build a system that books more high-value patients and jobs.",
   primary = { label: "Let's Get Started", href: cta.contact },
   secondary,
 }: {

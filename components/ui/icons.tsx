@@ -1,10 +1,10 @@
 import {
-  Snowflake, Wrench, Hammer, Bug, Flower2, Toothbrush, Store, MonitorSmartphone, Bot, Funnel, CalendarCheck, Star, Search,
+  Wrench, Zap, Toothbrush, ScanLine, Stethoscope, HardHat, MonitorSmartphone, Bot, Funnel, CalendarCheck, Star, Search,
   type LucideIcon,
 } from "lucide-react";
 import type { ServiceSlug } from "@/lib/site";
 
-export const industryIcons: Record<string, LucideIcon> = { Snowflake, Wrench, Hammer, Bug, Flower2, Toothbrush, Store };
+export const industryIcons: Record<string, LucideIcon> = { Wrench, Zap, Toothbrush, ScanLine, Stethoscope, HardHat };
 
 export const serviceIcons: Record<ServiceSlug, LucideIcon> = {
   websites: MonitorSmartphone,

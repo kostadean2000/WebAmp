@@ -98,8 +98,7 @@ const pathOf = (u) => { const x = new URL(u); return x.pathname + x.search; };
     ["/", "Book a Consultation", "/contact?intent=consultation"],
     ["/services", "Ask About AI Automation", "/contact?service=ai-automation"],
     ["/about", "Contact WebAmp", "/contact"],
-    ["/pricing", "Get Started", "/contact?package=launch"],
-    ["/pricing", "Choose Growth", "/contact?package=growth"],
+    ["/pricing", "Choose Launch", "/contact?package=launch"],
     ["/pricing", "Choose Scale", "/contact?package=scale"],
   ];
   for (const [page, text, expect] of expectations) {
@@ -116,7 +115,7 @@ const pathOf = (u) => { const x = new URL(u); return x.pathname + x.search; };
 
   /* 5. Contact form preselection from links. */
   for (const [query, check] of [
-    ["?package=growth", async () => (await p.inputValue("#package")) === "growth" && (await p.isVisible("text=You selected the"))],
+    ["?package=launch", async () => (await p.inputValue("#package")) === "launch" && (await p.isVisible("text=You selected the"))],
     ["?package=scale", async () => (await p.inputValue("#package")) === "scale"],
     ["?service=seo", async () => p.isChecked('input[name=services][value="seo"]')],
     ["?intent=consultation", async () => p.isChecked("input[name=consultation]")],
@@ -160,11 +159,11 @@ const pathOf = (u) => { const x = new URL(u); return x.pathname + x.search; };
   await p.click("#contact form button[type=submit]");
   ok((await p.textContent("#email-error")).includes("valid email"), "email format validated");
   await p.fill("#name", "Test Owner");
-  await p.fill("#business", "Test Heating & Air");
+  await p.fill("#business", "Test Family Dental");
   await p.fill("#email", "owner@test.com");
   await p.fill("#phone", "(555) 123-4567");
-  await p.selectOption("#industry", "HVAC");
-  await p.locator('#contact label:has-text("Booking & follow-up")').click();
+  await p.selectOption("#industry", "Dental practice");
+  await p.locator('#contact label:has-text("Booking & reminders")').click();
   await p.fill("#message", "We miss calls while on jobs and want faster follow-up.");
   await p.check("input[name=consent]");
   // Unconfigured backend → honest error, nothing pretends to be sent.

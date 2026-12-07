@@ -19,18 +19,18 @@ Five main pages, each its own route, plus two legal pages linked from the footer
 
 | Route | Contents |
 |---|---|
-| `/` Home | Hero with dashboard visual, What We Do (6 services → `/services#…`), the five-stage WebAmp Growth System, Why Choose WebAmp, Industries We Help, final call to action |
-| `/services` | One section per service: what it does, why a business needs it, how WebAmp implements it, benefits, what's included, and an "Ask About…" button that preselects that service on the contact form |
-| `/about` | About WebAmp, mission, four-stage approach, why WebAmp, call to action |
-| `/pricing` | Launch / Growth (recommended) / Scale with setup fees, usage-based charges notice, comparison table, pricing FAQ |
-| `/contact` | Contact form, consultation call-to-action, contact details, what happens next |
+| `/` Home | Hero, What We Do (6 services → `/services#…`), five-stage Growth System, Why WebAmp, Who We Serve (healthcare clinics and contractors), call to action |
+| `/services` | One card per service: summary, what's included, result, and an "Ask About…" button that preselects that service on the contact form |
+| `/about` | About, mission, four-stage approach, why WebAmp, call to action |
+| `/pricing` | Launch ($1,000/month) and Scale ($2,000/month), usage-based charges note, pricing FAQ |
+| `/contact` | Contact form, consultation call-to-action, contact details |
 | `/privacy`, `/terms` | Templates that need legal review (not part of the main navigation) |
 
 ### Links that preselect the contact form
 
 | Link | Effect |
 |---|---|
-| `/contact?package=growth` (`launch`, `scale`) | Selects that package and shows a confirmation note |
+| `/contact?package=launch` (or `scale`) | Selects that plan and shows a confirmation note |
 | `/contact?service=seo` (`websites`, `ai-automation`, `leads-crm`, `booking`, `reputation`) | Ticks that service |
 | `/contact?intent=consultation` | Ticks "I'd like to book a free consultation call" |
 
@@ -48,11 +48,11 @@ It verifies the five-page structure, page titles and meta tags, every link and `
 
 Anything in `[brackets]` or marked with an amber **PLACEHOLDER** badge is deliberately unfinished.
 
-1. **`lib/site.ts`**: contact email, phone, hours and location; social URLs; reply time; the pricing FAQ policy answers (contract term, payment, upgrades, new-website pricing).
+1. **`lib/site.ts`**: contact email, phone, hours and location; social URLs; reply time; the contract-term answer in the pricing FAQ.
 2. **`app/privacy` and `app/terms`**: have an attorney finalize them.
 3. **`app/layout.tsx`**: add `address`, `telephone` and `areaServed` to the JSON-LD once confirmed, for local SEO.
 
-Prices, setup fees and plan features also live in `lib/site.ts` (`plans`, `planMatrix`, `usageNote`).
+Prices and plan features also live in `lib/site.ts` (`plans`, `usageNote`).
 
 ## Contact form delivery
 
@@ -71,7 +71,7 @@ If neither is configured, the API returns **503** and the visitor sees an honest
 
 ## Website-builder export
 
-`npm run export:builder` (with the production server running) produces paste-ready CSS, HTML and JS for each page in `export/`. See `export/HOW-TO-PASTE.md`.
+`npm run export:builder` (with the production server running) produces paste-ready CSS, HTML and JS for each page in `export/`, formatted for Go High Level. See `export/HOW-TO-PASTE.md`.
 
 ## Brand assets (`public/`)
 

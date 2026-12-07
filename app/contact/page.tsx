@@ -4,7 +4,7 @@ import { ContactSection } from "@/components/sections/Contact";
 export const metadata: Metadata = {
   title: "Contact — Let's Talk About Growing Your Business",
   description:
-    "Tell WebAmp about your business and goals. Request a free consultation about websites, CRM, AI automation, appointment booking, reviews or local SEO.",
+    "Contact WebAmp for a free consultation on websites, CRM and AI automation for your clinic or contracting business.",
   alternates: { canonical: "/contact" },
   openGraph: { url: "/contact", title: "Contact WebAmp" },
 };

@@ -6,10 +6,10 @@ import { cn } from "@/lib/cn";
 
 /* All data below is SAMPLE data for an illustrative product UI. It is not client results. */
 const leads = [
-  { name: "Jordan M.", source: "Website form", need: "AC not cooling, needs a quote" },
-  { name: "Priya S.", source: "AI website chat", need: "Booked: consultation, Thu 10:30" },
-  { name: "Marcus T.", source: "Missed-call text-back", need: "Replied: “Tomorrow works!”" },
-  { name: "Elena R.", source: "Google Business Profile", need: "Roof inspection request" },
+  { name: "Jordan M.", source: "Website form", need: "Dental implant consultation request" },
+  { name: "Priya S.", source: "AI receptionist", need: "Booked: MRI appointment, Thu 10:30" },
+  { name: "Marcus T.", source: "Missed-call text-back", need: "Panel upgrade quote requested" },
+  { name: "Elena R.", source: "Google Business Profile", need: "Whole-home repipe estimate" },
 ] as const;
 
 const pipeline = [
@@ -164,7 +164,7 @@ export function HeroVisual() {
       {/* Floating: AI + review chips */}
       <div className="absolute right-0 bottom-2 hidden flex-col items-end gap-2 sm:flex xl:-right-6">
         <span className="flex items-center gap-2 rounded-xl border border-line bg-surface-3 px-3 py-2 text-[11.5px] text-fg shadow-lg">
-          <Bot className="size-4 text-accent" /> AI chat booked an appointment
+          <Bot className="size-4 text-accent" /> AI receptionist booked a consult
         </span>
         <span className="flex items-center gap-2 rounded-xl border border-line bg-surface-3 px-3 py-2 text-[11.5px] text-fg shadow-lg">
           <Star className="size-4 fill-amber-400 text-amber-400" /> Review request sent

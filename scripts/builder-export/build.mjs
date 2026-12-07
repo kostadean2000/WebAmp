@@ -141,8 +141,8 @@ async function buildCss(key) {
   return `@import url("https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&family=Geist+Mono:wght@400;500&display=swap");
 /*
   WebAmp — website builder stylesheet · ${TITLES[key]} page
-  Paste into THIS page's header code area. Every rule is scoped to .webamp-site,
-  so it won't restyle the rest of your site.
+  Go High Level: Page → Settings → Custom CSS (paste exactly as-is).
+  Every rule is scoped to .webamp-site, so it won't restyle the rest of your site.
 */
 ${scoped.replace(/^@charset[^;]*;\s*/, "")}
 `;
@@ -160,8 +160,8 @@ for (const { key, path: urlPath } of data.pages) {
   const css = await buildCss(key);
   const html = `<!--
   WebAmp — website builder HTML block · ${TITLES[key]} page (URL: ${urlPath})
-  Paste into a full-width Custom HTML / Embed / Code block on this page.
-  Needs ${key}.css in this page's header and ${key}.js in this page's footer.
+  Go High Level: add a "Custom JS/HTML" element to a full-width section on this page and paste this in.
+  Needs ${key}.css in the page's Custom CSS and ${key}.js in the page's footer tracking code.
 -->
 ${block.replace(/<!-- ═/g, "\n\n<!-- ═").replace(/(<\/(header|section|footer)>)/g, "$1\n")}
 `;
@@ -174,7 +174,8 @@ ${block.replace(/<!-- ═/g, "\n\n<!-- ═").replace(/(<\/(header|section|footer
 
   const paste = path.join(out, "paste");
   fs.mkdirSync(paste, { recursive: true });
-  fs.writeFileSync(path.join(paste, `${key}-1-head-css.txt`), `<style>\n${css.trim()}\n</style>\n`);
+  // Raw CSS: Go High Level's page "Custom CSS" setting takes plain CSS without <style> tags.
+  fs.writeFileSync(path.join(paste, `${key}-1-custom-css.txt`), css.trim() + "\n");
   fs.writeFileSync(path.join(paste, `${key}-2-page-html.txt`), html.trim() + "\n");
   fs.writeFileSync(path.join(paste, `${key}-3-footer-js.txt`), `<script>\n${js.trim()}\n</script>\n`);
   fs.writeFileSync(
