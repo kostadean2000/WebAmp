@@ -1,3 +1,17 @@
+<!-- ═════ WebAmp · Pricing page · paste into ONE Go High Level "Custom JS/HTML" element ═════ -->
+<script>
+/* ═════ WebAmp settings — edit these (the same values work on every page) ═════ */
+window.WEBAMP_CONFIG = {
+  /* Contact form destination: Formspree, Zapier/Make webhook or a GHL inbound webhook. Empty = form says it isn't connected. */
+  formEndpoint: "",
+  /* "json" or "form" (use "form" for Formspree). */
+  sendAs: "json",
+  /* Optional booking link (e.g. your GHL calendar). Used by every "Book a Consultation" button. */
+  bookingUrl: "",
+  /* The address of each page in your GHL site. Change these if your page paths differ. */
+  pages: { home: "/", services: "/services", about: "/about", pricing: "/pricing", contact: "/contact", privacy: "/privacy", terms: "/terms" }
+};
+</script>
 <style>
 @import url("https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&family=Geist+Mono:wght@400;500&display=swap");
 /*
@@ -15,8 +29,8 @@
 -->
 <div class="webamp-site">
 
-<!-- ═════ TOP ROW / NAVIGATION ═════ --><header class="theme-dark top-0 z-50 border-b border-line bg-surface transition-shadow duration-300 sticky" data-wa="header"><a href="#main" class="sr-only focus:not-sr-only focus:absolute focus:top-3 focus:left-3 focus:z-[60] focus:rounded-lg focus:bg-white focus:px-4 focus:py-2 focus:text-black">Skip to content</a><div class="px-5 sm:px-8"><div class="mx-auto flex h-[76px] max-w-7xl items-center justify-between"><a aria-label="WebAmp — home" class="flex items-center" href="/"><span class="wa-logo h-[52px] w-auto" role="img" aria-label="WebAmp"></span></a><nav aria-label="Primary" class="hidden lg:block"><ul class="flex items-center gap-1"><li><a class="rounded-full px-3.5 py-2 text-sm transition-colors text-fg-muted hover:text-fg" href="/">Home</a></li><li><a class="rounded-full px-3.5 py-2 text-sm transition-colors text-fg-muted hover:text-fg" href="/services">Services</a></li><li><a class="rounded-full px-3.5 py-2 text-sm transition-colors text-fg-muted hover:text-fg" href="/about">About</a></li><li><a aria-current="page" class="rounded-full px-3.5 py-2 text-sm transition-colors text-fg" href="/pricing">Pricing</a></li><li><a class="rounded-full px-3.5 py-2 text-sm transition-colors text-fg-muted hover:text-fg" href="/contact">Contact</a></li></ul></nav><div class="hidden items-center gap-2 lg:flex"><a class="group relative inline-flex items-center justify-center gap-2 whitespace-nowrap rounded-full font-medium transition-all duration-300 focus-visible:outline-2 disabled:pointer-events-none disabled:opacity-60 bg-gradient-to-b from-amp-400 to-amp-600 text-white shadow-[0_0_0_1px_rgb(255_255_255/0.12)_inset,0_8px_30px_-8px_rgb(13_139_255/0.7)] hover:shadow-[0_0_0_1px_rgb(255_255_255/0.2)_inset,0_10px_40px_-6px_rgb(13_139_255/0.9)] hover:-translate-y-px h-9 px-4 text-sm" href="/contact?intent=consultation" data-intent="consultation">Book a Consultation<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-arrow-right size-4 transition-transform duration-300 group-hover:translate-x-0.5" aria-hidden="true"><path d="M5 12h14"></path><path d="m12 5 7 7-7 7"></path></svg></a></div><button type="button" class="inline-flex size-10 items-center justify-center rounded-xl text-fg ring-1 ring-line lg:hidden" aria-expanded="false" aria-controls="mobile-menu" aria-label="Open menu"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-menu size-5" aria-hidden="true"><path d="M4 5h16"></path><path d="M4 12h16"></path><path d="M4 19h16"></path></svg></button></div></div><div id="mobile-menu" hidden="" class="max-h-[calc(100dvh-76px)] overflow-y-auto border-t border-line bg-surface px-3 pt-2 pb-5 sm:px-6 lg:hidden"><nav aria-label="Mobile"><ul class="flex flex-col"><li><a class="flex items-center justify-between rounded-xl px-4 py-3.5 text-[17px] text-fg hover:bg-tint-2" href="/">Home</a></li><li><a class="flex items-center justify-between rounded-xl px-4 py-3.5 text-[17px] text-fg hover:bg-tint-2" href="/services">Services</a></li><li><a class="flex items-center justify-between rounded-xl px-4 py-3.5 text-[17px] text-fg hover:bg-tint-2" href="/about">About</a></li><li><a aria-current="page" class="flex items-center justify-between rounded-xl px-4 py-3.5 text-[17px] text-fg hover:bg-tint-2" href="/pricing">Pricing</a></li><li><a class="flex items-center justify-between rounded-xl px-4 py-3.5 text-[17px] text-fg hover:bg-tint-2" href="/contact">Contact</a></li></ul></nav><div class="mt-3 grid gap-2 border-t border-line pt-4"><a class="group relative inline-flex items-center justify-center gap-2 whitespace-nowrap rounded-full font-medium transition-all duration-300 focus-visible:outline-2 disabled:pointer-events-none disabled:opacity-60 bg-gradient-to-b from-amp-400 to-amp-600 text-white shadow-[0_0_0_1px_rgb(255_255_255/0.12)_inset,0_8px_30px_-8px_rgb(13_139_255/0.7)] hover:shadow-[0_0_0_1px_rgb(255_255_255/0.2)_inset,0_10px_40px_-6px_rgb(13_139_255/0.9)] hover:-translate-y-px h-11 px-5 text-[15px] w-full" href="/contact?intent=consultation" data-intent="consultation">Book a Consultation<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-arrow-right size-4 transition-transform duration-300 group-hover:translate-x-0.5" aria-hidden="true"><path d="M5 12h14"></path><path d="m12 5 7 7-7 7"></path></svg></a><a class="group relative inline-flex items-center justify-center gap-2 whitespace-nowrap rounded-full font-medium transition-all duration-300 focus-visible:outline-2 disabled:pointer-events-none disabled:opacity-60 bg-tint-2 text-fg ring-1 ring-inset ring-line hover:bg-tint-3 hover:ring-line-strong backdrop-blur h-11 px-5 text-[15px] w-full" href="/pricing">View Pricing<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-arrow-right size-4 transition-transform duration-300 group-hover:translate-x-0.5" aria-hidden="true"><path d="M5 12h14"></path><path d="m12 5 7 7-7 7"></path></svg></a></div></div></header>
-<div id="main">
+<!-- ═════ TOP ROW / NAVIGATION ═════ --><header class="theme-dark top-0 z-50 border-b border-line bg-surface transition-shadow duration-300 sticky" data-wa="header"><a href="#wa-main" class="sr-only focus:not-sr-only focus:absolute focus:top-3 focus:left-3 focus:z-[60] focus:rounded-lg focus:bg-white focus:px-4 focus:py-2 focus:text-black">Skip to content</a><div class="px-5 sm:px-8"><div class="mx-auto flex h-[76px] max-w-7xl items-center justify-between"><a aria-label="WebAmp — home" class="flex items-center" href="/"><span class="wa-logo h-[52px] w-auto" role="img" aria-label="WebAmp"></span></a><nav aria-label="Primary" class="hidden lg:block"><ul class="flex items-center gap-1"><li><a class="rounded-full px-3.5 py-2 text-sm transition-colors text-fg-muted hover:text-fg" href="/">Home</a></li><li><a class="rounded-full px-3.5 py-2 text-sm transition-colors text-fg-muted hover:text-fg" href="/services">Services</a></li><li><a class="rounded-full px-3.5 py-2 text-sm transition-colors text-fg-muted hover:text-fg" href="/about">About</a></li><li><a aria-current="page" class="rounded-full px-3.5 py-2 text-sm transition-colors text-fg" href="/pricing">Pricing</a></li><li><a class="rounded-full px-3.5 py-2 text-sm transition-colors text-fg-muted hover:text-fg" href="/contact">Contact</a></li></ul></nav><div class="hidden items-center gap-2 lg:flex"><a class="group relative inline-flex items-center justify-center gap-2 whitespace-nowrap rounded-full font-medium transition-all duration-300 focus-visible:outline-2 disabled:pointer-events-none disabled:opacity-60 bg-gradient-to-b from-amp-400 to-amp-600 text-white shadow-[0_0_0_1px_rgb(255_255_255/0.12)_inset,0_8px_30px_-8px_rgb(13_139_255/0.7)] hover:shadow-[0_0_0_1px_rgb(255_255_255/0.2)_inset,0_10px_40px_-6px_rgb(13_139_255/0.9)] hover:-translate-y-px h-9 px-4 text-sm" href="/contact?intent=consultation" data-intent="consultation">Book a Consultation<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-arrow-right size-4 transition-transform duration-300 group-hover:translate-x-0.5" aria-hidden="true"><path d="M5 12h14"></path><path d="m12 5 7 7-7 7"></path></svg></a></div><button type="button" class="inline-flex size-10 items-center justify-center rounded-xl text-fg ring-1 ring-line lg:hidden" aria-expanded="false" aria-controls="mobile-menu" aria-label="Open menu"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-menu size-5" aria-hidden="true"><path d="M4 5h16"></path><path d="M4 12h16"></path><path d="M4 19h16"></path></svg></button></div></div><div id="mobile-menu" hidden="" class="max-h-[calc(100dvh-76px)] overflow-y-auto border-t border-line bg-surface px-3 pt-2 pb-5 sm:px-6 lg:hidden"><nav aria-label="Mobile"><ul class="flex flex-col"><li><a class="flex items-center justify-between rounded-xl px-4 py-3.5 text-[17px] text-fg hover:bg-tint-2" href="/">Home</a></li><li><a class="flex items-center justify-between rounded-xl px-4 py-3.5 text-[17px] text-fg hover:bg-tint-2" href="/services">Services</a></li><li><a class="flex items-center justify-between rounded-xl px-4 py-3.5 text-[17px] text-fg hover:bg-tint-2" href="/about">About</a></li><li><a aria-current="page" class="flex items-center justify-between rounded-xl px-4 py-3.5 text-[17px] text-fg hover:bg-tint-2" href="/pricing">Pricing</a></li><li><a class="flex items-center justify-between rounded-xl px-4 py-3.5 text-[17px] text-fg hover:bg-tint-2" href="/contact">Contact</a></li></ul></nav><div class="mt-3 grid gap-2 border-t border-line pt-4"><a class="group relative inline-flex items-center justify-center gap-2 whitespace-nowrap rounded-full font-medium transition-all duration-300 focus-visible:outline-2 disabled:pointer-events-none disabled:opacity-60 bg-gradient-to-b from-amp-400 to-amp-600 text-white shadow-[0_0_0_1px_rgb(255_255_255/0.12)_inset,0_8px_30px_-8px_rgb(13_139_255/0.7)] hover:shadow-[0_0_0_1px_rgb(255_255_255/0.2)_inset,0_10px_40px_-6px_rgb(13_139_255/0.9)] hover:-translate-y-px h-11 px-5 text-[15px] w-full" href="/contact?intent=consultation" data-intent="consultation">Book a Consultation<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-arrow-right size-4 transition-transform duration-300 group-hover:translate-x-0.5" aria-hidden="true"><path d="M5 12h14"></path><path d="m12 5 7 7-7 7"></path></svg></a><a class="group relative inline-flex items-center justify-center gap-2 whitespace-nowrap rounded-full font-medium transition-all duration-300 focus-visible:outline-2 disabled:pointer-events-none disabled:opacity-60 bg-tint-2 text-fg ring-1 ring-inset ring-line hover:bg-tint-3 hover:ring-line-strong backdrop-blur h-11 px-5 text-[15px] w-full" href="/pricing">View Pricing<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-arrow-right size-4 transition-transform duration-300 group-hover:translate-x-0.5" aria-hidden="true"><path d="M5 12h14"></path><path d="m12 5 7 7-7 7"></path></svg></a></div></div></header>
+<div id="wa-main">
 
 <!-- ═════ SECTION ═════ --><section class="relative overflow-hidden pb-12 sm:pb-16 pt-16 sm:pt-24"><div aria-hidden="true" class="pointer-events-none absolute inset-0"><div class="bg-grid mask-radial absolute inset-0 opacity-50"></div><div class="absolute top-[-16rem] left-1/2 h-[34rem] w-[60rem] -translate-x-1/2 rounded-full bg-[radial-gradient(closest-side,rgb(13_139_255/0.12),transparent)] blur-2xl"></div></div><div class="relative mx-auto max-w-4xl px-5 text-center sm:px-8"><span class="inline-flex items-center gap-2 rounded-full border border-line bg-tint px-3 py-1 text-xs font-medium tracking-wide text-accent uppercase"><span class="size-1.5 rounded-full bg-amp-400 shadow-[0_0_10px_2px_rgb(54_169_255/0.7)]" aria-hidden="true"></span>Pricing</span><h1 class="mt-6 text-4xl leading-[1.06] font-semibold tracking-[-0.03em] text-fg sm:text-6xl">Two plans. <span class="text-gradient">Clear pricing.</span></h1><p class="mx-auto mt-6 max-w-2xl text-lg leading-relaxed text-fg-muted sm:text-xl">Fully set up and managed by WebAmp.</p></div></section>
 
@@ -35,37 +49,42 @@
 <script>
 /*!
  * WebAmp — website builder JavaScript · Pricing page
- * Go High Level: Page → Settings → Tracking Code → Footer Code (paste including the <script> tags).
  * No libraries, no build step. Everything is scoped to the `.webamp-site` element.
+ * Safe to run once per page: it waits for its HTML if Go High Level inserts the code late,
+ * and each feature is isolated so one problem can't stop the others.
  */
 (function () {
   "use strict";
 
-  /* ═════════════════════════ SETTINGS — EDIT THESE ═════════════════════════ */
+  /* Settings come from window.WEBAMP_CONFIG (the editable block at the top of the code element). */
+  var USER = window.WEBAMP_CONFIG || {};
   var CONFIG = {
-    /**
-     * Where contact-form submissions are sent. Paste ONE of:
-     *  - a Formspree endpoint ............ https://formspree.io/f/xxxxxxx   (use sendAs: "form")
-     *  - a Zapier / Make / n8n webhook ... https://hooks.zapier.com/hooks/catch/...
-     *  - a Go High Level inbound webhook (Automation → Workflow → Inbound Webhook trigger).
-     *    Test it: if GHL blocks requests from the browser, the form shows an error (never a fake success).
-     * While this is empty, the form shows an honest "not connected yet" message and NOTHING is sent.
-     */
-    formEndpoint: "",
-    /** "json" (default) or "form" (URL-encoded; works with Formspree and endpoints that block JSON from browsers). */
-    sendAs: "json",
-    /** Optional scheduling link (Calendly, Cal.com…). If set, "Book a Consultation" buttons open it. */
-    bookingUrl: "",
+    formEndpoint: USER.formEndpoint || "",
+    sendAs: USER.sendAs === "form" ? "form" : "json",
+    bookingUrl: USER.bookingUrl || "",
+    pages: USER.pages || {},
   };
-  /* ═════════════════════════════════════════════════════════════════════════ */
 
   var DATA = {
     "menuIcons": "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"24\" height=\"24\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" class=\"lucide lucide-menu size-5\" aria-hidden=\"true\"><path d=\"M4 5h16\"></path><path d=\"M4 12h16\"></path><path d=\"M4 19h16\"></path></svg>",
     "closeIcon": "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"24\" height=\"24\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" class=\"lucide lucide-x size-5\" aria-hidden=\"true\"><path d=\"M18 6 6 18\"></path><path d=\"m6 6 12 12\"></path></svg>"
   };
 
-  var root = document.querySelector(".webamp-site");
-  if (!root) return;
+  function boot() {
+    var el = document.querySelector(".webamp-site");
+    if (!el) return false;
+    if (el.getAttribute("data-wa-ready") === "1") return true;
+    el.setAttribute("data-wa-ready", "1");
+    init(el);
+    return true;
+  }
+  if (!boot()) {
+    var tries = 0;
+    var timer = setInterval(function () { if (boot() || ++tries > 150) clearInterval(timer); }, 100);
+    document.addEventListener("DOMContentLoaded", boot);
+  }
+
+  function init(root) {
   root.classList.add("wa-js");
 
   var reduceMotion = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
@@ -87,6 +106,7 @@
       });
     }, { rootMargin: "0px 0px -8% 0px", threshold: 0.08 });
     revealEls.forEach(function (el) { io.observe(el); });
+    setTimeout(function () { revealEls.forEach(function (el) { el.classList.add("is-visible"); }); }, 2500);
   } else {
     revealEls.forEach(function (el) { el.classList.add("is-visible"); });
   }
@@ -126,6 +146,18 @@
     if (history.replaceState) history.replaceState(null, "", href);
   });
 
+  /* ── Page addresses: point every internal link at the URLs set in WEBAMP_CONFIG.pages ── */
+  try {
+    var PAGE_KEYS = { "/": "home", "/services": "services", "/about": "about", "/pricing": "pricing", "/contact": "contact", "/privacy": "privacy", "/terms": "terms" };
+    $$('a[href^="/"]').forEach(function (a) {
+      var m = a.getAttribute("href").match(/^(\/[^?#]*)(.*)$/);
+      if (!m) return;
+      var key = PAGE_KEYS[m[1].replace(/\/+$/, "") || "/"];
+      var target = key && CONFIG.pages[key];
+      if (target) a.setAttribute("href", String(target) + m[2]);
+    });
+  } catch (err) { if (window.console) console.warn("[WebAmp] page links", err); }
+
   /* ── Booking link on the "Book a Consultation" buttons ── */
   if (CONFIG.bookingUrl) {
     $$('a[data-intent="consultation"]').forEach(function (a) {
@@ -143,5 +175,6 @@
   $$("footer p").forEach(function (p) {
     if (/^©\s*\d{4}/.test(p.textContent.trim())) p.textContent = p.textContent.replace(/\d{4}/, String(new Date().getFullYear()));
   });
+  }
 })();
 </script>

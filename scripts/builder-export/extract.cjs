@@ -22,6 +22,8 @@ const PAGES = [
   { key: "about", path: "/about" },
   { key: "pricing", path: "/pricing" },
   { key: "contact", path: "/contact" },
+  { key: "privacy", path: "/privacy" },
+  { key: "terms", path: "/terms" },
 ];
 
 /** Runs inside the browser: clone the rendered page and rewrite it for builders. */
@@ -32,7 +34,7 @@ function transformPage() {
 
   // <main> → <div> (the builder page already has its own <main>)
   const mainDiv = document.createElement("div");
-  mainDiv.id = "main";
+  mainDiv.id = "wa-main";
   mainDiv.append(...parts[1].childNodes);
   parts[1] = mainDiv;
   parts.forEach((p) => root.appendChild(p));
@@ -44,8 +46,8 @@ function transformPage() {
   header.setAttribute("data-wa", "header");
   const first = mainDiv.firstElementChild;
   if (first) {
-    const hadHeroPad = ["pt-32", "pt-36"].some((c) => first.classList.contains(c));
-    first.classList.remove("pt-32", "sm:pt-40", "pt-36", "sm:pt-44", "pt-16");
+    const hadHeroPad = ["pt-32", "pt-36", "pt-40"].some((c) => first.classList.contains(c));
+    first.classList.remove("pt-32", "sm:pt-40", "pt-36", "sm:pt-44", "pt-40", "pt-16");
     if (hadHeroPad) first.classList.add("pt-16", "sm:pt-24");
   }
 
@@ -61,6 +63,7 @@ function transformPage() {
     img.replaceWith(span);
   });
 
+  root.querySelectorAll('a[href="#main"]').forEach((a) => a.setAttribute("href", "#wa-main"));
   // Links: keep real page URLs; the Solutions page isn't a tab, so point it at the Home section.
   root.querySelectorAll("a[href]").forEach((a) => {
     const href = a.getAttribute("href");
@@ -86,7 +89,7 @@ function transformPage() {
     (el.getAttribute("aria-labelledby") || el.id || el.getAttribute("aria-label") || "section")
       .replace(/-title$/, "")
       .toUpperCase();
-  root.querySelectorAll("#main > section, #main > div > section, #main > article").forEach((sec) => {
+  root.querySelectorAll("#wa-main > section, #wa-main > div > section, #wa-main > article").forEach((sec) => {
     sec.before(document.createComment(` ═════ ${label(sec)} ═════ `));
   });
   header.before(document.createComment(" ═════ TOP ROW / NAVIGATION ═════ "));

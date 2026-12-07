@@ -1,33 +1,38 @@
 /*!
  * WebAmp — website builder JavaScript · __PAGE__ page
- * Go High Level: Page → Settings → Tracking Code → Footer Code (paste including the <script> tags).
  * No libraries, no build step. Everything is scoped to the `.webamp-site` element.
+ * Safe to run once per page: it waits for its HTML if Go High Level inserts the code late,
+ * and each feature is isolated so one problem can't stop the others.
  */
 (function () {
   "use strict";
 
-  /* ═════════════════════════ SETTINGS — EDIT THESE ═════════════════════════ */
+  /* Settings come from window.WEBAMP_CONFIG (the editable block at the top of the code element). */
+  var USER = window.WEBAMP_CONFIG || {};
   var CONFIG = {
-    /**
-     * Where contact-form submissions are sent. Paste ONE of:
-     *  - a Formspree endpoint ............ https://formspree.io/f/xxxxxxx   (use sendAs: "form")
-     *  - a Zapier / Make / n8n webhook ... https://hooks.zapier.com/hooks/catch/...
-     *  - a Go High Level inbound webhook (Automation → Workflow → Inbound Webhook trigger).
-     *    Test it: if GHL blocks requests from the browser, the form shows an error (never a fake success).
-     * While this is empty, the form shows an honest "not connected yet" message and NOTHING is sent.
-     */
-    formEndpoint: "",
-    /** "json" (default) or "form" (URL-encoded; works with Formspree and endpoints that block JSON from browsers). */
-    sendAs: "json",
-    /** Optional scheduling link (Calendly, Cal.com…). If set, "Book a Consultation" buttons open it. */
-    bookingUrl: "",
+    formEndpoint: USER.formEndpoint || "",
+    sendAs: USER.sendAs === "form" ? "form" : "json",
+    bookingUrl: USER.bookingUrl || "",
+    pages: USER.pages || {},
   };
-  /* ═════════════════════════════════════════════════════════════════════════ */
 
   var DATA = /*__DATA__*/ null;
 
-  var root = document.querySelector(".webamp-site");
-  if (!root) return;
+  function boot() {
+    var el = document.querySelector(".webamp-site");
+    if (!el) return false;
+    if (el.getAttribute("data-wa-ready") === "1") return true;
+    el.setAttribute("data-wa-ready", "1");
+    init(el);
+    return true;
+  }
+  if (!boot()) {
+    var tries = 0;
+    var timer = setInterval(function () { if (boot() || ++tries > 150) clearInterval(timer); }, 100);
+    document.addEventListener("DOMContentLoaded", boot);
+  }
+
+  function init(root) {
   root.classList.add("wa-js");
 
   var reduceMotion = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
@@ -49,6 +54,7 @@
       });
     }, { rootMargin: "0px 0px -8% 0px", threshold: 0.08 });
     revealEls.forEach(function (el) { io.observe(el); });
+    setTimeout(function () { revealEls.forEach(function (el) { el.classList.add("is-visible"); }); }, 2500);
   } else {
     revealEls.forEach(function (el) { el.classList.add("is-visible"); });
   }
@@ -87,6 +93,18 @@
     window.scrollTo({ top: Math.max(0, y), behavior: reduceMotion ? "auto" : "smooth" });
     if (history.replaceState) history.replaceState(null, "", href);
   });
+
+  /* ── Page addresses: point every internal link at the URLs set in WEBAMP_CONFIG.pages ── */
+  try {
+    var PAGE_KEYS = { "/": "home", "/services": "services", "/about": "about", "/pricing": "pricing", "/contact": "contact", "/privacy": "privacy", "/terms": "terms" };
+    $$('a[href^="/"]').forEach(function (a) {
+      var m = a.getAttribute("href").match(/^(\/[^?#]*)(.*)$/);
+      if (!m) return;
+      var key = PAGE_KEYS[m[1].replace(/\/+$/, "") || "/"];
+      var target = key && CONFIG.pages[key];
+      if (target) a.setAttribute("href", String(target) + m[2]);
+    });
+  } catch (err) { if (window.console) console.warn("[WebAmp] page links", err); }
 
   /* ── Booking link on the "Book a Consultation" buttons ── */
   if (CONFIG.bookingUrl) {
@@ -377,4 +395,5 @@
   $$("footer p").forEach(function (p) {
     if (/^©\s*\d{4}/.test(p.textContent.trim())) p.textContent = p.textContent.replace(/\d{4}/, String(new Date().getFullYear()));
   });
+  }
 })();

@@ -23,7 +23,22 @@ const data = JSON.parse(fs.readFileSync(path.join(work, "data.json"), "utf8"));
 const template = fs.readFileSync(path.join(here, "webamp.template.js"), "utf8");
 const globals = fs.readFileSync(path.join(projectRoot, "app/globals.css"), "utf8");
 const b64 = (f) => fs.readFileSync(path.join(here, "assets", f)).toString("base64");
-const TITLES = { home: "Home", services: "Services", pricing: "Pricing", about: "About", contact: "Contact" };
+const TITLES = { home: "Home", services: "Services", pricing: "Pricing", about: "About", contact: "Contact", privacy: "Privacy Policy", terms: "Terms of Service" };
+
+/** Editable settings block placed at the top of every code element and footer script. */
+const configBlock = `<script>
+/* ═════ WebAmp settings — edit these (the same values work on every page) ═════ */
+window.WEBAMP_CONFIG = {
+  /* Contact form destination: Formspree, Zapier/Make webhook or a GHL inbound webhook. Empty = form says it isn't connected. */
+  formEndpoint: "",
+  /* "json" or "form" (use "form" for Formspree). */
+  sendAs: "json",
+  /* Optional booking link (e.g. your GHL calendar). Used by every "Book a Consultation" button. */
+  bookingUrl: "",
+  /* The address of each page in your GHL site. Change these if your page paths differ. */
+  pages: { home: "/", services: "/services", about: "/about", pricing: "/pricing", contact: "/contact", privacy: "/privacy", terms: "/terms" }
+};
+</script>`;
 
 /* Shared CSS additions for builder pages */
 const additions = `
@@ -108,7 +123,11 @@ function buildJs(key, html) {
   let js = template.replace("__PAGE__", TITLES[key]);
   for (const [mod, used] of Object.entries(uses)) {
     const re = new RegExp(`\\n?[ \\t]*/\\*<module:${mod}>\\*/[\\s\\S]*?/\\*</module:${mod}>\\*/\\n?`, "g");
-    js = used ? js.replace(new RegExp(`[ \\t]*/\\*</?module:${mod}>\\*/\\n`, "g"), "") : js.replace(re, "\n");
+    js = used
+      ? js
+          .replace(new RegExp(`[ \\t]*/\\*<module:${mod}>\\*/\\n`, "g"), "  try {\n")
+          .replace(new RegExp(`[ \\t]*/\\*</module:${mod}>\\*/\\n`, "g"), `  } catch (err) { if (window.console) console.warn("[WebAmp] ${mod}", err); }\n`)
+      : js.replace(re, "\n");
   }
   const pageData = { menuIcons: data.menuIcons, closeIcon: data.closeIcon };
   if (uses.process) pageData.steps = data.steps[key];
@@ -149,7 +168,7 @@ ${scoped.replace(/^@charset[^;]*;\s*/, "")}
 }
 
 /* Clean previous outputs */
-for (const dir of ["pages", "paste", "site-preview"]) fs.rmSync(path.join(out, dir), { recursive: true, force: true });
+for (const dir of ["pages", "paste", "site-preview", "ghl"]) fs.rmSync(path.join(out, dir), { recursive: true, force: true });
 for (const f of ["webamp.css", "webamp.html", "webamp.js", "preview.html"]) fs.rmSync(path.join(out, f), { force: true });
 
 const summary = [];
@@ -177,11 +196,20 @@ ${block.replace(/<!-- ═/g, "\n\n<!-- ═").replace(/(<\/(header|section|footer
   // Raw CSS: Go High Level's page "Custom CSS" setting takes plain CSS without <style> tags.
   fs.writeFileSync(path.join(paste, `${key}-1-custom-css.txt`), css.trim() + "\n");
   fs.writeFileSync(path.join(paste, `${key}-2-page-html.txt`), html.trim() + "\n");
-  fs.writeFileSync(path.join(paste, `${key}-3-footer-js.txt`), `<script>\n${js.trim()}\n</script>\n`);
-  fs.writeFileSync(
-    path.join(paste, `${key}-all-in-one.txt`),
-    `<style>\n${css.trim()}\n</style>\n${html.trim()}\n<script>\n${js.trim()}\n</script>\n`,
-  );
+  fs.writeFileSync(path.join(paste, `${key}-3-footer-js.txt`), `${configBlock}\n<script>\n${js.trim()}\n</script>\n`);
+  const codeElement = `<!-- ═════ WebAmp · ${TITLES[key]} page · paste into ONE Go High Level "Custom JS/HTML" element ═════ -->
+${configBlock}
+<style>
+${css.trim()}
+</style>
+${html.trim()}
+<script>
+${js.trim()}
+</script>
+`;
+  fs.writeFileSync(path.join(paste, `${key}-all-in-one.txt`), codeElement);
+  fs.mkdirSync(path.join(out, "ghl"), { recursive: true });
+  fs.writeFileSync(path.join(out, "ghl", `${key}-code-element.html`), codeElement);
 
   // Local multi-page preview at the real URLs
   const pdir = path.join(out, "site-preview", urlPath === "/" ? "" : urlPath.slice(1));
@@ -200,6 +228,7 @@ ${css}
 </style>
 </head>
 <body>
+${configBlock}
 ${block}
 <script>
 ${js}

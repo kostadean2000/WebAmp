@@ -1,39 +1,47 @@
 # WebAmp in Go High Level
 
-Each page has its own CSS, HTML and script. The easiest way to copy them is the **WebAmp Paste Kit** page (one-click Copy buttons). The same code is in this folder.
+Each page is one **code element**: a single block with the page's styles, content, script and settings. The easiest way to copy them is the **WebAmp Paste Kit** page (one-click Copy buttons). The same files are in `ghl/`.
 
-| Page | GHL page path | Files in `paste/` |
+| Page | GHL page path | Code element |
 |---|---|---|
-| Home | `/` (set as home page) | `home-1-custom-css.txt`, `home-2-page-html.txt`, `home-3-footer-js.txt` |
-| Services | `services` | `services-…` |
-| About | `about` | `about-…` |
-| Pricing | `pricing` | `pricing-…` |
-| Contact | `contact` | `contact-…` |
+| Home | `/` (set as home page) | `ghl/home-code-element.html` |
+| Services | `services` | `ghl/services-code-element.html` |
+| About | `about` | `ghl/about-code-element.html` |
+| Pricing | `pricing` | `ghl/pricing-code-element.html` |
+| Contact | `contact` | `ghl/contact-code-element.html` |
+| Privacy Policy | `privacy` | `ghl/privacy-code-element.html` |
+| Terms of Service | `terms` | `ghl/terms-code-element.html` |
 
-`pages/<page>/` holds the same code unwrapped, and `site-preview/` has the whole site for testing locally:
+## For each page in GHL
+
+1. **Sites → Websites** (or Funnels): create the page and set its path from the table.
+2. Add a section, set the section and its row to **full width with no padding**, and add one **Custom JS/HTML** element.
+3. Paste that page's code element. Save and publish.
+
+Using different page paths? Edit the `pages:` line in the settings block at the top of each code element, for example `services: "/our-services"`. Every tab and button then follows it.
+
+The code element is safe in GHL:
+- It waits for its HTML if the builder inserts code after the page loads.
+- It only initialises once.
+- Each feature is isolated, so one problem can't stop the others.
+- All CSS is scoped to `.webamp-site`, so it won't restyle the rest of your GHL site.
+
+Prefer separate blocks? `paste/` also has each page as Custom CSS (`-1-custom-css.txt`, for **Settings → Custom CSS**), HTML (`-2-page-html.txt`) and footer script (`-3-footer-js.txt`, for **Settings → Tracking Code → Footer Code**).
+
+`site-preview/` has the whole site for testing locally:
 
 ```bash
 python3 -m http.server --directory export/site-preview 8000
 ```
 
-## For each page in GHL
-
-1. **Sites → Websites** (or Funnels): create the page and set its path from the table.
-2. **Custom CSS:** open the page → **Settings → Custom CSS**, and paste `<page>-1-custom-css.txt` exactly as it is.
-3. **HTML:** add a section, set the section and its row to **full width with no padding**, add a **Custom JS/HTML** element, and paste `<page>-2-page-html.txt`.
-4. **Script:** **Settings → Tracking Code → Footer Code**: paste `<page>-3-footer-js.txt`, including the `<script>` tags.
-
-Prefer one step? Paste `<page>-all-in-one.txt` into a single Custom JS/HTML element instead of steps 2 to 4.
-
-All CSS is scoped to `.webamp-site`, so it won't restyle anything else in GHL.
-
-## Settings (top of each script)
+## Settings (top of each code element)
 
 ```js
-var CONFIG = {
+window.WEBAMP_CONFIG = {
   formEndpoint: "",   // where Contact-page submissions go
   sendAs: "json",     // "form" for Formspree or endpoints that reject JSON from browsers
   bookingUrl: "",     // e.g. your GHL calendar link for every "Book a Consultation" button
+  pages: { home: "/", services: "/services", about: "/about", pricing: "/pricing", contact: "/contact", privacy: "/privacy", terms: "/terms" }
 };
 ```
 
@@ -50,7 +58,7 @@ Each submission includes: `name, business, email, phone, website, industry, serv
 ## Good to know
 
 - Buttons link to `/contact?package=launch|scale`, `/contact?service=…` and `/contact?intent=consultation`, and the Contact page preselects the matching option.
-- The footer links to `/privacy` and `/terms`. Create those pages in GHL or change the links.
+- Privacy and Terms are templates: have them reviewed before launch.
 - Anything in `[square brackets]` still needs real information.
 
 ## Regenerating after edits to the Next.js site
