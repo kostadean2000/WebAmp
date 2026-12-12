@@ -1,14 +1,12 @@
 /**
  * ────────────────────────────────────────────────────────────────────────────
- *  WebAmp — central site configuration and copy
+ *  WebAmp — central site configuration and copy.
+ *  Edit prices, services and contact details here.
  *  Anything wrapped in [brackets] is a PLACEHOLDER to replace before launch.
  * ────────────────────────────────────────────────────────────────────────────
  */
 
 export const siteUrl = (process.env.NEXT_PUBLIC_SITE_URL || "http://localhost:3000").replace(/\/$/, "");
-
-/** External scheduling link (Calendly / Cal.com / GHL calendar…). Empty → consultation buttons go to /contact. */
-export const bookingUrl = process.env.NEXT_PUBLIC_BOOKING_URL || "";
 
 /** Client portal / login URL. Empty → the "Client login" link is hidden. */
 export const portalUrl = process.env.NEXT_PUBLIC_PORTAL_URL || "";
@@ -17,12 +15,11 @@ export const site = {
   name: "WebAmp",
   legalName: "[WebAmp legal entity name]",
   description:
-    "Websites, CRM and AI automation for high-ticket businesses: dental practices, medical imaging and radiology centers, plumbers and electricians.",
+    "Google Business Profile setup and optimization, local SEO, websites and AI automation for local businesses.",
   /** PLACEHOLDERS — replace before launch */
   contact: {
     email: "hello@[your-domain].com",
     phone: "[(000) 000-0000]",
-    location: "[City, State]",
     hours: "[Mon–Fri, 9:00 am – 5:00 pm]",
   },
   /** Leave href empty to hide a social link. */
@@ -45,118 +42,90 @@ export const nav = [
 ];
 
 export const cta = {
-  consultation: bookingUrl || "/contact?intent=consultation",
+  getStarted: "/contact",
   contact: "/contact",
   services: "/services",
   pricing: "/pricing",
 };
 
+export const industries = [
+  "HVAC", "Plumbing", "Roofing", "Electricians", "Pest Control", "Dentists", "Med Spas", "Auto Repair", "Landscaping", "Cleaning",
+];
+
 /* ────────────────────────────── Services ────────────────────────────── */
 
-export type ServiceSlug = "websites" | "ai-automation" | "leads-crm" | "booking" | "reputation" | "seo";
+export type ServiceSlug = "google-business-profile" | "seo" | "website-design" | "ai-automation";
 
 export interface Service {
   slug: ServiceSlug;
-  title: string;
-  /** Short name used on buttons. */
-  short: string;
-  summary: string;
+  name: string;
+  /** Value used by the contact form's "Service Interested In" field. */
+  formValue: string;
+  card: string;
+  headline: string;
+  description: string;
   features: string[];
-  result: string;
 }
 
 export const services: Service[] = [
   {
-    slug: "websites",
-    title: "Website Design & Development",
-    short: "Websites",
-    summary: "A fast, credible website built to turn visitors into calls and booked appointments.",
-    features: ["Custom, mobile-first design", "Service and location pages", "Lead capture forms", "Hosting and maintenance"],
-    result: "More visitors become inquiries.",
-  },
-  {
-    slug: "ai-automation",
-    title: "AI Automation & AI Receptionists",
-    short: "AI Automation",
-    summary: "Answer every call, text and chat instantly, even after hours.",
-    features: ["AI receptionist", "AI website chat", "Missed-call text-back", "Automated follow-up"],
-    result: "No high-value lead goes unanswered.",
-  },
-  {
-    slug: "leads-crm",
-    title: "Lead Generation & CRM Systems",
-    short: "CRM",
-    summary: "Every lead in one pipeline, with automatic follow-up until they book.",
-    features: ["CRM setup", "Sales pipeline", "Lead tracking", "Automated nurturing"],
-    result: "Nothing slips through the cracks.",
-  },
-  {
-    slug: "booking",
-    title: "Appointment Booking & Follow-Up",
-    short: "Booking",
-    summary: "Online booking with reminders that keep your schedule full.",
-    features: ["Online scheduling", "SMS and email reminders", "No-show follow-up", "Estimate and treatment-plan follow-up"],
-    result: "More booked appointments, fewer no-shows.",
-  },
-  {
-    slug: "reputation",
-    title: "Reputation & Review Management",
-    short: "Reviews",
-    summary: "Ask every happy patient or customer for a review, automatically.",
-    features: ["Automated review requests", "Private feedback first", "Review monitoring"],
-    result: "A stronger reputation that wins bigger jobs.",
+    slug: "google-business-profile",
+    name: "Google Business Profile",
+    formValue: "google-business-profile",
+    card: "Get listed, optimized and positioned to attract more local customers.",
+    headline: "Get Your Business on the Map.",
+    description: "Establish and optimize your Google Business Profile so local customers can discover your business.",
+    features: [
+      "Profile creation and setup",
+      "Business information optimization",
+      "Categories and services",
+      "Business description",
+      "Service and product listings",
+      "Photos and visual content",
+      "Google Maps visibility",
+      "Ongoing maintenance and updates",
+    ],
   },
   {
     slug: "seo",
-    title: "SEO & Digital Growth",
-    short: "SEO",
-    summary: "Rank for the high-value services people search for in your area.",
-    features: ["Local SEO", "Google Business Profile", "Website optimization"],
-    result: "More qualified traffic from Google.",
-  },
-];
-
-/* ────────────────────────────── Who we serve ────────────────────────────── */
-
-export const markets = [
-  {
-    id: "healthcare",
-    name: "Healthcare Clinics",
-    note: "Fill your schedule with high-value patients and procedures.",
-    segments: [
-      { name: "Dental Practices", icon: "Toothbrush", detail: "Implants, orthodontics, cosmetic and new patients" },
-      { name: "Medical Imaging & Radiology", icon: "ScanLine", detail: "MRI, CT, ultrasound and referral scheduling" },
-    ],
+    name: "SEO",
+    formValue: "seo",
+    card: "Help customers find your business on search engines.",
+    headline: "Get Found Where Customers Search.",
+    description: "Improve your search visibility so more potential customers discover your business.",
+    features: ["Local SEO", "Keyword research", "On-page SEO", "Website optimization", "Local citations", "Google Business Profile SEO", "Performance tracking"],
   },
   {
-    id: "contractors",
-    name: "Contractors",
-    note: "Win more large jobs and follow up on every estimate.",
-    segments: [
-      { name: "Plumbers", icon: "Wrench", detail: "Repipes, water heaters, sewer lines and emergencies" },
-      { name: "Electricians", icon: "Zap", detail: "Panel upgrades, EV chargers, rewiring and generators" },
-    ],
+    slug: "website-design",
+    name: "Website Design",
+    formValue: "website-design",
+    card: "Modern websites designed to turn visitors into customers.",
+    headline: "Turn Your Website Into a Customer-Generating Tool.",
+    description: "Modern, mobile-friendly websites built to earn trust and convert visitors.",
+    features: ["Custom design", "Mobile-responsive layouts", "Landing pages", "Lead capture forms", "Contact and booking integrations", "Website maintenance"],
   },
-] as const;
-
-/* ────────────────────────────── Why WebAmp ────────────────────────────── */
-
-export const advantages = [
-  { title: "Built for high-ticket work", text: "When one patient or job is worth thousands, every missed lead costs real money." },
-  { title: "Instant response", text: "Calls, texts and forms get answered in seconds, day or night." },
-  { title: "One connected system", text: "Website, CRM, AI, booking and reviews working together." },
-  { title: "Done for you", text: "We set it up, run it and keep improving it." },
+  {
+    slug: "ai-automation",
+    name: "AI Automation",
+    formValue: "ai-automation",
+    card: "Automate customer communication, follow-up and repetitive tasks.",
+    headline: "Let AI Handle the Repetitive Work.",
+    description: "Automate customer communication, lead follow-up and everyday tasks.",
+    features: ["AI website chat", "AI receptionist", "Missed-call text-back", "Automated lead follow-up", "Appointment reminders", "Communication workflows", "CRM automation"],
+  },
 ];
 
 /* ────────────────────────────── Pricing ────────────────────────────── */
+/* Proposed starting prices — edit them here. */
 
 export interface Plan {
-  id: "launch" | "scale";
+  id: "starter" | "growth" | "dominate";
   name: string;
   tagline: string;
   price: number;
+  /** One-time setup fee in USD. null = not decided yet (shown as a placeholder). 0 = no setup fee. */
+  setupFee: number | null;
   featured?: boolean;
-  badge?: string;
   includesLabel?: string;
   features: string[];
   cta: string;
@@ -164,60 +133,94 @@ export interface Plan {
 
 export const plans: Plan[] = [
   {
-    id: "launch",
-    name: "Launch",
-    tagline: "Capture and convert every lead.",
-    price: 1000,
+    id: "starter",
+    name: "Starter",
+    tagline: "Establish your online presence.",
+    price: 297,
+    setupFee: null,
     features: [
-      "CRM and sales pipeline",
-      "Lead capture forms",
-      "Website integration",
-      "Missed-call text-back",
-      "SMS and email follow-up",
-      "Online booking and reminders",
-      "Review request automation",
-      "Monthly reporting",
+      "Google Business Profile setup",
+      "Business information optimization",
+      "Category selection",
+      "Description optimization",
+      "Initial profile improvements",
+      "Basic profile maintenance",
     ],
-    cta: "Choose Launch",
+    cta: "Get Started",
   },
   {
-    id: "scale",
-    name: "Scale",
-    tagline: "A fully automated growth system.",
-    price: 2000,
+    id: "growth",
+    name: "Growth",
+    tagline: "Improve your local visibility.",
+    price: 497,
+    setupFee: null,
     featured: true,
-    badge: "Complete system",
-    includesLabel: "Everything in Launch, plus",
+    includesLabel: "Everything in Starter, plus",
     features: [
-      "AI receptionist",
-      "AI website chat",
-      "Advanced lead qualification",
-      "Estimate and treatment-plan follow-up",
-      "Reactivation campaigns",
-      "Multiple lead funnels",
-      "Custom integrations",
+      "Ongoing profile optimization",
+      "Google Maps visibility improvements",
+      "Service and product optimization",
+      "Photo and content updates",
+      "Local SEO support",
+      "Monthly performance reporting",
+    ],
+    cta: "Choose Growth",
+  },
+  {
+    id: "dominate",
+    name: "Dominate",
+    tagline: "A complete digital growth system.",
+    price: 997,
+    setupFee: null,
+    includesLabel: "Everything in Growth, plus",
+    features: [
+      "Advanced local SEO",
+      "Website design or optimization",
+      "AI automation",
+      "Lead capture and follow-up",
+      "Reputation management workflows",
       "Advanced reporting",
       "Priority support",
     ],
-    cta: "Choose Scale",
+    cta: "Choose Dominate",
   },
 ];
 
 export const usageNote =
-  "Phone, SMS, email and AI usage are billed separately based on actual usage, where applicable. We estimate these with you before you start.";
+  "AI automation usage (calls, texts, AI messages) is billed separately based on actual usage. We'll estimate it with you before you start.";
 
 export const pricingFaqs: { q: string; a: string }[] = [
+  { q: "Is there a setup fee?", a: "[Setup fee placeholder — state the amount for each plan, or that there is none.]" },
   { q: "Are there other costs?", a: usageNote },
   { q: "Is there a contract?", a: "[Policy placeholder — term length, notice period and cancellation.]" },
-  { q: "Can I switch plans?", a: "Yes. You can move from Launch to Scale at any time." },
-  { q: "Which plan is right for me?", a: "Launch covers lead capture, follow-up and booking. Scale adds AI and advanced automation for busier teams. We'll recommend one on your consultation." },
+  { q: "Can I change plans?", a: "Yes. You can move up or down as your needs change." },
+  { q: "Do you guarantee rankings?", a: "No one can guarantee Google rankings. We focus on the work that improves visibility and report on progress." },
 ];
 
-/* ────────────────────────────── About ────────────────────────────── */
+/* ────────────────────────────── Shared lists ────────────────────────────── */
 
-export const aboutDifferences = [
-  { title: "Outcomes first", text: "We measure success in booked patients and jobs." },
-  { title: "Simple to use", text: "You get a working system, not more software to learn." },
-  { title: "Connected", text: "Every tool shares the same data and workflows." },
-  { title: "Built to scale", text: "Add locations, services and automation as you grow." },
+export const homeBenefits = [
+  { title: "Better Online Visibility", text: "Show up where local customers look." },
+  { title: "More Customer Opportunities", text: "Turn searches into calls and visits." },
+  { title: "Professional Digital Presence", text: "Make a strong first impression." },
+  { title: "Smarter Business Automation", text: "Let AI handle the busywork." },
+];
+
+export const homeSteps = [
+  { title: "Discover", text: "We learn about your business." },
+  { title: "Build", text: "We create and optimize your digital presence." },
+  { title: "Grow", text: "We help you improve visibility and conversions." },
+];
+
+export const aboutSteps = [
+  { title: "Understand Your Business", text: "Your services, area and goals." },
+  { title: "Build Your Digital Presence", text: "Profile, search, website and automation." },
+  { title: "Help You Grow", text: "Ongoing optimization and reporting." },
+];
+
+export const aboutBenefits = [
+  { title: "Modern Technology", text: "Current tools, set up properly." },
+  { title: "Customized Solutions", text: "Built around your business." },
+  { title: "Focus on Local Businesses", text: "We know how local customers buy." },
+  { title: "Growth-Oriented Strategies", text: "Every step aims at more customers." },
 ];

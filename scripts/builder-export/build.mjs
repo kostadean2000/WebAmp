@@ -33,7 +33,7 @@ window.WEBAMP_CONFIG = {
   formEndpoint: "",
   /* "json" or "form" (use "form" for Formspree). */
   sendAs: "json",
-  /* Optional booking link (e.g. your GHL calendar). Used by every "Book a Consultation" button. */
+  /* Not used by this version of the site (kept for compatibility). */
   bookingUrl: "",
   /* The address of each page in your GHL site. Change these if your page paths differ. */
   pages: { home: "/", services: "/services", about: "/about", pricing: "/pricing", contact: "/contact", privacy: "/privacy", terms: "/terms" }

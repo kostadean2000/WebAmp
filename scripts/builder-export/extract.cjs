@@ -149,10 +149,8 @@ function transformPage() {
   await page.fill("#business", "Example Co");
   await page.fill("#email", "jordan@example.com");
   await page.fill("#phone", "555-123-4567");
-  await page.selectOption("#industry", "Plumbing");
-  await page.locator('#contact label:has-text("Not sure yet")').click();
-  await page.fill("#message", "Example message for capturing markup.");
-  await page.check("input[name=consent]");
+  await page.selectOption("#businessType", "Plumbing");
+  await page.selectOption("#service", "seo");
   await page.route("**/api/contact", (r) =>
     r.fulfill({ status: 503, contentType: "application/json", body: JSON.stringify({ ok: false, message: "__MESSAGE__" }) }),
   );

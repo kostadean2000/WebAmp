@@ -8,7 +8,7 @@ const money = (n: number) => `$${n.toLocaleString("en-US")}`;
 
 export function PricingCards() {
   return (
-    <div className="mx-auto grid max-w-4xl items-stretch gap-5 md:grid-cols-2">
+    <div className="grid items-stretch gap-5 lg:grid-cols-3">
       {plans.map((plan, i) => (
         <Reveal key={plan.id} delay={i * 90} className="h-full">
           <article
@@ -20,9 +20,9 @@ export function PricingCards() {
                 : "card-surface",
             )}
           >
-            {plan.badge && (
+            {plan.featured && (
               <span className="absolute -top-3.5 left-1/2 inline-flex -translate-x-1/2 items-center gap-1.5 rounded-full bg-gradient-to-r from-amp-500 to-volt-500 px-3.5 py-1 text-xs font-semibold whitespace-nowrap text-white shadow-lg">
-                <Sparkles aria-hidden className="size-3.5" /> {plan.badge}
+                <Sparkles aria-hidden className="size-3.5" /> Recommended
               </span>
             )}
             <h3 id={`plan-${plan.id}`} className="text-sm font-semibold tracking-[0.18em] text-accent uppercase">
@@ -31,6 +31,15 @@ export function PricingCards() {
             <p className="mt-6 flex items-end gap-1.5">
               <span className="text-5xl font-semibold tracking-tight text-fg tabular-nums">{money(plan.price)}</span>
               <span className="mb-1.5 text-fg-subtle">/month</span>
+            </p>
+            <p className="mt-2 text-sm">
+              {plan.setupFee === null ? (
+                <span className="text-warn">+ setup fee [to be confirmed]</span>
+              ) : plan.setupFee === 0 ? (
+                <span className="text-fg-muted">No setup fee</span>
+              ) : (
+                <span className="font-medium text-fg">+ {money(plan.setupFee)} one-time setup</span>
+              )}
             </p>
             <p className="mt-3 text-fg-muted">{plan.tagline}</p>
 
@@ -71,7 +80,7 @@ export function PricingCTA() {
   return (
     <Reveal className="flex flex-col items-center gap-4 text-center">
       <p className="text-lg text-fg-muted">Not sure which plan fits?</p>
-      <Button href={cta.consultation}>Book a Free Consultation</Button>
+      <Button href={cta.contact}>Contact Us</Button>
     </Reveal>
   );
 }

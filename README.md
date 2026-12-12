@@ -19,20 +19,21 @@ Five main pages, each its own route, plus two legal pages linked from the footer
 
 | Route | Contents |
 |---|---|
-| `/` Home | Hero, What We Do (6 services → `/services#…`), five-stage Growth System, Why WebAmp, Who We Serve (healthcare clinics and contractors), call to action |
-| `/services` | One card per service: summary, what's included, result, and an "Ask About…" button that preselects that service on the contact form |
-| `/about` | About, mission, four-stage approach, why WebAmp, call to action |
-| `/pricing` | Launch ($1,000/month) and Scale ($2,000/month), usage-based charges note, pricing FAQ |
-| `/contact` | Contact form, consultation call-to-action, contact details |
-| `/privacy`, `/terms` | Templates that need legal review (not part of the main navigation) |
+| `/` Home | Hero with a local-search illustration, four services (Google Business Profile featured), Why WebAmp, How it works, call to action |
+| `/services` | Google Business Profile (featured), SEO, Website Design and AI Automation, each with a Get Started button that preselects the service |
+| `/about` | Intro, mission, three-step approach, Why WebAmp, call to action |
+| `/pricing` | Starter $297, Growth $497 (recommended), Dominate $997; setup-fee and usage notes; FAQ |
+| `/contact` | Inquiry form and contact details |
+| `/privacy`, `/terms` | Templates that need legal review |
+
+Prices are proposed starting prices: edit `plans` in `lib/site.ts`. Each plan has a `setupFee` (`null` shows a placeholder, `0` shows "No setup fee", a number shows the amount).
 
 ### Links that preselect the contact form
 
 | Link | Effect |
 |---|---|
-| `/contact?package=launch` (or `scale`) | Selects that plan and shows a confirmation note |
-| `/contact?service=seo` (`websites`, `ai-automation`, `leads-crm`, `booking`, `reputation`) | Ticks that service |
-| `/contact?intent=consultation` | Ticks "I'd like to book a free consultation call" |
+| `/contact?package=growth` (`starter`, `dominate`) | Selects that package (and Google Business Profile as the service) |
+| `/contact?service=seo` (`google-business-profile`, `website-design`, `ai-automation`) | Selects that service |
 
 ## Checking every link and button
 
@@ -48,24 +49,23 @@ It verifies the five-page structure, page titles and meta tags, every link and `
 
 Anything in `[brackets]` or marked with an amber **PLACEHOLDER** badge is deliberately unfinished.
 
-1. **`lib/site.ts`**: contact email, phone, hours and location; social URLs; reply time; the contract-term answer in the pricing FAQ.
+1. **`lib/site.ts`**: contact email, phone and hours; social URLs; reply time; setup fees; the setup-fee and contract answers in the pricing FAQ.
 2. **`app/privacy` and `app/terms`**: have an attorney finalize them.
 3. **`app/layout.tsx`**: add `address`, `telephone` and `areaServed` to the JSON-LD once confirmed, for local SEO.
 
-Prices and plan features also live in `lib/site.ts` (`plans`, `usageNote`).
 
 ## Contact form delivery
 
-`POST /api/contact` validates on the server (the same rules the browser uses, from `lib/contact.ts`), applies a honeypot and a basic rate limit, and then delivers to **one or both** of:
+`POST /api/contact` validates on the server (the same rules as the browser, from `lib/contact.ts`), applies a honeypot and a basic rate limit, then delivers to one or more of:
 
-- **Email via Resend**: `RESEND_API_KEY`, `CONTACT_TO_EMAIL`, `CONTACT_FROM_EMAIL` (a sender on a domain you verified in Resend).
-- **Webhook / CRM**: `CONTACT_WEBHOOK_URL`. It receives a JSON lead: `name, business, email, phone, website, industry, services[], package, message, consultationRequested, submittedAt, source`. Point it at Zapier, Make, n8n, or your CRM's inbound webhook (for example HubSpot or GoHighLevel).
+- **Go High Level (recommended):** `GHL_API_KEY` (a Private Integration token with contacts and notes access) and `GHL_LOCATION_ID`. Each inquiry creates or updates the contact (tags: `website inquiry`, the service, the package) and adds a note with the details.
+- **Webhook:** `CONTACT_WEBHOOK_URL`, for example a GHL workflow's Inbound Webhook trigger, or Zapier, Make or n8n. Sent from the server, so browser restrictions don't apply.
+- **Email via Resend:** `RESEND_API_KEY`, `CONTACT_TO_EMAIL`, `CONTACT_FROM_EMAIL`.
 
-If neither is configured, the API returns **503** and the visitor sees an honest "not connected yet" message with your email as a fallback. The form never shows a fake success.
+If none is configured, the API returns **503** and the visitor sees an honest "not connected yet" message. The form never shows a fake success.
 
 ## Optional settings
 
-- `NEXT_PUBLIC_BOOKING_URL`: Calendly or Cal.com link. When set, every "Book a Consultation" button opens it, and the success screen offers it. When empty, those buttons go to `/contact?intent=consultation`.
 - `NEXT_PUBLIC_PORTAL_URL`: shows a "Client login" link in the navigation. It stays hidden until you have a real portal.
 - `NEXT_PUBLIC_SITE_URL`: production URL, used for canonical links, the sitemap, Open Graph tags and schema.
 

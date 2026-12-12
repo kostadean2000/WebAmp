@@ -18,59 +18,7 @@
 
   var DATA = {
     "menuIcons": "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"24\" height=\"24\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" class=\"lucide lucide-menu size-5\" aria-hidden=\"true\"><path d=\"M4 5h16\"></path><path d=\"M4 12h16\"></path><path d=\"M4 19h16\"></path></svg>",
-    "closeIcon": "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"24\" height=\"24\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" class=\"lucide lucide-x size-5\" aria-hidden=\"true\"><path d=\"M18 6 6 18\"></path><path d=\"m6 6 12 12\"></path></svg>",
-    "steps": [
-      {
-        "n": "01",
-        "title": "ATTRACT",
-        "summary": "Get found by people searching for your high-value services.",
-        "details": [
-          "Website",
-          "Local SEO",
-          "Google Business Profile"
-        ]
-      },
-      {
-        "n": "02",
-        "title": "CAPTURE",
-        "summary": "Turn every call, form and message into a tracked lead.",
-        "details": [
-          "Missed-call text-back",
-          "AI chat",
-          "CRM pipeline"
-        ]
-      },
-      {
-        "n": "03",
-        "title": "CONVERT",
-        "summary": "Respond instantly and book the appointment.",
-        "details": [
-          "Instant replies",
-          "Online booking",
-          "Estimate follow-up"
-        ]
-      },
-      {
-        "n": "04",
-        "title": "AUTOMATE",
-        "summary": "Let automation handle reminders and follow-ups.",
-        "details": [
-          "AI receptionist",
-          "Reminders",
-          "SMS and email workflows"
-        ]
-      },
-      {
-        "n": "05",
-        "title": "RETAIN",
-        "summary": "Earn reviews, referrals and repeat business.",
-        "details": [
-          "Review requests",
-          "Reactivation campaigns",
-          "Recall reminders"
-        ]
-      }
-    ]
+    "closeIcon": "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"24\" height=\"24\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" class=\"lucide lucide-x size-5\" aria-hidden=\"true\"><path d=\"M18 6 6 18\"></path><path d=\"m6 6 12 12\"></path></svg>"
   };
 
   function boot() {
@@ -161,74 +109,16 @@
     });
   } catch (err) { if (window.console) console.warn("[WebAmp] page links", err); }
 
-  /* ── Booking link on the "Book a Consultation" buttons ── */
+  /* ── Optional booking link for "Get Started" buttons ── */
   if (CONFIG.bookingUrl) {
-    $$('a[data-intent="consultation"]').forEach(function (a) {
+    $$('a[data-intent="booking"]').forEach(function (a) {
       a.setAttribute("href", CONFIG.bookingUrl);
       a.setAttribute("target", "_blank");
       a.setAttribute("rel", "noopener noreferrer");
     });
   }
 
-  try {
-  /* ── Hero: rotating sample lead notification ── */
-  var leads = [
-    { name: "Jordan M.", source: "Website form", need: "AC not cooling — needs quote" },
-    { name: "Priya S.", source: "Google Business Profile", need: "Booked: Consultation · Thu 10:30" },
-    { name: "Marcus T.", source: "AI chat", need: "Qualified: kitchen remodel, 4–6 wks" },
-    { name: "Elena R.", source: "Missed call → SMS", need: "Replied: “Tomorrow works!”" },
-  ];
-  var leadBox = $('[data-wa="lead"]');
-  if (leadBox && !reduceMotion) {
-    var li = 0;
-    setInterval(function () {
-      li = (li + 1) % leads.length;
-      $('[data-wa="lead-name"]').textContent = leads[li].name;
-      $('[data-wa="lead-need"]').textContent = leads[li].need;
-      $('[data-wa="lead-source"]').textContent = leads[li].source;
-      restartAnimation(leadBox);
-    }, 3200);
-  }
-  } catch (err) { if (window.console) console.warn("[WebAmp] lead", err); }
 
-  try {
-  /* ── "How it works" step tabs ── */
-  var stepTabs = $$("[data-wa-step]");
-  var detailTpl = $('[data-wa="step-details"] li');
-  detailTpl = detailTpl && detailTpl.cloneNode(true);
-  function selectStep(i, focus) {
-    var s = DATA.steps[i];
-    stepTabs.forEach(function (t, j) {
-      t.setAttribute("aria-selected", String(i === j));
-      t.setAttribute("data-done", String(j <= i));
-      t.tabIndex = i === j ? 0 : -1;
-    });
-    if (focus) stepTabs[i].focus();
-    var bar = $('[data-wa="step-progress"]');
-    if (bar) bar.style.width = (i / (stepTabs.length - 1)) * 100 + "%";
-    $("#step-panel").setAttribute("aria-labelledby", "step-tab-" + i);
-    $('[data-wa="step-n"]').textContent = s.n;
-    $('[data-wa="step-title"]').textContent = s.title;
-    $('[data-wa="step-summary"]').textContent = s.summary;
-    var ul = $('[data-wa="step-details"]');
-    ul.innerHTML = "";
-    s.details.forEach(function (d) {
-      var item = detailTpl.cloneNode(true);
-      item.lastElementChild.textContent = d;
-      ul.appendChild(item);
-    });
-    restartAnimation($('[data-wa="step-text"]'));
-    restartAnimation(ul);
-  }
-  stepTabs.forEach(function (t, i) {
-    t.addEventListener("click", function () { selectStep(i); });
-    t.addEventListener("keydown", function (e) {
-      var n = stepTabs.length;
-      if (e.key === "ArrowRight") selectStep((i + 1) % n, true);
-      if (e.key === "ArrowLeft") selectStep((i - 1 + n) % n, true);
-    });
-  });
-  } catch (err) { if (window.console) console.warn("[WebAmp] process", err); }
 
 
 

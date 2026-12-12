@@ -1,173 +1,143 @@
-"use client";
-
-import { useEffect, useState } from "react";
-import { Bell, Bot, Funnel, Globe, PhoneMissed, Star } from "lucide-react";
+import { Globe, MapPin, Navigation, Phone, Search, Star, TrendingUp, BadgeCheck } from "lucide-react";
 import { cn } from "@/lib/cn";
 
-/* All data below is SAMPLE data for an illustrative product UI. It is not client results. */
-const leads = [
-  { name: "Jordan M.", source: "Website form", need: "Dental implant consultation request" },
-  { name: "Priya S.", source: "AI receptionist", need: "Booked: MRI appointment, Thu 10:30" },
-  { name: "Marcus T.", source: "Missed-call text-back", need: "Panel upgrade quote requested" },
-  { name: "Elena R.", source: "Google Business Profile", need: "Whole-home repipe estimate" },
-] as const;
-
-const pipeline = [
-  { stage: "New leads", count: 12, w: "w-[85%]" },
-  { stage: "Contacted", count: 9, w: "w-[64%]" },
-  { stage: "Booked", count: 6, w: "w-[44%]" },
-  { stage: "Won", count: 4, w: "w-[30%]" },
+/* Illustration only: a generic local-search result, not real data and not a Google screenshot. */
+const results = [
+  { name: "Your Business", meta: "Plumber · Open now", rating: "4.9", reviews: "128", you: true },
+  { name: "Another Plumbing Co.", meta: "Plumber · Closes 5 pm", rating: "4.2", reviews: "41" },
+  { name: "Local Pipe Pros", meta: "Plumber · Open now", rating: "4.0", reviews: "19" },
 ];
 
-function useCycle(length: number, ms: number) {
-  const [i, setI] = useState(0);
-  useEffect(() => {
-    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
-    const t = setInterval(() => setI((v) => (v + 1) % length), ms);
-    return () => clearInterval(t);
-  }, [length, ms]);
-  return i;
+function Stars({ className }: { className?: string }) {
+  return (
+    <span className={cn("flex gap-0.5", className)} aria-hidden>
+      {Array.from({ length: 5 }).map((_, i) => (
+        <Star key={i} className="size-3 fill-amber-400 text-amber-400" />
+      ))}
+    </span>
+  );
 }
 
 export function HeroVisual() {
-  const active = useCycle(leads.length, 3200);
-  const lead = leads[active];
-
   return (
     <div
-      className="theme-dark relative mx-auto w-full max-w-[600px] sm:pt-10 sm:pb-20 lg:max-w-none"
+      className="theme-dark relative mx-auto w-full max-w-[600px] sm:pb-20 lg:max-w-none"
       role="img"
-      aria-label="Illustration of a WebAmp growth dashboard with sample leads, appointments and reviews"
+      aria-label="Illustration of a local map search where your business appears first with reviews, call, directions and website buttons"
     >
-      <div aria-hidden className="absolute inset-x-6 top-16 bottom-24 rounded-[3rem] bg-[radial-gradient(closest-side,rgb(13_139_255/0.35),transparent)] blur-3xl" />
+      <div aria-hidden className="absolute inset-x-6 top-6 bottom-24 rounded-[3rem] bg-[radial-gradient(closest-side,rgb(13_139_255/0.35),transparent)] blur-3xl" />
 
-      {/* Dashboard window */}
       <div className="ring-gradient relative overflow-hidden rounded-3xl bg-surface-2 shadow-[0_40px_100px_-30px_rgb(10_20_40/0.45)]">
-        <div className="flex items-center gap-2 border-b border-line px-4 py-3">
-          <span className="size-2.5 rounded-full bg-tint-3" />
-          <span className="size-2.5 rounded-full bg-tint-3" />
-          <span className="size-2.5 rounded-full bg-tint-3" />
-          <span className="mx-auto flex items-center gap-1.5 rounded-md bg-tint-2 px-3 py-1 font-mono text-[11px] text-fg-subtle">
-            <Globe className="size-3" /> growth.yourbusiness.com
-          </span>
+        {/* search bar */}
+        <div className="flex items-center gap-3 border-b border-line px-4 py-3">
+          <div className="flex flex-1 items-center gap-2 rounded-full bg-tint-2 px-4 py-2 text-sm text-fg">
+            <Search className="size-4 text-fg-subtle" /> plumber near me
+          </div>
           <span className="rounded-md border border-dashed border-line-strong px-1.5 py-0.5 font-mono text-[9.5px] text-fg-subtle uppercase">
-            Sample
+            Illustration
           </span>
         </div>
 
-        <div className="p-4 sm:p-5">
-          <div className="flex items-end justify-between">
-            <div>
-              <p className="text-[10.5px] tracking-wider text-fg-subtle uppercase">This month</p>
-              <p className="mt-0.5 text-lg font-semibold text-fg">Growth overview</p>
+        <div className="grid sm:grid-cols-[1fr_1.1fr]">
+          {/* map */}
+          <div className="relative h-56 overflow-hidden border-b border-line sm:h-auto sm:border-r sm:border-b-0">
+            <svg viewBox="0 0 300 320" className="absolute inset-0 size-full" preserveAspectRatio="xMidYMid slice" aria-hidden>
+              <rect width="300" height="320" fill="#0f1420" />
+              <path d="M-10 230 C60 210 120 250 190 220 S280 180 320 200 L320 320 L-10 320Z" fill="#12233a" />
+              <circle cx="235" cy="70" r="38" fill="#11261f" />
+              <g stroke="#1f2a3d" strokeWidth="10" fill="none" strokeLinecap="round">
+                <path d="M-10 120 L320 90" />
+                <path d="M90 -10 L120 330" />
+                <path d="M200 -10 C190 120 230 200 210 330" />
+              </g>
+              <g stroke="#182133" strokeWidth="4" fill="none">
+                <path d="M-10 60 L320 40" />
+                <path d="M-10 180 L320 160" />
+                <path d="M40 -10 L60 330" />
+                <path d="M150 -10 L165 330" />
+                <path d="M260 -10 L270 330" />
+              </g>
+              <g fill="#334155">
+                <circle cx="60" cy="210" r="5" />
+                <circle cx="255" cy="250" r="5" />
+              </g>
+            </svg>
+            {/* your pin */}
+            <div className="absolute top-[38%] left-[48%] -translate-x-1/2 -translate-y-full">
+              <span className="absolute top-full left-1/2 -ml-3 -mt-2 size-6 animate-pulse-ring rounded-full bg-amp-400/50" />
+              <span className="flex size-10 items-center justify-center rounded-full rounded-br-none bg-gradient-to-br from-amp-500 to-volt-500 text-white shadow-[0_8px_24px_-6px_rgb(13_139_255/0.9)] rotate-45">
+                <MapPin className="size-5 -rotate-45" />
+              </span>
             </div>
-            <span className="rounded-full bg-signal/10 px-2.5 py-1 text-[11px] font-medium text-signal">● Live</span>
-          </div>
-
-          <div className="mt-4 grid grid-cols-2 gap-2.5">
-            {[
-              ["New leads", "48", "+12"],
-              ["Avg. response", "38s", "auto"],
-              ["Booked appointments", "21", "+5"],
-              ["New reviews", "14", "4.9★"],
-            ].map(([k, v, d]) => (
-              <div key={k} className="rounded-xl border border-line bg-tint p-3">
-                <p className="text-[11px] text-fg-subtle">{k}</p>
-                <p className="mt-1 flex items-baseline gap-2">
-                  <span className="text-xl font-semibold text-fg sm:text-2xl">{v}</span>
-                  <span className="rounded bg-signal/10 px-1.5 py-0.5 text-[10px] font-medium text-signal">{d}</span>
-                </p>
-              </div>
+            <span className="absolute top-[6%] left-[52%] -translate-x-1/2 rounded-full bg-white sm:top-[16%] px-2.5 py-1 text-[10px] font-semibold whitespace-nowrap text-ink-900 shadow-lg">
+              Your Business
+            </span>
+            {[["22%", "70%"], ["74%", "64%"], ["30%", "26%"]].map(([l, t]) => (
+              <span key={l + t} className="absolute flex size-5 -translate-x-1/2 -translate-y-full items-center justify-center rounded-full bg-slate-500 text-white" style={{ left: l, top: t }}>
+                <MapPin className="size-3" />
+              </span>
             ))}
           </div>
 
-          <div className="mt-2.5 grid gap-2.5 sm:grid-cols-[1.25fr_1fr]">
-            <div className="rounded-xl border border-line bg-tint p-3.5">
-              <div className="flex items-center justify-between text-[11px]">
-                <span className="text-fg-muted">Leads by week</span>
-                <span className="flex items-center gap-2.5 text-fg-subtle">
-                  <span className="flex items-center gap-1"><i className="size-1.5 rounded-full bg-amp-400" /> Leads</span>
-                  <span className="flex items-center gap-1"><i className="size-1.5 rounded-full bg-volt-400" /> Booked</span>
-                </span>
-              </div>
-              <svg viewBox="0 0 300 120" className="mt-2 h-28 w-full" preserveAspectRatio="none" aria-hidden>
-                <defs>
-                  <linearGradient id="hv-a" x1="0" x2="0" y1="0" y2="1">
-                    <stop offset="0" stopColor="#36a9ff" stopOpacity="0.45" />
-                    <stop offset="1" stopColor="#36a9ff" stopOpacity="0" />
-                  </linearGradient>
-                </defs>
-                {[30, 60, 90].map((y) => (
-                  <line key={y} x1="0" x2="300" y1={y} y2={y} stroke="white" strokeOpacity="0.05" />
-                ))}
-                <path d="M0 98 C30 92 50 86 75 87 S120 70 145 66 190 52 215 46 260 30 300 16 L300 120 L0 120Z" fill="url(#hv-a)" />
-                <path d="M0 98 C30 92 50 86 75 87 S120 70 145 66 190 52 215 46 260 30 300 16" fill="none" stroke="#36a9ff" strokeWidth="2.2" />
-                <path d="M0 110 C30 107 55 104 80 102 S130 94 155 92 205 82 230 78 L300 66" fill="none" stroke="#a78bfa" strokeWidth="1.8" strokeDasharray="4 4" />
-                <circle cx="300" cy="16" r="4" fill="#36a9ff" />
-              </svg>
-            </div>
-            <div className="hidden rounded-xl border border-line bg-tint p-3.5 sm:block">
-              <div className="flex items-center justify-between text-[11px]">
-                <span className="text-fg-muted">CRM pipeline</span>
-                <Funnel className="size-3.5 text-fg-subtle" />
-              </div>
-              <div className="mt-3 space-y-3">
-                {pipeline.map((p) => (
-                  <div key={p.stage}>
-                    <div className="flex justify-between text-[11px]">
-                      <span className="text-fg-muted">{p.stage}</span>
-                      <span className="text-fg">{p.count}</span>
-                    </div>
-                    <div className="mt-1 h-1.5 rounded-full bg-tint-2">
-                      <div className={cn("h-full rounded-full bg-gradient-to-r from-amp-500 via-volt-400 to-cyan-400", p.w)} />
-                    </div>
+          {/* results */}
+          <ul className="divide-y divide-line">
+            {results.map((r) => (
+              <li key={r.name} className={cn("p-4", r.you ? "bg-amp-500/10" : "opacity-60")}>
+                <div className="flex items-start justify-between gap-2">
+                  <div>
+                    <p className="flex items-center gap-1.5 text-sm font-semibold text-fg">
+                      {r.name}
+                      {r.you && <BadgeCheck className="size-4 text-cyan-300" />}
+                    </p>
+                    <p className="mt-1 flex items-center gap-1.5 text-[11px] text-fg-muted">
+                      <span className="font-semibold text-fg">{r.rating}</span>
+                      <Stars />
+                      <span>({r.reviews})</span>
+                    </p>
+                    <p className="mt-0.5 text-[11px] text-fg-subtle">{r.meta}</p>
                   </div>
-                ))}
-              </div>
-            </div>
-          </div>
+                  {r.you && <span className="rounded-md bg-gradient-to-r from-amp-500 to-volt-500 px-1.5 py-0.5 text-[10px] font-bold text-white">#1</span>}
+                </div>
+                {r.you && (
+                  <div className="mt-3 flex gap-1.5">
+                    {[
+                      [Phone, "Call"],
+                      [Navigation, "Directions"],
+                      [Globe, "Website"],
+                    ].map(([Icon, label]) => {
+                      const I = Icon as typeof Phone;
+                      return (
+                        <span key={label as string} className="flex items-center gap-1 rounded-full border border-amp-400/40 bg-amp-500/15 px-2 py-1 text-[10.5px] font-medium text-cyan-200">
+                          <I className="size-3" /> {label as string}
+                        </span>
+                      );
+                    })}
+                  </div>
+                )}
+              </li>
+            ))}
+          </ul>
         </div>
       </div>
 
-      {/* Floating: new lead */}
-      <div className="absolute top-0 -left-4 hidden w-60 animate-float rounded-2xl border border-line bg-surface-3 p-4 text-left shadow-[0_20px_50px_-15px_rgb(10_20_40/0.4)] sm:block xl:-left-12">
-        <div className="flex items-center gap-2 text-[11px] text-fg-subtle">
-          <span className="relative flex size-2">
-            <span className="absolute inset-0 animate-pulse-ring rounded-full bg-signal" />
-            <span className="relative size-2 rounded-full bg-signal" />
-          </span>
-          New lead · just now
-          <Bell className="ml-auto size-3.5" />
-        </div>
-        <div key={active} data-wa="lead" className="mt-2 animate-fade-in">
-          <p data-wa="lead-name" className="text-sm font-medium text-fg">{lead.name}</p>
-          <p data-wa="lead-need" className="mt-0.5 text-[12px] text-fg-muted">{lead.need}</p>
-          <p className="mt-2 inline-flex rounded-md bg-tint-2 px-2 py-0.5 text-[10.5px] text-fg-muted">
-            via <span data-wa="lead-source" className="ml-1">{lead.source}</span>
-          </p>
-        </div>
-      </div>
-
-      {/* Floating: missed-call text-back */}
-      <div className="absolute bottom-0 -left-2 hidden w-64 animate-float rounded-2xl border border-line bg-surface-3 p-4 text-left shadow-[0_20px_50px_-15px_rgb(10_20_40/0.4)] [animation-delay:-3s] md:block xl:-left-10">
-        <div className="flex items-center gap-2 text-[11px] text-fg-subtle">
-          <span className="flex size-6 items-center justify-center rounded-lg bg-gradient-to-br from-amp-500 to-volt-500 text-white">
-            <PhoneMissed className="size-3.5" />
-          </span>
-          Missed call · text sent in 5s
-        </div>
-        <p className="mt-3 rounded-xl rounded-tl-sm bg-tint-2 px-3 py-2 text-[12px] leading-relaxed text-fg">
-          Sorry we missed your call! We&apos;re with another customer. How can we help today?
+      {/* floating: profile insights */}
+      <div className="absolute bottom-0 -left-4 hidden w-56 animate-float rounded-2xl border border-line bg-surface-3 p-4 shadow-[0_20px_50px_-15px_rgb(10_20_40/0.4)] sm:block xl:-left-12">
+        <p className="flex items-center gap-1.5 text-[11px] text-fg-subtle">
+          <TrendingUp className="size-3.5 text-signal" /> Profile views
         </p>
+        <svg viewBox="0 0 120 36" className="mt-2 h-9 w-full" aria-hidden>
+          <path d="M0 30 C15 28 25 26 40 22 S70 18 85 12 110 6 120 4" fill="none" stroke="#36a9ff" strokeWidth="2.2" />
+          <path d="M0 30 C15 28 25 26 40 22 S70 18 85 12 110 6 120 4 L120 36 L0 36Z" fill="#36a9ff" fillOpacity="0.15" />
+        </svg>
       </div>
 
-      {/* Floating: AI + review chips */}
-      <div className="absolute right-0 bottom-2 hidden flex-col items-end gap-2 sm:flex xl:-right-6">
-        <span className="flex items-center gap-2 rounded-xl border border-line bg-surface-3 px-3 py-2 text-[11.5px] text-fg shadow-lg">
-          <Bot className="size-4 text-accent" /> AI receptionist booked a consult
+      {/* floating: calls + profile complete */}
+      <div className="absolute right-0 bottom-4 hidden flex-col items-end gap-2 sm:flex xl:-right-6">
+        <span className="flex animate-float items-center gap-2 rounded-xl border border-line bg-surface-3 px-3 py-2 text-[11.5px] text-fg shadow-lg [animation-delay:-2s]">
+          <Phone className="size-4 text-signal" /> New call from your profile
         </span>
         <span className="flex items-center gap-2 rounded-xl border border-line bg-surface-3 px-3 py-2 text-[11.5px] text-fg shadow-lg">
-          <Star className="size-4 fill-amber-400 text-amber-400" /> Review request sent
+          <BadgeCheck className="size-4 text-cyan-300" /> Profile 100% complete
         </span>
       </div>
     </div>

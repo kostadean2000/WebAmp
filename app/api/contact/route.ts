@@ -6,9 +6,11 @@ import {
 /**
  * POST /api/contact
  *
- * Delivers contact-form submissions to one or both of:
+ * Delivers contact-form submissions to one or more of:
  *   A) Email via Resend  → RESEND_API_KEY + CONTACT_TO_EMAIL (+ CONTACT_FROM_EMAIL)
- *   B) A JSON webhook    → CONTACT_WEBHOOK_URL (Zapier, Make, n8n, your CRM's inbound webhook…)
+ *   B) A JSON webhook    → CONTACT_WEBHOOK_URL (Zapier, Make, n8n, or a Go High Level inbound-webhook trigger)
+ *   C) Go High Level API → GHL_API_KEY (Private Integration token, contacts + notes scopes) + GHL_LOCATION_ID
+ *      Creates/updates the contact (upsert by email/phone) and adds the inquiry as a note.
  *
  * If neither is configured the endpoint returns 503 so the visitor sees an honest
  * error (with a direct-email fallback). It never pretends a lead was received.
@@ -42,11 +44,10 @@ function toLead(p: ContactPayload) {
     email: p.email.trim(),
     phone: p.phone.trim(),
     website: normalizeWebsite(p.website),
-    industry: p.industry,
-    services: p.services.map(labelForService),
+    businessType: p.businessType,
+    service: labelForService(p.service),
     package: p.package ? labelForPackage(p.package) : "",
     message: p.message.trim(),
-    consultationRequested: p.consultation,
     submittedAt: new Date().toISOString(),
     source: "webamp-website",
   };
@@ -59,11 +60,10 @@ async function sendEmail(lead: ReturnType<typeof toLead>) {
     Email: lead.email,
     Phone: lead.phone,
     Website: lead.website || "—",
-    Industry: lead.industry,
-    "Services interested in": lead.services.join(", "),
+    "Business type": lead.businessType,
+    "Service interested in": lead.service,
     Package: lead.package || "—",
-    "Wants a consultation call": lead.consultationRequested ? "Yes" : "No",
-    "Business & goals": lead.message,
+    "Additional information": lead.message || "—",
   })
     .map(([k, v]) => `<tr><td style="padding:6px 12px;color:#666;vertical-align:top">${k}</td><td style="padding:6px 12px">${escapeHtml(v).replace(/\n/g, "<br>")}</td></tr>`)
     .join("");
@@ -75,11 +75,54 @@ async function sendEmail(lead: ReturnType<typeof toLead>) {
       from: process.env.CONTACT_FROM_EMAIL || "WebAmp Website <onboarding@resend.dev>",
       to: process.env.CONTACT_TO_EMAIL!.split(",").map((s) => s.trim()),
       reply_to: lead.email,
-      subject: `New inquiry: ${lead.business}${lead.package ? ` — ${lead.package.split(" — ")[0]} plan` : ""}`,
+      subject: `New inquiry: ${lead.business} — ${lead.service}${lead.package ? ` (${lead.package.split(" — ")[0]})` : ""}`,
       html: `<h2 style="font-family:sans-serif">New WebAmp website inquiry</h2><table style="font-family:sans-serif;font-size:14px;border-collapse:collapse">${rows}</table>`,
     }),
   });
   if (!res.ok) throw new Error(`Resend responded ${res.status}: ${await res.text()}`);
+}
+
+const GHL_BASE = process.env.GHL_API_BASE || "https://services.leadconnectorhq.com";
+const GHL_VERSION = "2021-07-28";
+
+async function sendToGHL(lead: ReturnType<typeof toLead>) {
+  const headers = {
+    Authorization: `Bearer ${process.env.GHL_API_KEY}`,
+    Version: GHL_VERSION,
+    "Content-Type": "application/json",
+    Accept: "application/json",
+  };
+  const [firstName, ...rest] = lead.name.split(/\s+/);
+  const res = await fetch(`${GHL_BASE}/contacts/upsert`, {
+    method: "POST",
+    headers,
+    body: JSON.stringify({
+      locationId: process.env.GHL_LOCATION_ID,
+      firstName,
+      lastName: rest.join(" ") || undefined,
+      name: lead.name,
+      email: lead.email,
+      phone: lead.phone,
+      companyName: lead.business,
+      website: lead.website || undefined,
+      source: "WebAmp website",
+      tags: ["website inquiry", lead.service, lead.package ? lead.package.split(" — ")[0] : ""].filter(Boolean),
+    }),
+  });
+  if (!res.ok) throw new Error(`GHL contact upsert responded ${res.status}: ${await res.text()}`);
+  const json = (await res.json().catch(() => ({}))) as { contact?: { id?: string } };
+  const id = json.contact?.id;
+  if (!id) return;
+  const note = [
+    "New website inquiry",
+    `Business: ${lead.business} (${lead.businessType})`,
+    `Service: ${lead.service}`,
+    lead.package ? `Package: ${lead.package}` : "",
+    lead.website ? `Website: ${lead.website}` : "",
+    lead.message ? `Details: ${lead.message}` : "",
+  ].filter(Boolean).join("\n");
+  // A failed note shouldn't fail the inquiry — the contact already exists in GHL.
+  await fetch(`${GHL_BASE}/contacts/${id}/notes`, { method: "POST", headers, body: JSON.stringify({ body: note }) }).catch(() => {});
 }
 
 async function sendWebhook(lead: ReturnType<typeof toLead>) {
@@ -113,12 +156,10 @@ export async function POST(req: Request) {
     email: String(body.email ?? ""),
     phone: String(body.phone ?? ""),
     website: String(body.website ?? ""),
-    industry: String(body.industry ?? ""),
-    services: Array.isArray(body.services) ? body.services.map(String).slice(0, 12) : [],
+    businessType: String(body.businessType ?? ""),
+    service: String(body.service ?? ""),
     package: String(body.package ?? ""),
     message: String(body.message ?? ""),
-    consultation: body.consultation === true,
-    consent: body.consent === true,
   };
 
   const errors = validateContact(payload);
@@ -128,9 +169,10 @@ export async function POST(req: Request) {
 
   const emailReady = Boolean(process.env.RESEND_API_KEY && process.env.CONTACT_TO_EMAIL);
   const webhookReady = Boolean(process.env.CONTACT_WEBHOOK_URL);
+  const ghlReady = Boolean(process.env.GHL_API_KEY && process.env.GHL_LOCATION_ID);
 
-  if (!emailReady && !webhookReady) {
-    console.error("[contact] No delivery method configured. Set RESEND_API_KEY + CONTACT_TO_EMAIL and/or CONTACT_WEBHOOK_URL.");
+  if (!emailReady && !webhookReady && !ghlReady) {
+    console.error("[contact] No delivery method configured. Set GHL_API_KEY + GHL_LOCATION_ID, CONTACT_WEBHOOK_URL, and/or RESEND_API_KEY + CONTACT_TO_EMAIL.");
     return NextResponse.json(
       { ok: false, error: "not_configured", message: "Our contact form isn't connected yet, so your message was not sent." },
       { status: 503 },
@@ -141,6 +183,7 @@ export async function POST(req: Request) {
   const jobs: Promise<void>[] = [];
   if (emailReady) jobs.push(sendEmail(lead));
   if (webhookReady) jobs.push(sendWebhook(lead));
+  if (ghlReady) jobs.push(sendToGHL(lead));
 
   const results = await Promise.allSettled(jobs);
   const delivered = results.some((r) => r.status === "fulfilled");

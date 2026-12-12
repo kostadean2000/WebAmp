@@ -5,7 +5,7 @@ window.WEBAMP_CONFIG = {
   formEndpoint: "",
   /* "json" or "form" (use "form" for Formspree). */
   sendAs: "json",
-  /* Optional booking link (e.g. your GHL calendar). Used by every "Book a Consultation" button. */
+  /* Not used by this version of the site (kept for compatibility). */
   bookingUrl: "",
   /* The address of each page in your GHL site. Change these if your page paths differ. */
   pages: { home: "/", services: "/services", about: "/about", pricing: "/pricing", contact: "/contact", privacy: "/privacy", terms: "/terms" }
@@ -32,49 +32,7 @@ window.WEBAMP_CONFIG = {
 
   var DATA = {
     "menuIcons": "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"24\" height=\"24\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" class=\"lucide lucide-menu size-5\" aria-hidden=\"true\"><path d=\"M4 5h16\"></path><path d=\"M4 12h16\"></path><path d=\"M4 19h16\"></path></svg>",
-    "closeIcon": "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"24\" height=\"24\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" class=\"lucide lucide-x size-5\" aria-hidden=\"true\"><path d=\"M18 6 6 18\"></path><path d=\"m6 6 12 12\"></path></svg>",
-    "steps": [
-      {
-        "n": "01",
-        "title": "Understand",
-        "summary": "We learn your business and where leads are being lost.",
-        "details": [
-          "Discovery call",
-          "Lead-flow review",
-          "Clear goals"
-        ]
-      },
-      {
-        "n": "02",
-        "title": "Strategize",
-        "summary": "We design the system around your goals.",
-        "details": [
-          "Plan and scope",
-          "Workflow design",
-          "Timeline"
-        ]
-      },
-      {
-        "n": "03",
-        "title": "Implement",
-        "summary": "We build, connect, test and launch it.",
-        "details": [
-          "Setup and integrations",
-          "AI configuration",
-          "Team walkthrough"
-        ]
-      },
-      {
-        "n": "04",
-        "title": "Optimize",
-        "summary": "We track results and keep improving.",
-        "details": [
-          "Reporting",
-          "Ongoing improvements",
-          "New automations"
-        ]
-      }
-    ]
+    "closeIcon": "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"24\" height=\"24\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" class=\"lucide lucide-x size-5\" aria-hidden=\"true\"><path d=\"M18 6 6 18\"></path><path d=\"m6 6 12 12\"></path></svg>"
   };
 
   function boot() {
@@ -165,9 +123,9 @@ window.WEBAMP_CONFIG = {
     });
   } catch (err) { if (window.console) console.warn("[WebAmp] page links", err); }
 
-  /* ── Booking link on the "Book a Consultation" buttons ── */
+  /* ── Optional booking link for "Get Started" buttons ── */
   if (CONFIG.bookingUrl) {
-    $$('a[data-intent="consultation"]').forEach(function (a) {
+    $$('a[data-intent="booking"]').forEach(function (a) {
       a.setAttribute("href", CONFIG.bookingUrl);
       a.setAttribute("target", "_blank");
       a.setAttribute("rel", "noopener noreferrer");
@@ -175,44 +133,6 @@ window.WEBAMP_CONFIG = {
   }
 
 
-  try {
-  /* ── "How it works" step tabs ── */
-  var stepTabs = $$("[data-wa-step]");
-  var detailTpl = $('[data-wa="step-details"] li');
-  detailTpl = detailTpl && detailTpl.cloneNode(true);
-  function selectStep(i, focus) {
-    var s = DATA.steps[i];
-    stepTabs.forEach(function (t, j) {
-      t.setAttribute("aria-selected", String(i === j));
-      t.setAttribute("data-done", String(j <= i));
-      t.tabIndex = i === j ? 0 : -1;
-    });
-    if (focus) stepTabs[i].focus();
-    var bar = $('[data-wa="step-progress"]');
-    if (bar) bar.style.width = (i / (stepTabs.length - 1)) * 100 + "%";
-    $("#step-panel").setAttribute("aria-labelledby", "step-tab-" + i);
-    $('[data-wa="step-n"]').textContent = s.n;
-    $('[data-wa="step-title"]').textContent = s.title;
-    $('[data-wa="step-summary"]').textContent = s.summary;
-    var ul = $('[data-wa="step-details"]');
-    ul.innerHTML = "";
-    s.details.forEach(function (d) {
-      var item = detailTpl.cloneNode(true);
-      item.lastElementChild.textContent = d;
-      ul.appendChild(item);
-    });
-    restartAnimation($('[data-wa="step-text"]'));
-    restartAnimation(ul);
-  }
-  stepTabs.forEach(function (t, i) {
-    t.addEventListener("click", function () { selectStep(i); });
-    t.addEventListener("keydown", function (e) {
-      var n = stepTabs.length;
-      if (e.key === "ArrowRight") selectStep((i + 1) % n, true);
-      if (e.key === "ArrowLeft") selectStep((i - 1 + n) % n, true);
-    });
-  });
-  } catch (err) { if (window.console) console.warn("[WebAmp] process", err); }
 
 
 

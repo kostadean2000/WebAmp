@@ -4,9 +4,9 @@ import { Button } from "@/components/ui/Button";
 import { Reveal } from "@/components/ui/Reveal";
 
 export function CTABand({
-  title = "Ready to Take Your Business to the Next Level?",
-  description = "Let's build a system that books more high-value patients and jobs.",
-  primary = { label: "Let's Get Started", href: cta.contact },
+  title = "Ready to Grow Your Local Business?",
+  description = "",
+  primary = { label: "Get Started", href: cta.getStarted },
   secondary,
 }: {
   title?: string;
@@ -28,7 +28,7 @@ export function CTABand({
           <h2 id="cta-title" className="mx-auto mt-7 max-w-3xl text-3xl font-semibold text-fg sm:text-5xl">
             {title}
           </h2>
-          <p className="mx-auto mt-5 max-w-2xl text-lg leading-relaxed text-fg-muted">{description}</p>
+          {description && <p className="mx-auto mt-5 max-w-2xl text-lg leading-relaxed text-fg-muted">{description}</p>}
           <div className="mt-10 flex flex-col items-center justify-center gap-3 sm:flex-row">
             <Button href={primary.href} size="lg" className="w-full sm:w-auto">
               {primary.label}

@@ -40,7 +40,7 @@ python3 -m http.server --directory export/site-preview 8000
 window.WEBAMP_CONFIG = {
   formEndpoint: "",   // where Contact-page submissions go
   sendAs: "json",     // "form" for Formspree or endpoints that reject JSON from browsers
-  bookingUrl: "",     // e.g. your GHL calendar link for every "Book a Consultation" button
+  bookingUrl: "",     // not used by this version of the site
   pages: { home: "/", services: "/services", about: "/about", pricing: "/pricing", contact: "/contact", privacy: "/privacy", terms: "/terms" }
 };
 ```
@@ -53,11 +53,11 @@ The Paste Kit fills these in for you. Until `formEndpoint` is set, the form says
 - **GHL inbound webhook:** create a workflow with an *Inbound Webhook* trigger and use its URL. GHL may block requests sent directly from a web page. If the form shows an error after you connect it, use one of the other options.
 - **Native GHL form:** on the Contact page, replace everything between `CONTACT FORM START` and `CONTACT FORM END` in the HTML with a GHL form element. Leads then land directly in your CRM.
 
-Each submission includes: `name, business, email, phone, website, industry, services, package, message, consultationRequested, submittedAt, source`.
+Each submission includes: `name, business, email, phone, website, businessType, service, package, message, submittedAt, source`.
 
 ## Good to know
 
-- Buttons link to `/contact?package=launch|scale`, `/contact?service=…` and `/contact?intent=consultation`, and the Contact page preselects the matching option.
+- Pricing buttons link to `/contact?package=starter|growth|dominate` and service buttons to `/contact?service=…`; the Contact page preselects the matching option.
 - Privacy and Terms are templates: have them reviewed before launch.
 - Anything in `[square brackets]` still needs real information.
 

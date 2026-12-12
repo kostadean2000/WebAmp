@@ -109,9 +109,9 @@
     });
   } catch (err) { if (window.console) console.warn("[WebAmp] page links", err); }
 
-  /* ── Booking link on the "Book a Consultation" buttons ── */
+  /* ── Optional booking link for "Get Started" buttons ── */
   if (CONFIG.bookingUrl) {
-    $$('a[data-intent="consultation"]').forEach(function (a) {
+    $$('a[data-intent="booking"]').forEach(function (a) {
       a.setAttribute("href", CONFIG.bookingUrl);
       a.setAttribute("target", "_blank");
       a.setAttribute("rel", "noopener noreferrer");

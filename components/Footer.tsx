@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { Clock, Mail, MapPin, Phone } from "lucide-react";
+import { Clock, Mail, Phone } from "lucide-react";
 import { site, services, nav, cta } from "@/lib/site";
 import { LogoStacked } from "@/components/ui/Logo";
 import { Button } from "@/components/ui/Button";
@@ -17,10 +17,10 @@ export function Footer() {
           <div className="lg:col-span-4">
             <LogoStacked className="w-36" />
             <p className="mt-6 max-w-sm text-sm leading-relaxed text-fg-muted">
-              Websites, CRM and AI automation for high-ticket clinics and contractors.
+              Google Business Profile, SEO, websites and AI automation for local businesses.
             </p>
-            <Button href={cta.consultation} size="sm" className="mt-6">
-              Book a free consultation
+            <Button href={cta.getStarted} size="sm" className="mt-6">
+              Get Started
             </Button>
           </div>
 
@@ -30,7 +30,7 @@ export function Footer() {
               {services.map((s) => (
                 <li key={s.slug}>
                   <Link href={`/services#${s.slug}`} className="text-fg-muted transition-colors hover:text-fg">
-                    {s.title}
+                    {s.name}
                   </Link>
                 </li>
               ))}
@@ -64,10 +64,6 @@ export function Footer() {
               <li className="flex items-center gap-2.5">
                 <Clock aria-hidden className="size-4 text-fg-subtle" />
                 {site.contact.hours}
-              </li>
-              <li className="flex items-center gap-2.5">
-                <MapPin aria-hidden className="size-4 text-fg-subtle" />
-                {site.contact.location}
               </li>
             </ul>
             {socials.length > 0 ? (

@@ -1,30 +1,23 @@
 /** Shared (client + server) contact form schema and validation. */
 
-export const industryOptions = [
-  "Dental practice",
-  "Medical imaging / radiology",
-  "Other healthcare clinic",
-  "Plumbing",
-  "Electrical",
-  "Other contractor",
-  "Other",
+export const businessTypes = [
+  "HVAC", "Plumbing", "Roofing", "Electrical", "Pest Control", "Dental", "Med Spa", "Auto Repair", "Landscaping", "Cleaning", "Other",
 ] as const;
 
-/** Service options shown as chips. `value` matches the service slug used in links (/contact?service=…). */
 export const serviceOptions = [
-  { value: "websites", label: "Website" },
-  { value: "ai-automation", label: "AI receptionist & automation" },
-  { value: "leads-crm", label: "CRM & lead follow-up" },
-  { value: "booking", label: "Booking & reminders" },
-  { value: "reputation", label: "Reviews" },
+  { value: "google-business-profile", label: "Google Business Profile" },
   { value: "seo", label: "SEO" },
-  { value: "not-sure", label: "Not sure yet" },
+  { value: "website-design", label: "Website Design" },
+  { value: "ai-automation", label: "AI Automation" },
+  { value: "multiple", label: "Multiple Services" },
+  { value: "not-sure", label: "Not Sure Yet" },
 ] as const;
 
 export const packageOptions = [
-  { value: "", label: "No plan selected yet" },
-  { value: "launch", label: "Launch — $1,000/month" },
-  { value: "scale", label: "Scale — $2,000/month" },
+  { value: "", label: "No package selected" },
+  { value: "starter", label: "Starter — $297/month" },
+  { value: "growth", label: "Growth — $497/month" },
+  { value: "dominate", label: "Dominate — $997/month" },
 ] as const;
 
 export interface ContactPayload {
@@ -33,13 +26,10 @@ export interface ContactPayload {
   email: string;
   phone: string;
   website: string;
-  industry: string;
-  services: string[];
+  businessType: string;
+  service: string;
   package: string;
   message: string;
-  /** Visitor asked for a free consultation call. */
-  consultation: boolean;
-  consent: boolean;
   /** Honeypot — must stay empty. */
   company_url?: string;
 }
@@ -55,13 +45,8 @@ export function normalizeWebsite(v: string) {
   return /^https?:\/\//i.test(s) ? s : `https://${s}`;
 }
 
-export function labelForService(value: string) {
-  return serviceOptions.find((s) => s.value === value)?.label ?? value;
-}
-
-export function labelForPackage(value: string) {
-  return packageOptions.find((p) => p.value === value)?.label ?? value;
-}
+export const labelForService = (v: string) => serviceOptions.find((s) => s.value === v)?.label ?? v;
+export const labelForPackage = (v: string) => packageOptions.find((p) => p.value === v)?.label ?? v;
 
 export function validateContact(p: ContactPayload): ContactErrors {
   const e: ContactErrors = {};
@@ -75,10 +60,10 @@ export function validateContact(p: ContactPayload): ContactErrors {
 
   const email = p.email?.trim() ?? "";
   if (!email) e.email = "Please enter your email address.";
-  else if (!EMAIL.test(email) || email.length > 200) e.email = "Please enter a valid email address, like name@business.com.";
+  else if (!EMAIL.test(email) || email.length > 200) e.email = "Please enter a valid email, like name@business.com.";
 
   const phone = p.phone?.trim() ?? "";
-  if (!phone) e.phone = "Please enter a phone number we can reach you on.";
+  if (!phone) e.phone = "Please enter your phone number.";
   else if (!PHONE.test(phone)) e.phone = "Please enter a valid phone number.";
 
   if (p.website?.trim()) {
@@ -90,18 +75,14 @@ export function validateContact(p: ContactPayload): ContactErrors {
     }
   }
 
-  if (!p.industry) e.industry = "Please choose your industry or business type.";
-  else if (!(industryOptions as readonly string[]).includes(p.industry)) e.industry = "Please choose an industry from the list.";
+  if (!p.businessType) e.businessType = "Please choose your business type.";
+  else if (!(businessTypes as readonly string[]).includes(p.businessType)) e.businessType = "Please choose from the list.";
 
-  if (!Array.isArray(p.services) || p.services.length === 0) e.services = "Please choose at least one service (or “Not sure yet”).";
-  else if (p.services.some((s) => !serviceOptions.some((o) => o.value === s))) e.services = "Please choose from the listed services.";
+  if (!p.service) e.service = "Please choose a service.";
+  else if (!serviceOptions.some((o) => o.value === p.service)) e.service = "Please choose from the list.";
 
   if (p.package && !packageOptions.some((o) => o.value === p.package)) e.package = "Please choose a package from the list.";
 
-  const message = p.message?.trim() ?? "";
-  if (message.length < 10) e.message = "Please add a short description (at least 10 characters).";
-  else if (message.length > 3000) e.message = "Please keep this under 3,000 characters.";
-
-  if (!p.consent) e.consent = "Please confirm we can contact you about your inquiry.";
+  if ((p.message ?? "").length > 3000) e.message = "Please keep this under 3,000 characters.";
   return e;
 }

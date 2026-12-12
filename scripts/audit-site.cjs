@@ -89,17 +89,13 @@ const pathOf = (u) => { const x = new URL(u); return x.pathname + x.search; };
 
   /* 4. Named buttons go where they should. */
   const expectations = [
-    ["/", "Explore Our Services", "/services"],
-    ["/", "Book a Free Consultation", "/contact?intent=consultation"],
-    ["/", "Explore All Services", "/services"],
-    ["/", "View Pricing", "/pricing"],
-    ["/", "Let's Get Started", "/contact"],
-    ["/", "Contact Us", "/contact"],
-    ["/", "Book a Consultation", "/contact?intent=consultation"],
-    ["/services", "Ask About AI Automation", "/contact?service=ai-automation"],
-    ["/about", "Contact WebAmp", "/contact"],
-    ["/pricing", "Choose Launch", "/contact?package=launch"],
-    ["/pricing", "Choose Scale", "/contact?package=scale"],
+    ["/", "Get Started", "/contact"],
+    ["/", "Explore Services", "/services"],
+    ["/services", "Contact WebAmp", "/contact"],
+    ["/about", "Let's Work Together", "/contact"],
+    ["/pricing", "Choose Growth", "/contact?package=growth"],
+    ["/pricing", "Choose Dominate", "/contact?package=dominate"],
+    ["/pricing", "Contact Us", "/contact"],
   ];
   for (const [page, text, expect] of expectations) {
     await p.goto(B + page, { waitUntil: "networkidle" });
@@ -110,32 +106,31 @@ const pathOf = (u) => { const x = new URL(u); return x.pathname + x.search; };
   // "Learn more" on every Home service card lands on that service.
   await p.goto(B + "/", { waitUntil: "networkidle" });
   const learn = await p.$$eval('a[aria-label^="Learn more about"]', (as) => as.map((a) => a.getAttribute("href")));
-  ok(learn.length === 6 && learn.every((h) => /^\/services#[a-z-]+$/.test(h)), `Learn more links: ${learn.join(", ")}`);
+  ok(learn.length === 4 && learn.every((h) => /^\/services#[a-z-]+$/.test(h)), `Learn more links: ${learn.join(", ")}`);
+  // Every service's Get Started button on /services preselects that service.
+  await p.goto(B + "/services", { waitUntil: "networkidle" });
+  const svcBtns = await p.$$eval('a[href^="/contact?service="]', (as) => as.map((a) => a.getAttribute("href")));
+  ok(svcBtns.length === 4, `services page has 4 service buttons (${svcBtns.length})`);
+  // Starter's "Get Started" (pricing) goes to the Starter package.
+  await p.goto(B + "/pricing", { waitUntil: "networkidle" });
+  await p.click('a[href="/contact?package=starter"]');
+  await p.waitForURL((u) => pathOf(u) === "/contact?package=starter");
   console.log(`buttons: ${expectations.length} named buttons + ${learn.length} Learn more links`);
 
   /* 5. Contact form preselection from links. */
   for (const [query, check] of [
-    ["?package=launch", async () => (await p.inputValue("#package")) === "launch" && (await p.isVisible("text=You selected the"))],
-    ["?package=scale", async () => (await p.inputValue("#package")) === "scale"],
-    ["?service=seo", async () => p.isChecked('input[name=services][value="seo"]')],
-    ["?intent=consultation", async () => p.isChecked("input[name=consultation]")],
+    ["?package=growth", async () => (await p.inputValue("#package")) === "growth" && (await p.isVisible("text=Selected package"))],
+    ["?package=dominate", async () => (await p.inputValue("#package")) === "dominate"],
+    ["?service=seo", async () => (await p.inputValue("#service")) === "seo"],
+    ["?service=google-business-profile", async () => (await p.inputValue("#service")) === "google-business-profile"],
   ]) {
     await p.goto(B + "/contact" + query, { waitUntil: "networkidle" });
     await p.waitForSelector("#contact form");
     ok(await check(), `/contact${query} not preselected`);
   }
-  console.log("preselect: package, service and consultation from links");
+  console.log("preselect: package and service from links");
 
   /* 6. Interactive elements. */
-  for (const [page, n] of [["/", 5], ["/about", 4]]) {
-    await p.goto(B + page, { waitUntil: "networkidle" });
-    for (let i = 0; i < n; i++) {
-      await p.click(`[data-wa-step="${i}"]`);
-      ok((await p.getAttribute(`[data-wa-step="${i}"]`, "aria-selected")) === "true", `${page} stage ${i}`);
-    }
-    await p.keyboard.press("ArrowRight");
-    ok((await p.getAttribute('[data-wa-step="0"]', "aria-selected")) === "true", `${page} arrow-key wrap`);
-  }
   await p.goto(B + "/pricing", { waitUntil: "networkidle" });
   const faqCount = await p.locator("#faq details").count();
   for (let i = 0; i < faqCount; i++) await p.locator("#faq summary").nth(i).click();
@@ -143,29 +138,27 @@ const pathOf = (u) => { const x = new URL(u); return x.pathname + x.search; };
   await p.locator("#faq summary").first().click();
   ok(!(await p.locator("#faq details").first().evaluate((d) => d.open)), "FAQ accordion closes again");
   await p.goto(B + "/services", { waitUntil: "networkidle" });
-  await p.click('nav[aria-label="Jump to a service"] >> text=SEO & Digital Growth');
+  await p.click('nav[aria-label="Jump to a service"] >> text=AI Automation');
   await p.waitForTimeout(900);
-  const top = await p.evaluate(() => document.querySelector("#seo").getBoundingClientRect().top);
+  const top = await p.evaluate(() => document.querySelector("#ai-automation").getBoundingClientRect().top);
   ok(top > 0 && top < 200, `services jump link lands at ${top}px`);
-  console.log(`interactive: stage tabs (Home 5, About 4), ${faqCount} FAQ items, service jump links`);
+  console.log(`interactive: ${faqCount} FAQ items, service jump links`);
 
   /* 7. Contact form behaviour. */
   await p.goto(B + "/contact", { waitUntil: "networkidle" });
   await p.click("#contact form button[type=submit]");
   const required = await p.locator('#contact [id$="-error"]').count();
-  ok(required === 8, `empty submit shows 8 required-field errors (got ${required})`);
+  ok(required === 6, `empty submit shows 6 required-field errors (got ${required})`);
   ok((await p.evaluate(() => document.activeElement?.getAttribute("name"))) === "name", "focus moves to first invalid field");
   await p.fill("#email", "not-an-email");
   await p.click("#contact form button[type=submit]");
   ok((await p.textContent("#email-error")).includes("valid email"), "email format validated");
   await p.fill("#name", "Test Owner");
-  await p.fill("#business", "Test Family Dental");
+  await p.fill("#business", "Test Plumbing");
   await p.fill("#email", "owner@test.com");
   await p.fill("#phone", "(555) 123-4567");
-  await p.selectOption("#industry", "Dental practice");
-  await p.locator('#contact label:has-text("Booking & reminders")').click();
-  await p.fill("#message", "We miss calls while on jobs and want faster follow-up.");
-  await p.check("input[name=consent]");
+  await p.selectOption("#businessType", "Plumbing");
+  await p.selectOption("#service", "google-business-profile");
   // Unconfigured backend → honest error, nothing pretends to be sent.
   await p.click("#contact form button[type=submit]");
   await p.waitForSelector("#contact form > [role=alert]");

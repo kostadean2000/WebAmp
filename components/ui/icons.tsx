@@ -1,18 +1,11 @@
-import {
-  Wrench, Zap, Toothbrush, ScanLine, Stethoscope, HardHat, MonitorSmartphone, Bot, Funnel, CalendarCheck, Star, Search,
-  type LucideIcon,
-} from "lucide-react";
+import { MapPin, Search, MonitorSmartphone, Bot, type LucideIcon } from "lucide-react";
 import type { ServiceSlug } from "@/lib/site";
 
-export const industryIcons: Record<string, LucideIcon> = { Wrench, Zap, Toothbrush, ScanLine, Stethoscope, HardHat };
-
 export const serviceIcons: Record<ServiceSlug, LucideIcon> = {
-  websites: MonitorSmartphone,
-  "ai-automation": Bot,
-  "leads-crm": Funnel,
-  booking: CalendarCheck,
-  reputation: Star,
+  "google-business-profile": MapPin,
   seo: Search,
+  "website-design": MonitorSmartphone,
+  "ai-automation": Bot,
 };
 
 /* Simple brand glyphs (lucide no longer ships brand icons). */
