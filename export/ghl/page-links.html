@@ -1,0 +1,93 @@
+<!-- ═════ WebAmp · page links → your URLs ═════
+     Paste the SAME code on EVERY page: Go High Level → Settings → Tracking Code → Footer Code
+     (or once site-wide). Every tab, logo, button and footer link that points to one of the pages
+     below opens the URL you set. Leave a URL empty ("") to keep that page's normal link. -->
+<script>
+(function () {
+  "use strict";
+
+  /* ═════ Settings ═════ */
+  var PAGE_URLS = {
+    home:     "https://api.webamp.biz/preview/6kVIKPK37mA9LJMbpOH1?notrack=true",
+    services: "https://api.webamp.biz/preview/yJRkvheq0AdV3Aq1YmXu?notrack=true",
+    about:    "",
+    pricing:  "",
+    contact:  "",
+    privacy:  "",
+    terms:    ""
+  };
+  var OPEN_IN_NEW_TAB = false;   // true = open these pages in a new browser tab
+
+  if (window.__webampPageLinks) return;      // only run once, even if pasted twice
+  window.__webampPageLinks = true;
+
+  /* Which page a link points to: by its address (/ , /services , /about …) or, for menus
+     built in GHL, by its text ("Home", "Services" …). */
+  var BY_PATH = { "/": "home", "/home": "home", "/services": "services", "/about": "about", "/pricing": "pricing", "/contact": "contact", "/privacy": "privacy", "/terms": "terms" };
+  var BY_TEXT = { home: "home", services: "services", about: "about", pricing: "pricing", contact: "contact" };
+
+  function pageFor(a) {
+    var raw = a.getAttribute("data-wa-orig-href");
+    if (raw === null) raw = a.getAttribute("href") || "";
+    if (raw.charAt(0) === "#" || /^(mailto|tel|javascript):/i.test(raw)) return null;
+    var u;
+    try { u = new URL(raw, location.href); } catch (e) { return null; }
+    var key = null;
+    if (u.origin === location.origin) key = BY_PATH[u.pathname.replace(/\/+$/, "") || "/"] || null;
+    if (!key) key = BY_TEXT[(a.textContent || "").replace(/\s+/g, " ").trim().toLowerCase()] || null;
+    if (!key || !PAGE_URLS[key]) return null;
+    // Keep anything the link carries, e.g. ?package=growth or #seo.
+    var dest = new URL(PAGE_URLS[key]);
+    if (u.origin === location.origin && BY_PATH[u.pathname.replace(/\/+$/, "") || "/"]) {
+      u.searchParams.forEach(function (v, k) { dest.searchParams.set(k, v); });
+      if (u.hash) dest.hash = u.hash;
+    }
+    return dest.href;
+  }
+
+  function update(a) {
+    if (a.getAttribute("data-wa-orig-href") === null) a.setAttribute("data-wa-orig-href", a.getAttribute("href") || "");
+    var dest = pageFor(a);
+    if (!dest) return;
+    if (a.getAttribute("href") !== dest) a.setAttribute("href", dest);
+    a.setAttribute("data-wa-dest", dest);
+    if (OPEN_IN_NEW_TAB) { a.setAttribute("target", "_blank"); a.setAttribute("rel", "noopener"); }
+  }
+
+  function scan() {
+    var links = document.querySelectorAll("a[href]");
+    for (var i = 0; i < links.length; i++) {
+      if (links[i].getAttribute("href") !== links[i].getAttribute("data-wa-dest")) {
+        links[i].removeAttribute("data-wa-orig-href");
+        update(links[i]);
+      }
+    }
+  }
+
+  // Handle the click ourselves first, so the page builder can't route it somewhere else.
+  document.addEventListener("click", function (e) {
+    if (e.defaultPrevented || e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
+    var a = e.target && e.target.closest ? e.target.closest("a[href]") : null;
+    if (!a) return;
+    update(a);
+    var dest = a.getAttribute("data-wa-dest");
+    if (!dest) return;
+    e.preventDefault();
+    e.stopPropagation();
+    if (OPEN_IN_NEW_TAB) window.open(dest, "_blank", "noopener");
+    else window.location.assign(dest);
+  }, true);
+
+  scan();
+  document.addEventListener("DOMContentLoaded", scan);
+  window.addEventListener("load", scan);
+  if ("MutationObserver" in window) {
+    var queued = false;
+    new MutationObserver(function () {
+      if (queued) return;
+      queued = true;
+      setTimeout(function () { queued = false; scan(); }, 50);
+    }).observe(document.documentElement, { childList: true, subtree: true });
+  }
+})();
+</script>
