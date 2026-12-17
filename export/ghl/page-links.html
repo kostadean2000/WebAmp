@@ -1,4 +1,4 @@
-<!-- ═════ WebAmp · page links → your URLs ═════
+<!-- ═════ WebAmp · page links → your URLs (Home, Services, About) ═════
      Paste the SAME code on EVERY page: Go High Level → Settings → Tracking Code → Footer Code
      (or once site-wide). Every tab, logo, button and footer link that points to one of the pages
      below opens the URL you set. Leave a URL empty ("") to keep that page's normal link. -->
@@ -10,7 +10,7 @@
   var PAGE_URLS = {
     home:     "https://api.webamp.biz/preview/6kVIKPK37mA9LJMbpOH1?notrack=true",
     services: "https://api.webamp.biz/preview/yJRkvheq0AdV3Aq1YmXu?notrack=true",
-    about:    "",
+    about:    "PASTE_YOUR_ABOUT_PAGE_URL_HERE",   // ← your About page's preview/published URL
     pricing:  "",
     contact:  "",
     privacy:  "",
@@ -35,7 +35,7 @@
     var key = null;
     if (u.origin === location.origin) key = BY_PATH[u.pathname.replace(/\/+$/, "") || "/"] || null;
     if (!key) key = BY_TEXT[(a.textContent || "").replace(/\s+/g, " ").trim().toLowerCase()] || null;
-    if (!key || !PAGE_URLS[key]) return null;
+    if (!key || !/^https?:\/\//i.test(PAGE_URLS[key] || "")) return null;   // not set yet → keep the normal link
     // Keep anything the link carries, e.g. ?package=growth or #seo.
     var dest = new URL(PAGE_URLS[key]);
     if (u.origin === location.origin && BY_PATH[u.pathname.replace(/\/+$/, "") || "/"]) {
