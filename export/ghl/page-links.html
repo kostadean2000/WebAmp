@@ -1,82 +1,147 @@
-<!-- ═════ WebAmp · page links → your URLs (Home, Services, About) ═════
-     Paste the SAME code on EVERY page: Go High Level → Settings → Tracking Code → Footer Code
-     (or once site-wide). Every tab, logo, button and footer link that points to one of the pages
-     below opens the URL you set. Leave a URL empty ("") to keep that page's normal link. -->
+<!-- ═════ WebAmp · page navigation for Go High Level (Home · Services · About) ═════
+     Paste this SAME code on the Home, Services AND About pages:
+       Go High Level → page → Settings → Tracking Code → Footer Code
+     (or once in the site-wide footer code). Remove any older version of this script first.
+     Every menu tab, logo, button and footer link to these pages opens the URL below. -->
 <script>
 (function () {
   "use strict";
 
-  /* ═════ Settings ═════ */
+  /* ═════ Settings: your page addresses ═════ */
   var PAGE_URLS = {
     home:     "https://api.webamp.biz/preview/6kVIKPK37mA9LJMbpOH1?notrack=true",
     services: "https://api.webamp.biz/preview/yJRkvheq0AdV3Aq1YmXu?notrack=true",
     about:    "https://api.webamp.biz/preview/pB05KZJNyY6rPLDsiNg2?notrack=true",
-    pricing:  "",
-    contact:  "",
+    pricing:  "",   // add when ready
+    contact:  "",   // add when ready
     privacy:  "",
     terms:    ""
   };
-  var OPEN_IN_NEW_TAB = false;   // true = open these pages in a new browser tab
+  var OPEN_IN_NEW_TAB = false;
 
-  if (window.__webampPageLinks) return;      // only run once, even if pasted twice
-  window.__webampPageLinks = true;
+  /* Menu wording that counts as each page (lower case). */
+  var LABELS = {
+    home: ["home", "home page", "homepage"],
+    services: ["services", "our services", "service"],
+    about: ["about", "about us", "about webamp", "who we are"],
+    pricing: ["pricing", "plans", "plans & pricing", "prices"],
+    contact: ["contact", "contact us", "get in touch"]
+  };
 
-  /* Which page a link points to: by its address (/ , /services , /about …) or, for menus
-     built in GHL, by its text ("Home", "Services" …). */
-  var BY_PATH = { "/": "home", "/home": "home", "/services": "services", "/about": "about", "/pricing": "pricing", "/contact": "contact", "/privacy": "privacy", "/terms": "terms" };
-  var BY_TEXT = { home: "home", services: "services", about: "about", pricing: "pricing", contact: "contact" };
+  if (window.__webampNav2) return;     // run once, even if pasted twice
+  window.__webampNav2 = true;
+  window.__webampPageLinks = true;     // stops an older copy of this script from also running
 
-  function pageFor(a) {
-    var raw = a.getAttribute("data-wa-orig-href");
-    if (raw === null) raw = a.getAttribute("href") || "";
-    if (raw.charAt(0) === "#" || /^(mailto|tel|javascript):/i.test(raw)) return null;
-    var u;
-    try { u = new URL(raw, location.href); } catch (e) { return null; }
-    var key = null;
-    if (u.origin === location.origin) key = BY_PATH[u.pathname.replace(/\/+$/, "") || "/"] || null;
-    if (!key) key = BY_TEXT[(a.textContent || "").replace(/\s+/g, " ").trim().toLowerCase()] || null;
-    if (!key || !/^https?:\/\//i.test(PAGE_URLS[key] || "")) return null;   // not set yet → keep the normal link
-    // Keep anything the link carries, e.g. ?package=growth or #seo.
+  var isSet = function (key) { return /^https?:\/\//i.test(PAGE_URLS[key] || ""); };
+  var clean = function (t) { return (t || "").replace(/\s+/g, " ").trim().toLowerCase(); };
+
+  function keyFromText(text) {
+    var t = clean(text);
+    for (var key in LABELS) if (LABELS[key].indexOf(t) > -1) return key;
+    return null;
+  }
+
+  /* Page from a same-site address: "/", "/about", "/about-us", "/our-services", "/home-page"… */
+  function keyFromPath(path) {
+    var p = path.replace(/\/+$/, "").toLowerCase();
+    if (p === "" || p === "/home" || p === "/home-page" || p === "/index") return "home";
+    var last = p.split("/").pop();
+    if (/^about/.test(last)) return "about";
+    if (/services?$|^services?/.test(last)) return "services";
+    if (/^pricing|^plans/.test(last)) return "pricing";
+    if (/^contact/.test(last)) return "contact";
+    if (/^privacy/.test(last)) return "privacy";
+    if (/^terms/.test(last)) return "terms";
+    return null;
+  }
+
+  function destFor(key, fromUrl) {
+    if (!key || !isSet(key)) return null;
     var dest = new URL(PAGE_URLS[key]);
-    if (u.origin === location.origin && BY_PATH[u.pathname.replace(/\/+$/, "") || "/"]) {
-      u.searchParams.forEach(function (v, k) { dest.searchParams.set(k, v); });
-      if (u.hash) dest.hash = u.hash;
+    if (fromUrl) {   // keep things like ?package=growth or #seo
+      fromUrl.searchParams.forEach(function (v, k) { dest.searchParams.set(k, v); });
+      if (fromUrl.hash) dest.hash = fromUrl.hash;
     }
     return dest.href;
   }
 
+  /* Where a link (or menu item) should go, or null to leave it alone. */
+  function destForElement(el) {
+    if (el.tagName === "A") {
+      var raw = el.getAttribute("data-wa-orig-href");
+      if (raw === null) raw = el.getAttribute("href") || "";
+      if (/^(mailto|tel|sms|javascript):/i.test(raw)) return null;
+      if (raw && raw.charAt(0) !== "#") {
+        try {
+          var u = new URL(raw, location.href);
+          if (u.origin === location.origin && !/^\/preview\//i.test(u.pathname)) {
+            var byPath = keyFromPath(u.pathname);
+            if (byPath) return destFor(byPath, u);
+          }
+        } catch (e) { /* fall through to the text */ }
+      }
+    }
+    return destFor(keyFromText(el.textContent), null);
+  }
+
+  function go(dest) {
+    if (OPEN_IN_NEW_TAB) { window.open(dest, "_blank", "noopener"); return; }
+    try {
+      if (window.top && window.top !== window) { window.top.location.href = dest; return; }   // page shown inside a frame
+    } catch (e) { /* not allowed: navigate this frame */ }
+    window.location.assign(dest);
+  }
+
   function update(a) {
     if (a.getAttribute("data-wa-orig-href") === null) a.setAttribute("data-wa-orig-href", a.getAttribute("href") || "");
-    var dest = pageFor(a);
+    var dest = destForElement(a);
     if (!dest) return;
     if (a.getAttribute("href") !== dest) a.setAttribute("href", dest);
     a.setAttribute("data-wa-dest", dest);
     if (OPEN_IN_NEW_TAB) { a.setAttribute("target", "_blank"); a.setAttribute("rel", "noopener"); }
+    else if (a.getAttribute("target") === "_blank") a.removeAttribute("target");
   }
 
   function scan() {
-    var links = document.querySelectorAll("a[href]");
+    var links = document.querySelectorAll("a");
     for (var i = 0; i < links.length; i++) {
-      if (links[i].getAttribute("href") !== links[i].getAttribute("data-wa-dest")) {
-        links[i].removeAttribute("data-wa-orig-href");
-        update(links[i]);
+      var a = links[i];
+      if (a.getAttribute("href") !== a.getAttribute("data-wa-dest")) {   // new link, or a builder changed it back
+        a.removeAttribute("data-wa-orig-href");
+        update(a);
       }
     }
   }
 
-  // Handle the click ourselves first, so the page builder can't route it somewhere else.
-  document.addEventListener("click", function (e) {
-    if (e.defaultPrevented || e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
-    var a = e.target && e.target.closest ? e.target.closest("a[href]") : null;
-    if (!a) return;
-    update(a);
-    var dest = a.getAttribute("data-wa-dest");
+  /* Menu items that aren't real links (some GHL menus use buttons or list items). */
+  var MENU = "nav, header, [role=navigation], [class*='nav'], [class*='menu'], [class*='header']";
+  function menuItemDest(target) {
+    var el = target.closest ? target.closest("button, [role=link], [role=menuitem], li, span, div") : null;
+    for (var depth = 0; el && depth < 3; depth++, el = el.parentElement) {
+      if (!el.closest(MENU)) return null;
+      if (el.querySelector("a")) return null;          // a real link inside handles it
+      var key = keyFromText(el.textContent);
+      if (key) return destFor(key, null);
+    }
+    return null;
+  }
+
+  function handle(e) {
+    if (e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
+    var t = e.target;
+    if (!t || !t.closest) return;
+    var a = t.closest("a");
+    var dest = null;
+    if (a) { update(a); dest = a.getAttribute("data-wa-dest"); }
+    else dest = menuItemDest(t);
     if (!dest) return;
     e.preventDefault();
     e.stopPropagation();
-    if (OPEN_IN_NEW_TAB) window.open(dest, "_blank", "noopener");
-    else window.location.assign(dest);
-  }, true);
+    if (e.stopImmediatePropagation) e.stopImmediatePropagation();
+    go(dest);
+  }
+  // Listen on window in the capture phase so this runs before the page builder's own click handling.
+  window.addEventListener("click", handle, true);
 
   scan();
   document.addEventListener("DOMContentLoaded", scan);
@@ -87,7 +152,7 @@
       if (queued) return;
       queued = true;
       setTimeout(function () { queued = false; scan(); }, 50);
-    }).observe(document.documentElement, { childList: true, subtree: true });
+    }).observe(document.documentElement, { childList: true, subtree: true, attributes: true, attributeFilter: ["href"] });
   }
 })();
 </script>
