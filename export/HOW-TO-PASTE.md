@@ -34,6 +34,13 @@ Prefer separate blocks? `paste/` also has each page as Custom CSS (`-1-custom-cs
 python3 -m http.server --directory export/site-preview 8000
 ```
 
+## Linking pages at their GHL preview/published URLs
+
+`ghl/site-script.html` is one script for all five pages. Paste the same code into **Settings → Tracking Code → Footer Code** on every page (or once site-wide), after removing older WebAmp scripts. It:
+- sends every tab, logo, button and footer link to the page URLs set in `PAGE_URLS` (keeping `?package=…`, `?service=…` and `#section`);
+- adds the phone menu, animations and contact form to pages that were pasted without their page script;
+- never starts twice on pages that already have the WebAmp page script.
+
 ## Settings (top of each code element)
 
 ```js
