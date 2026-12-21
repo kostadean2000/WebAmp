@@ -7,7 +7,7 @@ import { cta } from "@/lib/site";
 import { Button } from "@/components/ui/Button";
 
 export const metadata: Metadata = {
-  title: "Book a Call — Schedule Your Free Consultation",
+  title: "Book a Call — Make an Appointment",
   description: "Pick a time that works for you and book a free consultation with WebAmp.",
   alternates: { canonical: "/book" },
   openGraph: { url: "/book", title: "Book a Call with WebAmp" },
@@ -26,7 +26,7 @@ export default function BookPage() {
         eyebrow="Book a Call"
         title={
           <>
-            Schedule Your <span className="text-gradient">Free Consultation.</span>
+            Make an <span className="text-gradient">Appointment.</span>
           </>
         }
         description="Pick a time that works for you."
