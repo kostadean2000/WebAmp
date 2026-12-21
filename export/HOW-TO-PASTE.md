@@ -9,6 +9,7 @@ Each page is one **code element**: a single block with the page's styles, conten
 | About | `about` | `ghl/about-code-element.html` |
 | Pricing | `pricing` | `ghl/pricing-code-element.html` |
 | Contact | `contact` | `ghl/contact-code-element.html` |
+| Calendar (Book a Call) | `book` | `ghl/book-code-element.html` |
 | Privacy Policy | `privacy` | `ghl/privacy-code-element.html` |
 | Terms of Service | `terms` | `ghl/terms-code-element.html` |
 
@@ -40,6 +41,14 @@ python3 -m http.server --directory export/site-preview 8000
 - sends every tab, logo, button and footer link to the page URLs set in `PAGE_URLS` (keeping `?package=…`, `?service=…` and `#section`);
 - adds the phone menu, animations and contact form to pages that were pasted without their page script;
 - never starts twice on pages that already have the WebAmp page script.
+
+## Calendar page (Book a Call)
+
+`ghl/book-code-element.html` is the whole calendar page in one code element: styles, page content, your GHL booking calendar (the exact embed code: widget `8xPOtQM8CeIh1QbE7KNR` plus `form_embed.js`), the phone menu, and its own navigation script. Every tab, the logo, the buttons and the footer links open your five page URLs, so nothing else needs pasting on that page.
+
+1. Create a new page (path `book`), add a full-width section with no padding and one **Custom JS/HTML** element.
+2. Paste `book-code-element.html`. Save, then preview: the calendar loads in the white card.
+3. To link other pages to the calendar, put the new page's URL in `book: ""` inside `PAGE_URLS` in `ghl/site-script.html` (and in the calendar page's own copy). Any link or menu item labelled "Book a Call", "Book now", "Schedule" or "Calendar" then opens it.
 
 ## Settings (top of each code element)
 

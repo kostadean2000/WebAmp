@@ -22,6 +22,7 @@ const PAGES = [
   { key: "about", path: "/about" },
   { key: "pricing", path: "/pricing" },
   { key: "contact", path: "/contact" },
+  { key: "book", path: "/book" },
   { key: "privacy", path: "/privacy" },
   { key: "terms", path: "/terms" },
 ];
@@ -83,6 +84,9 @@ function transformPage() {
   const comments = [];
   while (walker.nextNode()) comments.push(walker.currentNode);
   comments.forEach((c) => c.remove());
+
+  // Booking calendar: replaced with the exact Go High Level embed code at build time
+  root.querySelectorAll('[data-wa="calendar"]').forEach((el) => { el.textContent = "WA_CALENDAR_EMBED"; });
 
   // Section markers for easier editing / splitting
   const label = (el) =>

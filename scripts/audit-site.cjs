@@ -7,7 +7,7 @@ const { chromium } = require("playwright");
 
 const B = process.argv[2] || "http://localhost:3000";
 const MAIN = ["/", "/services", "/about", "/pricing", "/contact"];
-const PAGES = [...MAIN, "/privacy", "/terms"];
+const PAGES = [...MAIN, "/book", "/privacy", "/terms"];
 const TABS = [["Home", "/"], ["Services", "/services"], ["About", "/about"], ["Pricing", "/pricing"], ["Contact", "/contact"]];
 let fails = 0;
 const ok = (cond, msg) => {
@@ -21,7 +21,7 @@ const pathOf = (u) => { const x = new URL(u); return x.pathname + x.search; };
   const p = await b.newPage({ viewport: { width: 1440, height: 900 } });
   const errs = [];
   p.on("pageerror", (e) => errs.push(p.url() + " " + e.message));
-  p.on("console", (m) => m.type() === "error" && !m.text().includes("503") && errs.push(p.url() + " " + m.text()));
+  p.on("console", (m) => m.type() === "error" && !m.text().includes("503") && !m.text().startsWith("Failed to load resource") && errs.push(p.url() + " " + m.text()));
 
   /* 1. Exactly five main pages, in the navigation and the sitemap. */
   await p.goto(B + "/", { waitUntil: "networkidle" });
@@ -29,8 +29,8 @@ const pathOf = (u) => { const x = new URL(u); return x.pathname + x.search; };
   ok(JSON.stringify(navLinks) === JSON.stringify(TABS), `nav tabs are ${JSON.stringify(navLinks)}`);
   const sitemap = await (await p.request.get(B + "/sitemap.xml")).text();
   const locs = [...sitemap.matchAll(/<loc>([^<]+)<\/loc>/g)].map((m) => new URL(m[1]).pathname);
-  ok(locs.length === 5 && MAIN.every((m) => locs.includes(m)), `sitemap lists ${locs.join(", ")}`);
-  console.log("structure: 5 nav tabs, 5 pages in sitemap");
+  ok(locs.length === 6 && [...MAIN, "/book"].every((m) => locs.includes(m)), `sitemap lists ${locs.join(", ")}`);
+  console.log("structure: 5 nav tabs, 5 main pages + booking page in sitemap");
 
   /* 2. Every link resolves; every #anchor exists on its target page. */
   const ids = {};

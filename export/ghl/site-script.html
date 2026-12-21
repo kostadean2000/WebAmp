@@ -313,6 +313,7 @@ window.WEBAMP_CONFIG = window.WEBAMP_CONFIG || {
     about:    "https://api.webamp.biz/preview/pB05KZJNyY6rPLDsiNg2?notrack=true",
     pricing:  "https://api.webamp.biz/preview/5rHefnWAa5cH6GfxgtE3?notrack=true",
     contact:  "https://api.webamp.biz/preview/AaAyHRNyHpBdEu7xDNKt?notrack=true",
+    book:     "",   // your calendar page's URL (paste it here once the page exists)
     privacy:  "",
     terms:    ""
   };
@@ -324,7 +325,8 @@ window.WEBAMP_CONFIG = window.WEBAMP_CONFIG || {
     services: ["services", "our services", "service"],
     about: ["about", "about us", "about webamp", "who we are"],
     pricing: ["pricing", "plans", "plans & pricing", "prices"],
-    contact: ["contact", "contact us", "get in touch"]
+    contact: ["contact", "contact us", "get in touch"],
+    book: ["book", "book a call", "book now", "book a consultation", "schedule", "schedule a call", "calendar"]
   };
 
   if (window.__webampNav2) return;     // run once, even if pasted twice
@@ -351,6 +353,7 @@ window.WEBAMP_CONFIG = window.WEBAMP_CONFIG || {
     if (/^contact/.test(last)) return "contact";
     if (/^privacy/.test(last)) return "privacy";
     if (/^terms/.test(last)) return "terms";
+    if (/^book|^calendar|^schedule/.test(last)) return "book";
     return null;
   }
 

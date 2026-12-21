@@ -23,7 +23,7 @@ const data = JSON.parse(fs.readFileSync(path.join(work, "data.json"), "utf8"));
 const template = fs.readFileSync(path.join(here, "webamp.template.js"), "utf8");
 const globals = fs.readFileSync(path.join(projectRoot, "app/globals.css"), "utf8");
 const b64 = (f) => fs.readFileSync(path.join(here, "assets", f)).toString("base64");
-const TITLES = { home: "Home", services: "Services", pricing: "Pricing", about: "About", contact: "Contact", privacy: "Privacy Policy", terms: "Terms of Service" };
+const TITLES = { home: "Home", services: "Services", pricing: "Pricing", about: "About", contact: "Contact", book: "Book a Call", privacy: "Privacy Policy", terms: "Terms of Service" };
 
 /** Editable settings block placed at the top of every code element and footer script. */
 const configBlock = `<script>
@@ -168,12 +168,17 @@ ${scoped.replace(/^@charset[^;]*;\s*/, "")}
 }
 
 /* Clean previous outputs */
-for (const dir of ["pages", "paste", "site-preview", "ghl"]) fs.rmSync(path.join(out, dir), { recursive: true, force: true });
+for (const dir of ["pages", "paste", "site-preview"]) fs.rmSync(path.join(out, dir), { recursive: true, force: true });
 for (const f of ["webamp.css", "webamp.html", "webamp.js", "preview.html"]) fs.rmSync(path.join(out, f), { force: true });
+// export/ghl also holds hand-written navigation scripts (page-links.html, site-script.html): only remove generated files
+if (fs.existsSync(path.join(out, "ghl"))) for (const f of fs.readdirSync(path.join(out, "ghl"))) if (/-code-element\.html$/.test(f)) fs.rmSync(path.join(out, "ghl", f));
+// The navigation script for the Go High Level preview URLs; the calendar page carries its own copy
+const navScript = fs.readFileSync(path.join(out, "ghl", "page-links.html"), "utf8").replace(/^<!--[\s\S]*?-->\s*/, "").trim();
 
 const summary = [];
 for (const { key, path: urlPath } of data.pages) {
-  const block = fs.readFileSync(path.join(work, `${key}.html`), "utf8").trim();
+  const calendarEmbed = fs.readFileSync(path.join(here, "assets", "calendar-embed.html"), "utf8").trim();
+  const block = fs.readFileSync(path.join(work, `${key}.html`), "utf8").trim().replace("WA_CALENDAR_EMBED", "\n" + calendarEmbed + "\n");
   const { js, uses } = buildJs(key, block);
   fs.writeFileSync(path.join(work, `${key}.js`), js);
   const css = await buildCss(key);
@@ -196,7 +201,8 @@ ${block.replace(/<!-- ═/g, "\n\n<!-- ═").replace(/(<\/(header|section|footer
   // Raw CSS: Go High Level's page "Custom CSS" setting takes plain CSS without <style> tags.
   fs.writeFileSync(path.join(paste, `${key}-1-custom-css.txt`), css.trim() + "\n");
   fs.writeFileSync(path.join(paste, `${key}-2-page-html.txt`), html.trim() + "\n");
-  fs.writeFileSync(path.join(paste, `${key}-3-footer-js.txt`), `${configBlock}\n<script>\n${js.trim()}\n</script>\n`);
+  const navTail = key === "book" ? "\n<!-- ═════ Navigation between your Go High Level page URLs (edit PAGE_URLS below if a page address changes) ═════ -->\n" + navScript + "\n" : "";
+  fs.writeFileSync(path.join(paste, `${key}-3-footer-js.txt`), `${configBlock}\n<script>\n${js.trim()}\n</script>\n${navTail}`);
   const codeElement = `<!-- ═════ WebAmp · ${TITLES[key]} page · paste into ONE Go High Level "Custom JS/HTML" element ═════ -->
 ${configBlock}
 <style>
@@ -206,7 +212,7 @@ ${html.trim()}
 <script>
 ${js.trim()}
 </script>
-`;
+${navTail}`;
   fs.writeFileSync(path.join(paste, `${key}-all-in-one.txt`), codeElement);
   fs.mkdirSync(path.join(out, "ghl"), { recursive: true });
   fs.writeFileSync(path.join(out, "ghl", `${key}-code-element.html`), codeElement);
