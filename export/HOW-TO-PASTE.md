@@ -48,7 +48,9 @@ python3 -m http.server --directory export/site-preview 8000
 
 1. Create a new page (path `book`), add a full-width section with no padding and one **Custom JS/HTML** element.
 2. Paste `book-code-element.html`. Save, then preview: the calendar loads in the white card.
-3. To link other pages to the calendar, put the new page's URL in `book: ""` inside `PAGE_URLS` in `ghl/site-script.html` (and in the calendar page's own copy). Any link or menu item labelled "Book a Call", "Book now", "Schedule" or "Calendar" then opens it.
+3. Every page's code element now includes the navigation script. Put the calendar page's URL in `book: ""` inside `PAGE_URLS` in each code element (and in `ghl/site-script.html` if you use it). Every **Book Appointment** button then opens the calendar page. Until it's filled in, those buttons open your booking calendar link directly, so they never lead to a missing page.
+
+"Get Started" buttons are now **Book Appointment** on every page. Older pages still showing "Get Started" are relabelled and pointed at the calendar by the navigation script.
 
 ## Settings (top of each code element)
 

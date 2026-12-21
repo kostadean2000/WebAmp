@@ -103,7 +103,7 @@
 
   /* ── Page addresses: point every internal link at the URLs set in WEBAMP_CONFIG.pages ── */
   try {
-    var PAGE_KEYS = { "/": "home", "/services": "services", "/about": "about", "/pricing": "pricing", "/contact": "contact", "/privacy": "privacy", "/terms": "terms" };
+    var PAGE_KEYS = { "/": "home", "/services": "services", "/about": "about", "/pricing": "pricing", "/contact": "contact", "/privacy": "privacy", "/terms": "terms", "/book": "book" };
     $$('a[href^="/"]').forEach(function (a) {
       var m = a.getAttribute("href").match(/^(\/[^?#]*)(.*)$/);
       if (!m) return;

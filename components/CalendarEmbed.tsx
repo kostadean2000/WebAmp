@@ -11,14 +11,14 @@ export const BOOKING_CALENDAR = {
 
 export function CalendarEmbed() {
   return (
-    <div data-wa="calendar" className="min-h-[720px]">
+    <div data-wa="calendar" className="min-h-[560px]">
       <iframe
         src={BOOKING_CALENDAR.src}
         id={BOOKING_CALENDAR.id}
         title="Book an appointment with WebAmp"
         allow="payment"
         scrolling="no"
-        style={{ width: "100%", border: "none", overflow: "hidden", minHeight: 720 }}
+        style={{ width: "100%", border: "none", overflow: "hidden", minHeight: 560 }}
       />
       <Script src={BOOKING_CALENDAR.script} strategy="afterInteractive" />
     </div>

@@ -42,7 +42,7 @@ export const nav = [
 ];
 
 export const cta = {
-  getStarted: "/contact",
+  getStarted: "/book",
   contact: "/contact",
   services: "/services",
   pricing: "/pricing",
@@ -146,7 +146,7 @@ export const plans: Plan[] = [
       "Initial profile improvements",
       "Basic profile maintenance",
     ],
-    cta: "Get Started",
+    cta: "Book Appointment",
   },
   {
     id: "growth",

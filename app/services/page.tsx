@@ -76,8 +76,8 @@ export default function ServicesPage() {
                     </li>
                   ))}
                 </ul>
-                <Button href={`/contact?service=${gbp.slug}`} size="lg" className="mt-10">
-                  Get Started
+                <Button href={cta.getStarted} size="lg" className="mt-10">
+                  Book Appointment
                 </Button>
               </div>
               <ProfileCard />
@@ -109,8 +109,8 @@ export default function ServicesPage() {
                   ))}
                 </ul>
                 <div className="mt-auto pt-8">
-                  <Button href={`/contact?service=${s.slug}`} variant="secondary" className="w-full">
-                    Get Started
+                  <Button href={cta.getStarted} variant="secondary" className="w-full">
+                    Book Appointment
                   </Button>
                 </div>
               </section>

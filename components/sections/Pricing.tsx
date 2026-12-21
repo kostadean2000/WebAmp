@@ -43,7 +43,7 @@ export function PricingCards() {
             </p>
             <p className="mt-3 text-fg-muted">{plan.tagline}</p>
 
-            <Button href={`/contact?package=${plan.id}`} variant={plan.featured ? "primary" : "secondary"} className="mt-7 w-full shrink-0">
+            <Button href={plan.cta === "Book Appointment" ? cta.getStarted : `/contact?package=${plan.id}`} variant={plan.featured ? "primary" : "secondary"} className="mt-7 w-full shrink-0">
               {plan.cta}
             </Button>
 

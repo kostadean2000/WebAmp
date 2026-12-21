@@ -9,7 +9,7 @@ window.WEBAMP_CONFIG = {
   /* Not used by this version of the site (kept for compatibility). */
   bookingUrl: "",
   /* The address of each page in your GHL site. Change these if your page paths differ. */
-  pages: { home: "/", services: "/services", about: "/about", pricing: "/pricing", contact: "/contact", privacy: "/privacy", terms: "/terms" }
+  pages: { home: "/", services: "/services", about: "/about", pricing: "/pricing", contact: "/contact", book: "/book", privacy: "/privacy", terms: "/terms" }
 };
 </script>
 <style>
@@ -29,7 +29,7 @@ window.WEBAMP_CONFIG = {
 -->
 <div class="webamp-site">
 
-<!-- ═════ TOP ROW / NAVIGATION ═════ --><header class="theme-dark top-0 z-50 border-b border-line bg-surface transition-shadow duration-300 sticky" data-wa="header"><a href="#wa-main" class="sr-only focus:not-sr-only focus:absolute focus:top-3 focus:left-3 focus:z-[60] focus:rounded-lg focus:bg-white focus:px-4 focus:py-2 focus:text-black">Skip to content</a><div class="px-5 sm:px-8"><div class="mx-auto flex h-[76px] max-w-7xl items-center justify-between"><a aria-label="WebAmp — home" class="flex items-center" href="/"><span class="wa-logo h-[52px] w-auto" role="img" aria-label="WebAmp"></span></a><nav aria-label="Primary" class="hidden lg:block"><ul class="flex items-center gap-1"><li><a class="rounded-full px-3.5 py-2 text-sm transition-colors text-fg-muted hover:text-fg" href="/">Home</a></li><li><a class="rounded-full px-3.5 py-2 text-sm transition-colors text-fg-muted hover:text-fg" href="/services">Services</a></li><li><a aria-current="page" class="rounded-full px-3.5 py-2 text-sm transition-colors text-fg" href="/about">About</a></li><li><a class="rounded-full px-3.5 py-2 text-sm transition-colors text-fg-muted hover:text-fg" href="/pricing">Pricing</a></li><li><a class="rounded-full px-3.5 py-2 text-sm transition-colors text-fg-muted hover:text-fg" href="/contact">Contact</a></li></ul></nav><div class="hidden items-center gap-2 lg:flex"><a class="group relative inline-flex items-center justify-center gap-2 whitespace-nowrap rounded-full font-medium transition-all duration-300 focus-visible:outline-2 disabled:pointer-events-none disabled:opacity-60 bg-gradient-to-b from-amp-400 to-amp-600 text-white shadow-[0_0_0_1px_rgb(255_255_255/0.12)_inset,0_8px_30px_-8px_rgb(13_139_255/0.7)] hover:shadow-[0_0_0_1px_rgb(255_255_255/0.2)_inset,0_10px_40px_-6px_rgb(13_139_255/0.9)] hover:-translate-y-px h-9 px-4 text-sm" href="/contact">Get Started<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-arrow-right size-4 transition-transform duration-300 group-hover:translate-x-0.5" aria-hidden="true"><path d="M5 12h14"></path><path d="m12 5 7 7-7 7"></path></svg></a></div><button type="button" class="inline-flex size-10 items-center justify-center rounded-xl text-fg ring-1 ring-line lg:hidden" aria-expanded="false" aria-controls="mobile-menu" aria-label="Open menu"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-menu size-5" aria-hidden="true"><path d="M4 5h16"></path><path d="M4 12h16"></path><path d="M4 19h16"></path></svg></button></div></div><div id="mobile-menu" hidden="" class="max-h-[calc(100dvh-76px)] overflow-y-auto border-t border-line bg-surface px-3 pt-2 pb-5 sm:px-6 lg:hidden"><nav aria-label="Mobile"><ul class="flex flex-col"><li><a class="flex items-center justify-between rounded-xl px-4 py-3.5 text-[17px] text-fg hover:bg-tint-2" href="/">Home</a></li><li><a class="flex items-center justify-between rounded-xl px-4 py-3.5 text-[17px] text-fg hover:bg-tint-2" href="/services">Services</a></li><li><a aria-current="page" class="flex items-center justify-between rounded-xl px-4 py-3.5 text-[17px] text-fg hover:bg-tint-2" href="/about">About</a></li><li><a class="flex items-center justify-between rounded-xl px-4 py-3.5 text-[17px] text-fg hover:bg-tint-2" href="/pricing">Pricing</a></li><li><a class="flex items-center justify-between rounded-xl px-4 py-3.5 text-[17px] text-fg hover:bg-tint-2" href="/contact">Contact</a></li></ul></nav><div class="mt-3 grid gap-2 border-t border-line pt-4"><a class="group relative inline-flex items-center justify-center gap-2 whitespace-nowrap rounded-full font-medium transition-all duration-300 focus-visible:outline-2 disabled:pointer-events-none disabled:opacity-60 bg-gradient-to-b from-amp-400 to-amp-600 text-white shadow-[0_0_0_1px_rgb(255_255_255/0.12)_inset,0_8px_30px_-8px_rgb(13_139_255/0.7)] hover:shadow-[0_0_0_1px_rgb(255_255_255/0.2)_inset,0_10px_40px_-6px_rgb(13_139_255/0.9)] hover:-translate-y-px h-11 px-5 text-[15px] w-full" href="/contact">Get Started<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-arrow-right size-4 transition-transform duration-300 group-hover:translate-x-0.5" aria-hidden="true"><path d="M5 12h14"></path><path d="m12 5 7 7-7 7"></path></svg></a><a class="group relative inline-flex items-center justify-center gap-2 whitespace-nowrap rounded-full font-medium transition-all duration-300 focus-visible:outline-2 disabled:pointer-events-none disabled:opacity-60 bg-tint-2 text-fg ring-1 ring-inset ring-line hover:bg-tint-3 hover:ring-line-strong backdrop-blur h-11 px-5 text-[15px] w-full" href="/pricing">View Pricing<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-arrow-right size-4 transition-transform duration-300 group-hover:translate-x-0.5" aria-hidden="true"><path d="M5 12h14"></path><path d="m12 5 7 7-7 7"></path></svg></a></div></div></header>
+<!-- ═════ TOP ROW / NAVIGATION ═════ --><header class="theme-dark top-0 z-50 border-b border-line bg-surface transition-shadow duration-300 sticky" data-wa="header"><a href="#wa-main" class="sr-only focus:not-sr-only focus:absolute focus:top-3 focus:left-3 focus:z-[60] focus:rounded-lg focus:bg-white focus:px-4 focus:py-2 focus:text-black">Skip to content</a><div class="px-5 sm:px-8"><div class="mx-auto flex h-[76px] max-w-7xl items-center justify-between"><a aria-label="WebAmp — home" class="flex items-center" href="/"><span class="wa-logo h-[52px] w-auto" role="img" aria-label="WebAmp"></span></a><nav aria-label="Primary" class="hidden lg:block"><ul class="flex items-center gap-1"><li><a class="rounded-full px-3.5 py-2 text-sm transition-colors text-fg-muted hover:text-fg" href="/">Home</a></li><li><a class="rounded-full px-3.5 py-2 text-sm transition-colors text-fg-muted hover:text-fg" href="/services">Services</a></li><li><a aria-current="page" class="rounded-full px-3.5 py-2 text-sm transition-colors text-fg" href="/about">About</a></li><li><a class="rounded-full px-3.5 py-2 text-sm transition-colors text-fg-muted hover:text-fg" href="/pricing">Pricing</a></li><li><a class="rounded-full px-3.5 py-2 text-sm transition-colors text-fg-muted hover:text-fg" href="/contact">Contact</a></li></ul></nav><div class="hidden items-center gap-2 lg:flex"><a class="group relative inline-flex items-center justify-center gap-2 whitespace-nowrap rounded-full font-medium transition-all duration-300 focus-visible:outline-2 disabled:pointer-events-none disabled:opacity-60 bg-gradient-to-b from-amp-400 to-amp-600 text-white shadow-[0_0_0_1px_rgb(255_255_255/0.12)_inset,0_8px_30px_-8px_rgb(13_139_255/0.7)] hover:shadow-[0_0_0_1px_rgb(255_255_255/0.2)_inset,0_10px_40px_-6px_rgb(13_139_255/0.9)] hover:-translate-y-px h-9 px-4 text-sm" href="/book">Book Appointment<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-arrow-right size-4 transition-transform duration-300 group-hover:translate-x-0.5" aria-hidden="true"><path d="M5 12h14"></path><path d="m12 5 7 7-7 7"></path></svg></a></div><button type="button" class="inline-flex size-10 items-center justify-center rounded-xl text-fg ring-1 ring-line lg:hidden" aria-expanded="false" aria-controls="mobile-menu" aria-label="Open menu"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-menu size-5" aria-hidden="true"><path d="M4 5h16"></path><path d="M4 12h16"></path><path d="M4 19h16"></path></svg></button></div></div><div id="mobile-menu" hidden="" class="max-h-[calc(100dvh-76px)] overflow-y-auto border-t border-line bg-surface px-3 pt-2 pb-5 sm:px-6 lg:hidden"><nav aria-label="Mobile"><ul class="flex flex-col"><li><a class="flex items-center justify-between rounded-xl px-4 py-3.5 text-[17px] text-fg hover:bg-tint-2" href="/">Home</a></li><li><a class="flex items-center justify-between rounded-xl px-4 py-3.5 text-[17px] text-fg hover:bg-tint-2" href="/services">Services</a></li><li><a aria-current="page" class="flex items-center justify-between rounded-xl px-4 py-3.5 text-[17px] text-fg hover:bg-tint-2" href="/about">About</a></li><li><a class="flex items-center justify-between rounded-xl px-4 py-3.5 text-[17px] text-fg hover:bg-tint-2" href="/pricing">Pricing</a></li><li><a class="flex items-center justify-between rounded-xl px-4 py-3.5 text-[17px] text-fg hover:bg-tint-2" href="/contact">Contact</a></li></ul></nav><div class="mt-3 grid gap-2 border-t border-line pt-4"><a class="group relative inline-flex items-center justify-center gap-2 whitespace-nowrap rounded-full font-medium transition-all duration-300 focus-visible:outline-2 disabled:pointer-events-none disabled:opacity-60 bg-gradient-to-b from-amp-400 to-amp-600 text-white shadow-[0_0_0_1px_rgb(255_255_255/0.12)_inset,0_8px_30px_-8px_rgb(13_139_255/0.7)] hover:shadow-[0_0_0_1px_rgb(255_255_255/0.2)_inset,0_10px_40px_-6px_rgb(13_139_255/0.9)] hover:-translate-y-px h-11 px-5 text-[15px] w-full" href="/book">Book Appointment<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-arrow-right size-4 transition-transform duration-300 group-hover:translate-x-0.5" aria-hidden="true"><path d="M5 12h14"></path><path d="m12 5 7 7-7 7"></path></svg></a><a class="group relative inline-flex items-center justify-center gap-2 whitespace-nowrap rounded-full font-medium transition-all duration-300 focus-visible:outline-2 disabled:pointer-events-none disabled:opacity-60 bg-tint-2 text-fg ring-1 ring-inset ring-line hover:bg-tint-3 hover:ring-line-strong backdrop-blur h-11 px-5 text-[15px] w-full" href="/pricing">View Pricing<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-arrow-right size-4 transition-transform duration-300 group-hover:translate-x-0.5" aria-hidden="true"><path d="M5 12h14"></path><path d="m12 5 7 7-7 7"></path></svg></a></div></div></header>
 <div id="wa-main">
 
 <!-- ═════ SECTION ═════ --><section class="relative overflow-hidden pb-12 sm:pb-16 pt-16 sm:pt-24"><div aria-hidden="true" class="pointer-events-none absolute inset-0"><div class="bg-grid mask-radial absolute inset-0 opacity-50"></div><div class="absolute top-[-16rem] left-1/2 h-[34rem] w-[60rem] -translate-x-1/2 rounded-full bg-[radial-gradient(closest-side,rgb(13_139_255/0.12),transparent)] blur-2xl"></div></div><div class="relative mx-auto max-w-4xl px-5 text-center sm:px-8"><span class="inline-flex items-center gap-2 rounded-full border border-line bg-tint px-3 py-1 text-xs font-medium tracking-wide text-accent uppercase"><span class="size-1.5 rounded-full bg-amp-400 shadow-[0_0_10px_2px_rgb(54_169_255/0.7)]" aria-hidden="true"></span>About WebAmp</span><h1 class="mt-6 text-4xl leading-[1.06] font-semibold tracking-[-0.03em] text-fg sm:text-6xl">Helping Local Businesses <span class="text-gradient">Grow Smarter.</span></h1><p class="mx-auto mt-6 max-w-2xl text-lg leading-relaxed text-fg-muted sm:text-xl">WebAmp combines digital marketing and modern technology to help businesses improve their online presence and reach more customers.</p></div></section>
@@ -47,7 +47,7 @@ window.WEBAMP_CONFIG = {
 <!-- ═════ CTA ═════ --><section aria-labelledby="cta-title" class="relative px-5 py-20 sm:px-8 sm:py-28"><div data-reveal="true" class="theme-dark ring-gradient relative mx-auto max-w-6xl overflow-hidden rounded-[2rem] bg-surface-2 px-6 py-16 text-center sm:px-16 sm:py-20" style="--reveal-delay:0ms"><div aria-hidden="true" class="pointer-events-none absolute inset-0"><div class="bg-grid mask-radial absolute inset-0 opacity-50"></div><div class="absolute -top-40 left-1/2 h-80 w-[50rem] -translate-x-1/2 rounded-full bg-[radial-gradient(closest-side,rgb(13_139_255/0.45),transparent)] blur-2xl"></div><div class="absolute -bottom-40 -left-20 h-80 w-80 rounded-full bg-[radial-gradient(closest-side,rgb(49_197_244/0.22),transparent)] blur-2xl"></div><div class="absolute right-0 -bottom-40 h-80 w-80 rounded-full bg-[radial-gradient(closest-side,rgb(139_92_246/0.3),transparent)] blur-2xl"></div></div><div class="relative"><span class="wa-mark mx-auto w-16" aria-hidden="true"></span><h2 id="cta-title" class="mx-auto mt-7 max-w-3xl text-3xl font-semibold text-fg sm:text-5xl">Ready to Grow Your Online Presence?</h2><div class="mt-10 flex flex-col items-center justify-center gap-3 sm:flex-row"><a class="group relative inline-flex items-center justify-center gap-2 whitespace-nowrap rounded-full font-medium transition-all duration-300 focus-visible:outline-2 disabled:pointer-events-none disabled:opacity-60 bg-gradient-to-b from-amp-400 to-amp-600 text-white shadow-[0_0_0_1px_rgb(255_255_255/0.12)_inset,0_8px_30px_-8px_rgb(13_139_255/0.7)] hover:shadow-[0_0_0_1px_rgb(255_255_255/0.2)_inset,0_10px_40px_-6px_rgb(13_139_255/0.9)] hover:-translate-y-px h-13 px-7 text-base w-full sm:w-auto" href="/contact">Let's Work Together<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-arrow-right size-4 transition-transform duration-300 group-hover:translate-x-0.5" aria-hidden="true"><path d="M5 12h14"></path><path d="m12 5 7 7-7 7"></path></svg></a></div></div></div></section>
 </div>
 
-<!-- ═════ FOOTER ═════ --><footer class="theme-dark relative border-t border-line bg-surface"><div aria-hidden="true" class="absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-amp-400/40 to-transparent"></div><div class="mx-auto max-w-7xl px-5 pt-16 pb-10 sm:px-8"><div class="grid gap-12 lg:grid-cols-12"><div class="lg:col-span-4"><span class="wa-logo h-auto w-40 w-36" role="img" aria-label="WebAmp"></span><p class="mt-6 max-w-sm text-sm leading-relaxed text-fg-muted">Google Business Profile, SEO, websites and AI automation for local businesses.</p><a class="group relative inline-flex items-center justify-center gap-2 whitespace-nowrap rounded-full font-medium transition-all duration-300 focus-visible:outline-2 disabled:pointer-events-none disabled:opacity-60 bg-gradient-to-b from-amp-400 to-amp-600 text-white shadow-[0_0_0_1px_rgb(255_255_255/0.12)_inset,0_8px_30px_-8px_rgb(13_139_255/0.7)] hover:shadow-[0_0_0_1px_rgb(255_255_255/0.2)_inset,0_10px_40px_-6px_rgb(13_139_255/0.9)] hover:-translate-y-px h-9 px-4 text-sm mt-6" href="/contact">Get Started<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-arrow-right size-4 transition-transform duration-300 group-hover:translate-x-0.5" aria-hidden="true"><path d="M5 12h14"></path><path d="m12 5 7 7-7 7"></path></svg></a></div><nav aria-label="Services" class="lg:col-span-3"><h2 class="text-sm font-semibold text-fg">Services</h2><ul class="mt-4 space-y-2.5 text-sm"><li><a class="text-fg-muted transition-colors hover:text-fg" href="/services#google-business-profile">Google Business Profile</a></li><li><a class="text-fg-muted transition-colors hover:text-fg" href="/services#seo">SEO</a></li><li><a class="text-fg-muted transition-colors hover:text-fg" href="/services#website-design">Website Design</a></li><li><a class="text-fg-muted transition-colors hover:text-fg" href="/services#ai-automation">AI Automation</a></li></ul></nav><nav aria-label="Company" class="lg:col-span-2"><h2 class="text-sm font-semibold text-fg">Company</h2><ul class="mt-4 space-y-2.5 text-sm"><li><a class="text-fg-muted transition-colors hover:text-fg" href="/">Home</a></li><li><a class="text-fg-muted transition-colors hover:text-fg" href="/services">Services</a></li><li><a class="text-fg-muted transition-colors hover:text-fg" href="/about">About</a></li><li><a class="text-fg-muted transition-colors hover:text-fg" href="/pricing">Pricing</a></li><li><a class="text-fg-muted transition-colors hover:text-fg" href="/contact">Contact</a></li></ul></nav><div class="lg:col-span-3"><h2 class="text-sm font-semibold text-fg">Contact</h2><ul class="mt-4 space-y-3 text-sm text-fg-muted"><li class="flex items-center gap-2.5"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-mail size-4 text-fg-subtle" aria-hidden="true"><path d="m22 7-8.991 5.727a2 2 0 0 1-2.009 0L2 7"></path><rect x="2" y="4" width="20" height="16" rx="2"></rect></svg>hello@[your-domain].com</li><li class="flex items-center gap-2.5"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-phone size-4 text-fg-subtle" aria-hidden="true"><path d="M13.832 16.568a1 1 0 0 0 1.213-.303l.355-.465A2 2 0 0 1 17 15h3a2 2 0 0 1 2 2v3a2 2 0 0 1-2 2A18 18 0 0 1 2 4a2 2 0 0 1 2-2h3a2 2 0 0 1 2 2v3a2 2 0 0 1-.8 1.6l-.468.351a1 1 0 0 0-.292 1.233 14 14 0 0 0 6.392 6.384"></path></svg>[(000) 000-0000]</li><li class="flex items-center gap-2.5"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-clock size-4 text-fg-subtle" aria-hidden="true"><circle cx="12" cy="12" r="10"></circle><path d="M12 6v6l4 2"></path></svg>[Mon–Fri, 9:00 am – 5:00 pm]</li></ul><p class="mt-6 text-xs text-fg-subtle">[Social links — add URLs in lib/site.ts]</p></div></div><div class="mt-16 flex flex-col gap-4 border-t border-line pt-8 text-xs text-fg-subtle sm:flex-row sm:items-center sm:justify-between"><p>© 2026 WebAmp. All rights reserved.</p><ul class="flex gap-6"><li><a class="hover:text-fg" href="/privacy">Privacy Policy</a></li><li><a class="hover:text-fg" href="/terms">Terms of Service</a></li></ul></div></div></footer>
+<!-- ═════ FOOTER ═════ --><footer class="theme-dark relative border-t border-line bg-surface"><div aria-hidden="true" class="absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-amp-400/40 to-transparent"></div><div class="mx-auto max-w-7xl px-5 pt-16 pb-10 sm:px-8"><div class="grid gap-12 lg:grid-cols-12"><div class="lg:col-span-4"><span class="wa-logo h-auto w-40 w-36" role="img" aria-label="WebAmp"></span><p class="mt-6 max-w-sm text-sm leading-relaxed text-fg-muted">Google Business Profile, SEO, websites and AI automation for local businesses.</p><a class="group relative inline-flex items-center justify-center gap-2 whitespace-nowrap rounded-full font-medium transition-all duration-300 focus-visible:outline-2 disabled:pointer-events-none disabled:opacity-60 bg-gradient-to-b from-amp-400 to-amp-600 text-white shadow-[0_0_0_1px_rgb(255_255_255/0.12)_inset,0_8px_30px_-8px_rgb(13_139_255/0.7)] hover:shadow-[0_0_0_1px_rgb(255_255_255/0.2)_inset,0_10px_40px_-6px_rgb(13_139_255/0.9)] hover:-translate-y-px h-9 px-4 text-sm mt-6" href="/book">Book Appointment<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-arrow-right size-4 transition-transform duration-300 group-hover:translate-x-0.5" aria-hidden="true"><path d="M5 12h14"></path><path d="m12 5 7 7-7 7"></path></svg></a></div><nav aria-label="Services" class="lg:col-span-3"><h2 class="text-sm font-semibold text-fg">Services</h2><ul class="mt-4 space-y-2.5 text-sm"><li><a class="text-fg-muted transition-colors hover:text-fg" href="/services#google-business-profile">Google Business Profile</a></li><li><a class="text-fg-muted transition-colors hover:text-fg" href="/services#seo">SEO</a></li><li><a class="text-fg-muted transition-colors hover:text-fg" href="/services#website-design">Website Design</a></li><li><a class="text-fg-muted transition-colors hover:text-fg" href="/services#ai-automation">AI Automation</a></li></ul></nav><nav aria-label="Company" class="lg:col-span-2"><h2 class="text-sm font-semibold text-fg">Company</h2><ul class="mt-4 space-y-2.5 text-sm"><li><a class="text-fg-muted transition-colors hover:text-fg" href="/">Home</a></li><li><a class="text-fg-muted transition-colors hover:text-fg" href="/services">Services</a></li><li><a class="text-fg-muted transition-colors hover:text-fg" href="/about">About</a></li><li><a class="text-fg-muted transition-colors hover:text-fg" href="/pricing">Pricing</a></li><li><a class="text-fg-muted transition-colors hover:text-fg" href="/contact">Contact</a></li></ul></nav><div class="lg:col-span-3"><h2 class="text-sm font-semibold text-fg">Contact</h2><ul class="mt-4 space-y-3 text-sm text-fg-muted"><li class="flex items-center gap-2.5"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-mail size-4 text-fg-subtle" aria-hidden="true"><path d="m22 7-8.991 5.727a2 2 0 0 1-2.009 0L2 7"></path><rect x="2" y="4" width="20" height="16" rx="2"></rect></svg>hello@[your-domain].com</li><li class="flex items-center gap-2.5"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-phone size-4 text-fg-subtle" aria-hidden="true"><path d="M13.832 16.568a1 1 0 0 0 1.213-.303l.355-.465A2 2 0 0 1 17 15h3a2 2 0 0 1 2 2v3a2 2 0 0 1-2 2A18 18 0 0 1 2 4a2 2 0 0 1 2-2h3a2 2 0 0 1 2 2v3a2 2 0 0 1-.8 1.6l-.468.351a1 1 0 0 0-.292 1.233 14 14 0 0 0 6.392 6.384"></path></svg>[(000) 000-0000]</li><li class="flex items-center gap-2.5"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-clock size-4 text-fg-subtle" aria-hidden="true"><circle cx="12" cy="12" r="10"></circle><path d="M12 6v6l4 2"></path></svg>[Mon–Fri, 9:00 am – 5:00 pm]</li></ul><p class="mt-6 text-xs text-fg-subtle">[Social links — add URLs in lib/site.ts]</p></div></div><div class="mt-16 flex flex-col gap-4 border-t border-line pt-8 text-xs text-fg-subtle sm:flex-row sm:items-center sm:justify-between"><p>© 2026 WebAmp. All rights reserved.</p><ul class="flex gap-6"><li><a class="hover:text-fg" href="/privacy">Privacy Policy</a></li><li><a class="hover:text-fg" href="/terms">Terms of Service</a></li></ul></div></div></footer>
 </div>
 <script>
 /*!
@@ -151,7 +151,7 @@ window.WEBAMP_CONFIG = {
 
   /* ── Page addresses: point every internal link at the URLs set in WEBAMP_CONFIG.pages ── */
   try {
-    var PAGE_KEYS = { "/": "home", "/services": "services", "/about": "about", "/pricing": "pricing", "/contact": "contact", "/privacy": "privacy", "/terms": "terms" };
+    var PAGE_KEYS = { "/": "home", "/services": "services", "/about": "about", "/pricing": "pricing", "/contact": "contact", "/privacy": "privacy", "/terms": "terms", "/book": "book" };
     $$('a[href^="/"]').forEach(function (a) {
       var m = a.getAttribute("href").match(/^(\/[^?#]*)(.*)$/);
       if (!m) return;
@@ -178,6 +178,177 @@ window.WEBAMP_CONFIG = {
   $$("footer p").forEach(function (p) {
     if (/^©\s*\d{4}/.test(p.textContent.trim())) p.textContent = p.textContent.replace(/\d{4}/, String(new Date().getFullYear()));
   });
+  }
+})();
+</script>
+
+<!-- ═════ Navigation between your Go High Level page URLs (edit PAGE_URLS below if a page address changes) ═════ -->
+<script>
+(function () {
+  "use strict";
+
+  /* ═════ Settings: your page addresses ═════ */
+  var PAGE_URLS = {
+    home:     "https://api.webamp.biz/preview/6kVIKPK37mA9LJMbpOH1?notrack=true",
+    services: "https://api.webamp.biz/preview/yJRkvheq0AdV3Aq1YmXu?notrack=true",
+    about:    "https://api.webamp.biz/preview/pB05KZJNyY6rPLDsiNg2?notrack=true",
+    pricing:  "https://api.webamp.biz/preview/5rHefnWAa5cH6GfxgtE3?notrack=true",
+    contact:  "https://api.webamp.biz/preview/AaAyHRNyHpBdEu7xDNKt?notrack=true",
+    book:     "",   // ← paste your Calendar page's URL here (until then, Book Appointment opens your booking calendar directly)
+    privacy:  "",
+    terms:    ""
+  };
+  var OPEN_IN_NEW_TAB = false;
+  /* Used for "Book Appointment" until the Calendar page's URL is filled in above. */
+  var BOOKING_CALENDAR = "https://api.webamp.biz/widget/booking/8xPOtQM8CeIh1QbE7KNR";
+
+  /* Menu wording that counts as each page (lower case). */
+  var LABELS = {
+    home: ["home", "home page", "homepage"],
+    services: ["services", "our services", "service"],
+    about: ["about", "about us", "about webamp", "who we are"],
+    pricing: ["pricing", "plans", "plans & pricing", "prices"],
+    contact: ["contact", "contact us", "get in touch"],
+    book: ["book appointment", "book an appointment", "make an appointment", "book", "book a call", "book now", "book a consultation", "schedule", "schedule a call", "calendar"]
+  };
+
+  if (window.__webampNav2) return;     // run once, even if pasted twice
+  window.__webampNav2 = true;
+  window.__webampPageLinks = true;     // stops an older copy of this script from also running
+
+  if (!/^https?:\/\//i.test(PAGE_URLS.book || "")) PAGE_URLS.book = BOOKING_CALENDAR;
+  var isSet = function (key) { return /^https?:\/\//i.test(PAGE_URLS[key] || ""); };
+  var clean = function (t) { return (t || "").replace(/\s+/g, " ").trim().toLowerCase(); };
+
+  function keyFromText(text) {
+    var t = clean(text);
+    for (var key in LABELS) if (LABELS[key].indexOf(t) > -1) return key;
+    return null;
+  }
+
+  /* Page from a same-site address: "/", "/about", "/about-us", "/our-services", "/home-page"… */
+  function keyFromPath(path) {
+    var p = path.replace(/\/+$/, "").toLowerCase();
+    if (p === "" || p === "/home" || p === "/home-page" || p === "/index") return "home";
+    var last = p.split("/").pop();
+    if (/^about/.test(last)) return "about";
+    if (/services?$|^services?/.test(last)) return "services";
+    if (/^pricing|^plans/.test(last)) return "pricing";
+    if (/^contact/.test(last)) return "contact";
+    if (/^privacy/.test(last)) return "privacy";
+    if (/^terms/.test(last)) return "terms";
+    if (/^book|^calendar|^schedule/.test(last)) return "book";
+    return null;
+  }
+
+  function destFor(key, fromUrl) {
+    if (!key || !isSet(key)) return null;
+    var dest = new URL(PAGE_URLS[key]);
+    if (fromUrl) {   // keep things like ?package=growth or #seo
+      fromUrl.searchParams.forEach(function (v, k) { dest.searchParams.set(k, v); });
+      if (fromUrl.hash) dest.hash = fromUrl.hash;
+    }
+    return dest.href;
+  }
+
+  /* Where a link (or menu item) should go, or null to leave it alone. */
+  /* Older copies of the pages still say "Get Started": those buttons become "Book Appointment". */
+  var BOOK_BUTTON = /^(get started|book appointment|book an appointment)$/;
+  function relabel(a) {
+    if (clean(a.textContent) !== "get started") return;
+    var walker = document.createTreeWalker(a, NodeFilter.SHOW_TEXT, null), n;
+    while ((n = walker.nextNode())) if (/Get Started/i.test(n.nodeValue)) n.nodeValue = n.nodeValue.replace(/Get Started/i, "Book Appointment");
+  }
+
+  function destForElement(el) {
+    if (BOOK_BUTTON.test(clean(el.textContent))) return destFor("book", null);
+    if (el.tagName === "A") {
+      var raw = el.getAttribute("data-wa-orig-href");
+      if (raw === null) raw = el.getAttribute("href") || "";
+      if (/^(mailto|tel|sms|javascript):/i.test(raw)) return null;
+      if (raw && raw.charAt(0) !== "#") {
+        try {
+          var u = new URL(raw, location.href);
+          if (u.origin === location.origin && !/^\/preview\//i.test(u.pathname)) {
+            var byPath = keyFromPath(u.pathname);
+            if (byPath) return destFor(byPath, u);
+          }
+        } catch (e) { /* fall through to the text */ }
+      }
+    }
+    return destFor(keyFromText(el.textContent), null);
+  }
+
+  function go(dest) {
+    if (OPEN_IN_NEW_TAB) { window.open(dest, "_blank", "noopener"); return; }
+    try {
+      if (window.top && window.top !== window) { window.top.location.href = dest; return; }   // page shown inside a frame
+    } catch (e) { /* not allowed: navigate this frame */ }
+    window.location.assign(dest);
+  }
+
+  function update(a) {
+    relabel(a);
+    if (a.getAttribute("data-wa-orig-href") === null) a.setAttribute("data-wa-orig-href", a.getAttribute("href") || "");
+    var dest = destForElement(a);
+    if (!dest) return;
+    if (a.getAttribute("href") !== dest) a.setAttribute("href", dest);
+    a.setAttribute("data-wa-dest", dest);
+    if (OPEN_IN_NEW_TAB) { a.setAttribute("target", "_blank"); a.setAttribute("rel", "noopener"); }
+    else if (a.getAttribute("target") === "_blank") a.removeAttribute("target");
+  }
+
+  function scan() {
+    var links = document.querySelectorAll("a");
+    for (var i = 0; i < links.length; i++) {
+      var a = links[i];
+      if (a.getAttribute("href") !== a.getAttribute("data-wa-dest")) {   // new link, or a builder changed it back
+        a.removeAttribute("data-wa-orig-href");
+        update(a);
+      }
+    }
+  }
+
+  /* Menu items that aren't real links (some GHL menus use buttons or list items). */
+  var MENU = "nav, header, [role=navigation], [class*='nav'], [class*='menu'], [class*='header']";
+  function menuItemDest(target) {
+    var el = target.closest ? target.closest("button, [role=link], [role=menuitem], li, span, div") : null;
+    for (var depth = 0; el && depth < 3; depth++, el = el.parentElement) {
+      if (!el.closest(MENU)) return null;
+      if (el.querySelector("a")) return null;          // a real link inside handles it
+      var key = keyFromText(el.textContent);
+      if (key) return destFor(key, null);
+    }
+    return null;
+  }
+
+  function handle(e) {
+    if (e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
+    var t = e.target;
+    if (!t || !t.closest) return;
+    var a = t.closest("a");
+    var dest = null;
+    if (a) { update(a); dest = a.getAttribute("data-wa-dest"); }
+    else dest = menuItemDest(t);
+    if (!dest) return;
+    e.preventDefault();
+    e.stopPropagation();
+    if (e.stopImmediatePropagation) e.stopImmediatePropagation();
+    go(dest);
+  }
+  // Listen on window in the capture phase so this runs before the page builder's own click handling.
+  window.addEventListener("click", handle, true);
+
+  scan();
+  document.addEventListener("DOMContentLoaded", scan);
+  window.addEventListener("load", scan);
+  if ("MutationObserver" in window) {
+    var queued = false;
+    new MutationObserver(function () {
+      if (queued) return;
+      queued = true;
+      setTimeout(function () { queued = false; scan(); }, 50);
+    }).observe(document.documentElement, { childList: true, subtree: true, attributes: true, attributeFilter: ["href"] });
   }
 })();
 </script>

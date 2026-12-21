@@ -89,7 +89,9 @@ const pathOf = (u) => { const x = new URL(u); return x.pathname + x.search; };
 
   /* 4. Named buttons go where they should. */
   const expectations = [
-    ["/", "Get Started", "/contact"],
+    ["/", "Book Appointment", "/book"],
+    ["/services", "Book Appointment", "/book"],
+    ["/pricing", "Book Appointment", "/book"],
     ["/", "Explore Services", "/services"],
     ["/services", "Contact WebAmp", "/contact"],
     ["/about", "Let's Work Together", "/contact"],
@@ -107,14 +109,14 @@ const pathOf = (u) => { const x = new URL(u); return x.pathname + x.search; };
   await p.goto(B + "/", { waitUntil: "networkidle" });
   const learn = await p.$$eval('a[aria-label^="Learn more about"]', (as) => as.map((a) => a.getAttribute("href")));
   ok(learn.length === 4 && learn.every((h) => /^\/services#[a-z-]+$/.test(h)), `Learn more links: ${learn.join(", ")}`);
-  // Every service's Get Started button on /services preselects that service.
-  await p.goto(B + "/services", { waitUntil: "networkidle" });
-  const svcBtns = await p.$$eval('a[href^="/contact?service="]', (as) => as.map((a) => a.getAttribute("href")));
-  ok(svcBtns.length === 4, `services page has 4 service buttons (${svcBtns.length})`);
-  // Starter's "Get Started" (pricing) goes to the Starter package.
-  await p.goto(B + "/pricing", { waitUntil: "networkidle" });
-  await p.click('a[href="/contact?package=starter"]');
-  await p.waitForURL((u) => pathOf(u) === "/contact?package=starter");
+  // No "Get Started" left anywhere; every Book Appointment button goes to the calendar page.
+  for (const page of ["/", "/services", "/about", "/pricing", "/contact", "/book"]) {
+    await p.goto(B + page, { waitUntil: "networkidle" });
+    const body = await p.textContent("body");
+    ok(!/Get Started/.test(body), `${page}: no "Get Started" text`);
+    const hrefs = await p.$$eval("a", (as) => as.filter((a) => /Book Appointment/.test(a.textContent)).map((a) => a.getAttribute("href")));
+    ok(hrefs.length > 0 && hrefs.every((h) => h === "/book"), `${page}: Book Appointment → ${hrefs.join(", ")}`);
+  }
   console.log(`buttons: ${expectations.length} named buttons + ${learn.length} Learn more links`);
 
   /* 5. Contact form preselection from links. */

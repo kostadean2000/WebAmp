@@ -8,7 +8,7 @@ window.WEBAMP_CONFIG = {
   /* Not used by this version of the site (kept for compatibility). */
   bookingUrl: "",
   /* The address of each page in your GHL site. Change these if your page paths differ. */
-  pages: { home: "/", services: "/services", about: "/about", pricing: "/pricing", contact: "/contact", privacy: "/privacy", terms: "/terms" }
+  pages: { home: "/", services: "/services", about: "/about", pricing: "/pricing", contact: "/contact", book: "/book", privacy: "/privacy", terms: "/terms" }
 };
 </script>
 <script>
@@ -117,7 +117,7 @@ window.WEBAMP_CONFIG = {
 
   /* ── Page addresses: point every internal link at the URLs set in WEBAMP_CONFIG.pages ── */
   try {
-    var PAGE_KEYS = { "/": "home", "/services": "services", "/about": "about", "/pricing": "pricing", "/contact": "contact", "/privacy": "privacy", "/terms": "terms" };
+    var PAGE_KEYS = { "/": "home", "/services": "services", "/about": "about", "/pricing": "pricing", "/contact": "contact", "/privacy": "privacy", "/terms": "terms", "/book": "book" };
     $$('a[href^="/"]').forEach(function (a) {
       var m = a.getAttribute("href").match(/^(\/[^?#]*)(.*)$/);
       if (!m) return;
@@ -298,6 +298,177 @@ window.WEBAMP_CONFIG = {
   $$("footer p").forEach(function (p) {
     if (/^©\s*\d{4}/.test(p.textContent.trim())) p.textContent = p.textContent.replace(/\d{4}/, String(new Date().getFullYear()));
   });
+  }
+})();
+</script>
+
+<!-- ═════ Navigation between your Go High Level page URLs (edit PAGE_URLS below if a page address changes) ═════ -->
+<script>
+(function () {
+  "use strict";
+
+  /* ═════ Settings: your page addresses ═════ */
+  var PAGE_URLS = {
+    home:     "https://api.webamp.biz/preview/6kVIKPK37mA9LJMbpOH1?notrack=true",
+    services: "https://api.webamp.biz/preview/yJRkvheq0AdV3Aq1YmXu?notrack=true",
+    about:    "https://api.webamp.biz/preview/pB05KZJNyY6rPLDsiNg2?notrack=true",
+    pricing:  "https://api.webamp.biz/preview/5rHefnWAa5cH6GfxgtE3?notrack=true",
+    contact:  "https://api.webamp.biz/preview/AaAyHRNyHpBdEu7xDNKt?notrack=true",
+    book:     "",   // ← paste your Calendar page's URL here (until then, Book Appointment opens your booking calendar directly)
+    privacy:  "",
+    terms:    ""
+  };
+  var OPEN_IN_NEW_TAB = false;
+  /* Used for "Book Appointment" until the Calendar page's URL is filled in above. */
+  var BOOKING_CALENDAR = "https://api.webamp.biz/widget/booking/8xPOtQM8CeIh1QbE7KNR";
+
+  /* Menu wording that counts as each page (lower case). */
+  var LABELS = {
+    home: ["home", "home page", "homepage"],
+    services: ["services", "our services", "service"],
+    about: ["about", "about us", "about webamp", "who we are"],
+    pricing: ["pricing", "plans", "plans & pricing", "prices"],
+    contact: ["contact", "contact us", "get in touch"],
+    book: ["book appointment", "book an appointment", "make an appointment", "book", "book a call", "book now", "book a consultation", "schedule", "schedule a call", "calendar"]
+  };
+
+  if (window.__webampNav2) return;     // run once, even if pasted twice
+  window.__webampNav2 = true;
+  window.__webampPageLinks = true;     // stops an older copy of this script from also running
+
+  if (!/^https?:\/\//i.test(PAGE_URLS.book || "")) PAGE_URLS.book = BOOKING_CALENDAR;
+  var isSet = function (key) { return /^https?:\/\//i.test(PAGE_URLS[key] || ""); };
+  var clean = function (t) { return (t || "").replace(/\s+/g, " ").trim().toLowerCase(); };
+
+  function keyFromText(text) {
+    var t = clean(text);
+    for (var key in LABELS) if (LABELS[key].indexOf(t) > -1) return key;
+    return null;
+  }
+
+  /* Page from a same-site address: "/", "/about", "/about-us", "/our-services", "/home-page"… */
+  function keyFromPath(path) {
+    var p = path.replace(/\/+$/, "").toLowerCase();
+    if (p === "" || p === "/home" || p === "/home-page" || p === "/index") return "home";
+    var last = p.split("/").pop();
+    if (/^about/.test(last)) return "about";
+    if (/services?$|^services?/.test(last)) return "services";
+    if (/^pricing|^plans/.test(last)) return "pricing";
+    if (/^contact/.test(last)) return "contact";
+    if (/^privacy/.test(last)) return "privacy";
+    if (/^terms/.test(last)) return "terms";
+    if (/^book|^calendar|^schedule/.test(last)) return "book";
+    return null;
+  }
+
+  function destFor(key, fromUrl) {
+    if (!key || !isSet(key)) return null;
+    var dest = new URL(PAGE_URLS[key]);
+    if (fromUrl) {   // keep things like ?package=growth or #seo
+      fromUrl.searchParams.forEach(function (v, k) { dest.searchParams.set(k, v); });
+      if (fromUrl.hash) dest.hash = fromUrl.hash;
+    }
+    return dest.href;
+  }
+
+  /* Where a link (or menu item) should go, or null to leave it alone. */
+  /* Older copies of the pages still say "Get Started": those buttons become "Book Appointment". */
+  var BOOK_BUTTON = /^(get started|book appointment|book an appointment)$/;
+  function relabel(a) {
+    if (clean(a.textContent) !== "get started") return;
+    var walker = document.createTreeWalker(a, NodeFilter.SHOW_TEXT, null), n;
+    while ((n = walker.nextNode())) if (/Get Started/i.test(n.nodeValue)) n.nodeValue = n.nodeValue.replace(/Get Started/i, "Book Appointment");
+  }
+
+  function destForElement(el) {
+    if (BOOK_BUTTON.test(clean(el.textContent))) return destFor("book", null);
+    if (el.tagName === "A") {
+      var raw = el.getAttribute("data-wa-orig-href");
+      if (raw === null) raw = el.getAttribute("href") || "";
+      if (/^(mailto|tel|sms|javascript):/i.test(raw)) return null;
+      if (raw && raw.charAt(0) !== "#") {
+        try {
+          var u = new URL(raw, location.href);
+          if (u.origin === location.origin && !/^\/preview\//i.test(u.pathname)) {
+            var byPath = keyFromPath(u.pathname);
+            if (byPath) return destFor(byPath, u);
+          }
+        } catch (e) { /* fall through to the text */ }
+      }
+    }
+    return destFor(keyFromText(el.textContent), null);
+  }
+
+  function go(dest) {
+    if (OPEN_IN_NEW_TAB) { window.open(dest, "_blank", "noopener"); return; }
+    try {
+      if (window.top && window.top !== window) { window.top.location.href = dest; return; }   // page shown inside a frame
+    } catch (e) { /* not allowed: navigate this frame */ }
+    window.location.assign(dest);
+  }
+
+  function update(a) {
+    relabel(a);
+    if (a.getAttribute("data-wa-orig-href") === null) a.setAttribute("data-wa-orig-href", a.getAttribute("href") || "");
+    var dest = destForElement(a);
+    if (!dest) return;
+    if (a.getAttribute("href") !== dest) a.setAttribute("href", dest);
+    a.setAttribute("data-wa-dest", dest);
+    if (OPEN_IN_NEW_TAB) { a.setAttribute("target", "_blank"); a.setAttribute("rel", "noopener"); }
+    else if (a.getAttribute("target") === "_blank") a.removeAttribute("target");
+  }
+
+  function scan() {
+    var links = document.querySelectorAll("a");
+    for (var i = 0; i < links.length; i++) {
+      var a = links[i];
+      if (a.getAttribute("href") !== a.getAttribute("data-wa-dest")) {   // new link, or a builder changed it back
+        a.removeAttribute("data-wa-orig-href");
+        update(a);
+      }
+    }
+  }
+
+  /* Menu items that aren't real links (some GHL menus use buttons or list items). */
+  var MENU = "nav, header, [role=navigation], [class*='nav'], [class*='menu'], [class*='header']";
+  function menuItemDest(target) {
+    var el = target.closest ? target.closest("button, [role=link], [role=menuitem], li, span, div") : null;
+    for (var depth = 0; el && depth < 3; depth++, el = el.parentElement) {
+      if (!el.closest(MENU)) return null;
+      if (el.querySelector("a")) return null;          // a real link inside handles it
+      var key = keyFromText(el.textContent);
+      if (key) return destFor(key, null);
+    }
+    return null;
+  }
+
+  function handle(e) {
+    if (e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
+    var t = e.target;
+    if (!t || !t.closest) return;
+    var a = t.closest("a");
+    var dest = null;
+    if (a) { update(a); dest = a.getAttribute("data-wa-dest"); }
+    else dest = menuItemDest(t);
+    if (!dest) return;
+    e.preventDefault();
+    e.stopPropagation();
+    if (e.stopImmediatePropagation) e.stopImmediatePropagation();
+    go(dest);
+  }
+  // Listen on window in the capture phase so this runs before the page builder's own click handling.
+  window.addEventListener("click", handle, true);
+
+  scan();
+  document.addEventListener("DOMContentLoaded", scan);
+  window.addEventListener("load", scan);
+  if ("MutationObserver" in window) {
+    var queued = false;
+    new MutationObserver(function () {
+      if (queued) return;
+      queued = true;
+      setTimeout(function () { queued = false; scan(); }, 50);
+    }).observe(document.documentElement, { childList: true, subtree: true, attributes: true, attributeFilter: ["href"] });
   }
 })();
 </script>

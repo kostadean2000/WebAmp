@@ -35,7 +35,7 @@ export default function PricingPage() {
         </div>
       </section>
       <FAQ items={pricingFaqs} title="Pricing questions" eyebrow="FAQ" />
-      <CTABand title="Ready to Grow Your Local Business?" primary={{ label: "Get Started", href: cta.getStarted }} />
+      <CTABand title="Ready to Grow Your Local Business?" primary={{ label: "Book Appointment", href: cta.getStarted }} />
     </>
   );
 }

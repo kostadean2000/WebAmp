@@ -26,7 +26,7 @@ export function Hero() {
           </p>
           <div className="mt-9 flex flex-col items-center gap-3 sm:flex-row sm:justify-center lg:justify-start">
             <Button href={cta.getStarted} size="lg" className="w-full sm:w-auto">
-              Get Started
+              Book Appointment
             </Button>
             <Button href={cta.services} variant="secondary" size="lg" className="w-full sm:w-auto">
               Explore Services

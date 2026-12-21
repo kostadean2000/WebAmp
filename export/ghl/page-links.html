@@ -14,11 +14,13 @@
     about:    "https://api.webamp.biz/preview/pB05KZJNyY6rPLDsiNg2?notrack=true",
     pricing:  "https://api.webamp.biz/preview/5rHefnWAa5cH6GfxgtE3?notrack=true",
     contact:  "https://api.webamp.biz/preview/AaAyHRNyHpBdEu7xDNKt?notrack=true",
-    book:     "",   // your calendar page's URL (paste it here once the page exists)
+    book:     "",   // ← paste your Calendar page's URL here (until then, Book Appointment opens your booking calendar directly)
     privacy:  "",
     terms:    ""
   };
   var OPEN_IN_NEW_TAB = false;
+  /* Used for "Book Appointment" until the Calendar page's URL is filled in above. */
+  var BOOKING_CALENDAR = "https://api.webamp.biz/widget/booking/8xPOtQM8CeIh1QbE7KNR";
 
   /* Menu wording that counts as each page (lower case). */
   var LABELS = {
@@ -27,13 +29,14 @@
     about: ["about", "about us", "about webamp", "who we are"],
     pricing: ["pricing", "plans", "plans & pricing", "prices"],
     contact: ["contact", "contact us", "get in touch"],
-    book: ["book", "book a call", "book now", "book a consultation", "schedule", "schedule a call", "calendar"]
+    book: ["book appointment", "book an appointment", "make an appointment", "book", "book a call", "book now", "book a consultation", "schedule", "schedule a call", "calendar"]
   };
 
   if (window.__webampNav2) return;     // run once, even if pasted twice
   window.__webampNav2 = true;
   window.__webampPageLinks = true;     // stops an older copy of this script from also running
 
+  if (!/^https?:\/\//i.test(PAGE_URLS.book || "")) PAGE_URLS.book = BOOKING_CALENDAR;
   var isSet = function (key) { return /^https?:\/\//i.test(PAGE_URLS[key] || ""); };
   var clean = function (t) { return (t || "").replace(/\s+/g, " ").trim().toLowerCase(); };
 
@@ -69,7 +72,16 @@
   }
 
   /* Where a link (or menu item) should go, or null to leave it alone. */
+  /* Older copies of the pages still say "Get Started": those buttons become "Book Appointment". */
+  var BOOK_BUTTON = /^(get started|book appointment|book an appointment)$/;
+  function relabel(a) {
+    if (clean(a.textContent) !== "get started") return;
+    var walker = document.createTreeWalker(a, NodeFilter.SHOW_TEXT, null), n;
+    while ((n = walker.nextNode())) if (/Get Started/i.test(n.nodeValue)) n.nodeValue = n.nodeValue.replace(/Get Started/i, "Book Appointment");
+  }
+
   function destForElement(el) {
+    if (BOOK_BUTTON.test(clean(el.textContent))) return destFor("book", null);
     if (el.tagName === "A") {
       var raw = el.getAttribute("data-wa-orig-href");
       if (raw === null) raw = el.getAttribute("href") || "";
@@ -96,6 +108,7 @@
   }
 
   function update(a) {
+    relabel(a);
     if (a.getAttribute("data-wa-orig-href") === null) a.setAttribute("data-wa-orig-href", a.getAttribute("href") || "");
     var dest = destForElement(a);
     if (!dest) return;

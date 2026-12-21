@@ -36,7 +36,7 @@ window.WEBAMP_CONFIG = {
   /* Not used by this version of the site (kept for compatibility). */
   bookingUrl: "",
   /* The address of each page in your GHL site. Change these if your page paths differ. */
-  pages: { home: "/", services: "/services", about: "/about", pricing: "/pricing", contact: "/contact", privacy: "/privacy", terms: "/terms" }
+  pages: { home: "/", services: "/services", about: "/about", pricing: "/pricing", contact: "/contact", book: "/book", privacy: "/privacy", terms: "/terms" }
 };
 </script>`;
 
@@ -201,7 +201,7 @@ ${block.replace(/<!-- ═/g, "\n\n<!-- ═").replace(/(<\/(header|section|footer
   // Raw CSS: Go High Level's page "Custom CSS" setting takes plain CSS without <style> tags.
   fs.writeFileSync(path.join(paste, `${key}-1-custom-css.txt`), css.trim() + "\n");
   fs.writeFileSync(path.join(paste, `${key}-2-page-html.txt`), html.trim() + "\n");
-  const navTail = key === "book" ? "\n<!-- ═════ Navigation between your Go High Level page URLs (edit PAGE_URLS below if a page address changes) ═════ -->\n" + navScript + "\n" : "";
+  const navTail = true ? "\n<!-- ═════ Navigation between your Go High Level page URLs (edit PAGE_URLS below if a page address changes) ═════ -->\n" + navScript + "\n" : "";
   fs.writeFileSync(path.join(paste, `${key}-3-footer-js.txt`), `${configBlock}\n<script>\n${js.trim()}\n</script>\n${navTail}`);
   const codeElement = `<!-- ═════ WebAmp · ${TITLES[key]} page · paste into ONE Go High Level "Custom JS/HTML" element ═════ -->
 ${configBlock}

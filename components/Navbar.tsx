@@ -76,7 +76,7 @@ export function Navbar() {
             </a>
           )}
           <Button href={cta.getStarted} size="sm">
-            Get Started
+            Book Appointment
           </Button>
         </div>
 
@@ -124,7 +124,7 @@ export function Navbar() {
         </nav>
         <div className="mt-3 grid gap-2 border-t border-line pt-4">
           <Button href={cta.getStarted} className="w-full" onClick={() => setOpen(false)}>
-            Get Started
+            Book Appointment
           </Button>
           <Button href={cta.pricing} variant="secondary" className="w-full" onClick={() => setOpen(false)}>
             View Pricing

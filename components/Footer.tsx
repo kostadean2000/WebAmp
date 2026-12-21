@@ -20,7 +20,7 @@ export function Footer() {
               Google Business Profile, SEO, websites and AI automation for local businesses.
             </p>
             <Button href={cta.getStarted} size="sm" className="mt-6">
-              Get Started
+              Book Appointment
             </Button>
           </div>
 

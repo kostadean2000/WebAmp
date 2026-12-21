@@ -6,7 +6,7 @@ import { Reveal } from "@/components/ui/Reveal";
 export function CTABand({
   title = "Ready to Grow Your Local Business?",
   description = "",
-  primary = { label: "Get Started", href: cta.getStarted },
+  primary = { label: "Book Appointment", href: cta.getStarted },
   secondary,
 }: {
   title?: string;
