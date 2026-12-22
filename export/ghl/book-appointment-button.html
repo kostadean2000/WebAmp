@@ -1,0 +1,81 @@
+<!-- ═════ WebAmp · "Book Appointment" button → your calendar page ═════
+     Paste this SAME code on EVERY page:
+       Go High Level → page → Settings → Tracking Code → Footer Code
+     (or once in the site-wide footer code, or in a Custom JS/HTML element at the bottom of the page).
+     Every "Book Appointment" button (and any old "Get Started" button) opens the URL below.
+     It works alongside the other WebAmp code already on your pages. -->
+<script>
+(function () {
+  "use strict";
+
+  /* ═════ Your calendar page ═════ */
+  var BOOK_URL = "https://brand.webamp.biz/preview/6tHDqRXGtfU7Zk2s5pcu?notrack=true";
+  var OPEN_IN_NEW_TAB = false;
+
+  if (window.__webampBookButton) return;   // run once, even if pasted twice
+  window.__webampBookButton = true;
+
+  var WORDS = /^(book appointment|book an appointment|make an appointment|get started)$/;
+  var ZWSP = "\u200B";   // invisible marker: tells older WebAmp navigation code to leave these buttons to this script
+  var clean = function (t) { return (t || "").replace(/\u200B/g, "").replace(/\s+/g, " ").trim().toLowerCase(); };
+
+  function isBookButton(a) {
+    return a.hasAttribute("data-wa-book") || WORDS.test(clean(a.textContent));
+  }
+
+  function prepare(a) {
+    if (!isBookButton(a)) return;
+    if (!a.hasAttribute("data-wa-book")) {
+      a.setAttribute("data-wa-book", "");
+      // "Get Started" → "Book Appointment", and add the invisible marker to the label
+      var walker = document.createTreeWalker(a, NodeFilter.SHOW_TEXT, null), n, last = null;
+      while ((n = walker.nextNode())) {
+        if (/Get Started/i.test(n.nodeValue)) n.nodeValue = n.nodeValue.replace(/Get Started/i, "Book Appointment");
+        if (n.nodeValue.trim()) last = n;
+      }
+      if (last && last.nodeValue.indexOf(ZWSP) < 0) last.nodeValue = last.nodeValue.replace(/\s*$/, ZWSP + "$&");
+    }
+    if (a.getAttribute("href") !== BOOK_URL) a.setAttribute("href", BOOK_URL);
+    a.setAttribute("data-wa-orig-href", BOOK_URL);
+    a.setAttribute("data-wa-dest", BOOK_URL);
+    if (OPEN_IN_NEW_TAB) { a.setAttribute("target", "_blank"); a.setAttribute("rel", "noopener"); }
+    else if (a.getAttribute("target") === "_blank") a.removeAttribute("target");
+  }
+
+  function scan() {
+    var links = document.querySelectorAll("a");
+    for (var i = 0; i < links.length; i++) prepare(links[i]);
+  }
+
+  function go() {
+    if (OPEN_IN_NEW_TAB) { window.open(BOOK_URL, "_blank", "noopener"); return; }
+    try {
+      if (window.top && window.top !== window) { window.top.location.href = BOOK_URL; return; }   // page shown inside a frame
+    } catch (e) { /* not allowed: navigate this frame */ }
+    window.location.assign(BOOK_URL);
+  }
+
+  window.addEventListener("click", function (e) {
+    if (e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
+    var a = e.target && e.target.closest ? e.target.closest("a") : null;
+    if (!a || !isBookButton(a)) return;
+    prepare(a);
+    e.preventDefault();
+    e.stopPropagation();
+    if (e.stopImmediatePropagation) e.stopImmediatePropagation();
+    go();
+  }, true);
+
+  scan();
+  document.addEventListener("DOMContentLoaded", scan);
+  window.addEventListener("load", scan);
+  if ("MutationObserver" in window) {
+    var queued = false;
+    new MutationObserver(function () {
+      if (queued) return;
+      queued = true;
+      setTimeout(function () { queued = false; scan(); }, 50);
+    }).observe(document.documentElement, { childList: true, subtree: true, attributes: true, attributeFilter: ["href"] });
+  }
+})();
+</script>

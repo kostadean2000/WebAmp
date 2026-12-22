@@ -52,6 +52,12 @@ python3 -m http.server --directory export/site-preview 8000
 
 "Get Started" buttons are now **Book Appointment** on every page. Older pages still showing "Get Started" are relabelled and pointed at the calendar by the navigation script.
 
+## Book Appointment button
+
+Your calendar page is `https://brand.webamp.biz/preview/6tHDqRXGtfU7Zk2s5pcu?notrack=true`, and it's already set as `book:` in every code element and in `site-script.html`.
+
+`ghl/book-appointment-button.html` is a small script for pages that already have WebAmp code. Paste the same code into **Settings → Tracking Code → Footer Code** on every page (or once site-wide). Every "Book Appointment" button, and any old "Get Started" button, then opens the calendar page. It works alongside any version of the WebAmp code already on the page. To change the address later, edit `BOOK_URL` at the top.
+
 ## Settings (top of each code element)
 
 ```js
