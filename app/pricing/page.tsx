@@ -19,7 +19,7 @@ export default function PricingPage() {
         eyebrow="Pricing"
         title={
           <>
-            Two plans. <span className="text-gradient">More calls from Google.</span>
+            Two plans. <span className="text-gradient">More Leads with Google.</span>
           </>
         }
         description="Google Business Profile, SEO and AI for local businesses. No setup fee."
@@ -30,7 +30,7 @@ export default function PricingPage() {
           <PricingNote />
         </div>
       </section>
-      <CTABand title="Ready to Get More Calls?" primary={{ label: "Book Appointment", href: cta.getStarted }} secondary={{ label: "Contact Us", href: cta.contact }} />
+      <CTABand title="Ready to Get More Leads?" primary={{ label: "Book Appointment", href: cta.getStarted }} secondary={{ label: "Contact Us", href: cta.contact }} />
     </>
   );
 }
