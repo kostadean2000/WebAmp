@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import { cta } from "@/lib/site";
 import { PageHero } from "@/components/sections/PageHero";
-import { PricingCards, PricingNote, ComparePlans } from "@/components/sections/Pricing";
+import { PricingCards, PricingNote } from "@/components/sections/Pricing";
 import { CTABand } from "@/components/sections/CTABand";
 
 export const metadata: Metadata = {
@@ -30,7 +30,6 @@ export default function PricingPage() {
           <PricingNote />
         </div>
       </section>
-      <ComparePlans />
       <CTABand title="Ready to Get More Calls?" primary={{ label: "Book Appointment", href: cta.getStarted }} secondary={{ label: "Contact Us", href: cta.contact }} />
     </>
   );

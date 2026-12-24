@@ -137,7 +137,7 @@ const pathOf = (u) => { const x = new URL(u); return x.pathname + x.search; };
   // Pricing is one page: two plans and the comparison table (no FAQ).
   const faqCount = 0;
   ok((await p.locator("article[id^=plan-]").count()) === 2, "pricing shows exactly two plans");
-  ok((await p.locator("#compare tbody tr").count()) === 18, "pricing comparison has all 18 rows");
+  ok((await p.locator("#compare").count()) === 0, "pricing has no comparison section");
   await p.goto(B + "/services", { waitUntil: "networkidle" });
   await p.click('nav[aria-label="Jump to a service"] >> text=AI Automation');
   await p.waitForTimeout(900);
