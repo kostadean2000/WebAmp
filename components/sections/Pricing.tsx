@@ -34,7 +34,6 @@ export function PricingCards() {
               <span className="text-5xl font-semibold tracking-tight text-fg tabular-nums">{money(plan.price)}</span>
               <span className="mb-1.5 text-fg-subtle">/month</span>
             </p>
-            <p className="mt-2 text-sm font-medium text-fg">No setup fee</p>
             <p className="mt-4 inline-flex items-center gap-2 self-start rounded-full border border-line bg-tint px-3 py-1.5 text-sm font-medium text-fg">
               <MapPin aria-hidden className="size-4 text-accent" /> {plan.profiles}
             </p>
