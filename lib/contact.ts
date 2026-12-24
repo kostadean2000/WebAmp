@@ -15,7 +15,7 @@ export const serviceOptions = [
 
 export const packageOptions = [
   { value: "", label: "No package selected" },
-  { value: "growth", label: "Growth — $1,200/month" },
+  { value: "essential", label: "Essential — $1,200/month" },
   { value: "premium", label: "Premium — $2,000/month" },
 ] as const;
 

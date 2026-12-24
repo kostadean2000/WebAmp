@@ -95,7 +95,7 @@ const pathOf = (u) => { const x = new URL(u); return x.pathname + x.search; };
     ["/", "Explore Services", "/services"],
     ["/services", "Contact WebAmp", "/contact"],
     ["/about", "Let's Work Together", "/contact"],
-    ["/pricing", "Choose Growth", "/book"],
+    ["/pricing", "Choose Essential", "/book"],
     ["/pricing", "Choose Premium", "/book"],
     ["/pricing", "Contact Us", "/contact"],
   ];
@@ -121,7 +121,7 @@ const pathOf = (u) => { const x = new URL(u); return x.pathname + x.search; };
 
   /* 5. Contact form preselection from links. */
   for (const [query, check] of [
-    ["?package=growth", async () => (await p.inputValue("#package")) === "growth" && (await p.isVisible("text=Selected package"))],
+    ["?package=essential", async () => (await p.inputValue("#package")) === "essential" && (await p.isVisible("text=Selected package"))],
     ["?package=premium", async () => (await p.inputValue("#package")) === "premium"],
     ["?service=seo", async () => (await p.inputValue("#service")) === "seo"],
     ["?service=google-business-profile", async () => (await p.inputValue("#service")) === "google-business-profile"],
@@ -134,11 +134,10 @@ const pathOf = (u) => { const x = new URL(u); return x.pathname + x.search; };
 
   /* 6. Interactive elements. */
   await p.goto(B + "/pricing", { waitUntil: "networkidle" });
-  const faqCount = await p.locator("#faq details").count();
-  for (let i = 0; i < faqCount; i++) await p.locator("#faq summary").nth(i).click();
-  ok(faqCount > 0 && (await p.locator("#faq details[open]").count()) === faqCount, "pricing FAQ accordions open");
-  await p.locator("#faq summary").first().click();
-  ok(!(await p.locator("#faq details").first().evaluate((d) => d.open)), "FAQ accordion closes again");
+  // Pricing is one page: two plans and the comparison table (no FAQ).
+  const faqCount = 0;
+  ok((await p.locator("article[id^=plan-]").count()) === 2, "pricing shows exactly two plans");
+  ok((await p.locator("#compare tbody tr").count()) === 18, "pricing comparison has all 18 rows");
   await p.goto(B + "/services", { waitUntil: "networkidle" });
   await p.click('nav[aria-label="Jump to a service"] >> text=AI Automation');
   await p.waitForTimeout(900);

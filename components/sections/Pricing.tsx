@@ -1,6 +1,6 @@
-import { Check, Minus, Sparkles, MapPin, ShieldCheck, BadgeDollarSign, Ban, DoorOpen, Star, Info } from "lucide-react";
-import { plans, planComparison, bestFit, onboardingSteps, pricingPromises, cta } from "@/lib/site";
-import { Section, SectionHeader } from "@/components/ui/Section";
+import { Check, Minus, Sparkles, MapPin, Info } from "lucide-react";
+import { plans, planComparison, cta } from "@/lib/site";
+import { SectionHeader } from "@/components/ui/Section";
 import { Reveal } from "@/components/ui/Reveal";
 import { Button } from "@/components/ui/Button";
 import { cn } from "@/lib/cn";
@@ -36,7 +36,7 @@ export function PricingCards() {
             </p>
             <p className="mt-2 text-sm font-medium text-fg">No setup fee</p>
             <p className="mt-4 inline-flex items-center gap-2 self-start rounded-full border border-line bg-tint px-3 py-1.5 text-sm font-medium text-fg">
-              <MapPin aria-hidden className="size-4 text-accent" /> {plan.locations}
+              <MapPin aria-hidden className="size-4 text-accent" /> {plan.profiles}
             </p>
             <p className="mt-4 text-fg-muted">{plan.tagline}</p>
 
@@ -62,170 +62,65 @@ export function PricingCards() {
   );
 }
 
-export function PerProfileNote() {
+export function PricingNote() {
   return (
     <Reveal>
       <p className="mx-auto flex max-w-2xl items-start justify-center gap-2.5 text-center text-sm leading-relaxed text-fg-muted">
         <Info aria-hidden className="mt-0.5 size-4 shrink-0 text-accent" />
-        <span>Pick the plan that matches how many locations you have. No payment is taken on this website.</span>
+        <span>Billed monthly. No payment is taken on this website.</span>
       </p>
     </Reveal>
   );
 }
 
 function Cell({ text }: { text: string }) {
-  if (text === "Not included")
+  if (text === "—")
     return (
-      <span className="inline-flex items-center gap-2 text-fg-subtle">
-        <Minus aria-hidden className="size-4 shrink-0" /> Not included
+      <span className="inline-flex items-center text-fg-subtle">
+        <Minus aria-hidden className="size-4" />
+        <span className="sr-only">Not included</span>
       </span>
     );
-  if (text === "Included")
+  if (text === "Yes")
     return (
-      <span className="inline-flex items-center gap-2 text-fg">
-        <Check aria-hidden className="size-4 shrink-0 text-signal" strokeWidth={2.5} /> Included
+      <span className="inline-flex items-center gap-1.5 text-fg">
+        <Check aria-hidden className="size-4 shrink-0 text-signal" strokeWidth={2.5} /> Yes
       </span>
     );
-  return <span className="text-fg">{text}</span>;
+  return <span className="font-medium text-fg">{text}</span>;
 }
 
 export function ComparePlans() {
   return (
-    <Section id="compare" labelledBy="compare-title" className="bg-surface-2">
-      <SectionHeader id="compare-title" eyebrow="Compare" title="Compare the plans." />
-      {/* Table on larger screens */}
-      <Reveal className="card-surface mt-14 hidden overflow-hidden rounded-3xl md:block">
-        <table className="w-full text-left text-sm">
-          <caption className="sr-only">Growth and Premium plan features</caption>
-          <thead>
-            <tr className="border-b border-line">
-              <th scope="col" className="w-[28%] px-6 py-5 font-medium text-fg-subtle">Feature</th>
-              <th scope="col" className="w-[36%] px-6 py-5">
-                <span className="block text-base font-semibold text-fg">Growth</span>
-                <span className="text-fg-muted">$1,200 a month</span>
-              </th>
-              <th scope="col" className="w-[36%] bg-tint px-6 py-5">
-                <span className="block text-base font-semibold text-fg">Premium</span>
-                <span className="text-fg-muted">$2,000 a month</span>
-              </th>
-            </tr>
-          </thead>
-          <tbody>
-            {planComparison.map((row) => (
-              <tr key={row.feature} className="border-b border-line last:border-0">
-                <th scope="row" className="px-6 py-4 align-top font-medium text-fg">{row.feature}</th>
-                <td className="px-6 py-4 align-top"><Cell text={row.growth} /></td>
-                <td className="bg-tint px-6 py-4 align-top"><Cell text={row.premium} /></td>
+    <section id="compare" aria-labelledby="compare-title" className="relative bg-surface-2 py-20 sm:py-24">
+      <div className="mx-auto w-full max-w-5xl px-4 sm:px-8">
+        <SectionHeader id="compare-title" eyebrow="Compare" title="Compare the plans." />
+        <Reveal className="card-surface mt-12 overflow-hidden rounded-3xl">
+          <table className="w-full table-fixed text-left text-sm">
+            <caption className="sr-only">Essential and Premium plan features</caption>
+            <thead>
+              <tr className="border-b border-line">
+                <th scope="col" className="w-[46%] px-4 py-4 font-medium text-fg-subtle sm:w-1/2 sm:px-6 sm:py-5">Features</th>
+                <th scope="col" className="px-3 py-4 text-base font-semibold text-fg sm:px-6 sm:py-5">Essential</th>
+                <th scope="col" className="bg-tint px-3 py-4 text-base font-semibold text-fg sm:px-6 sm:py-5">Premium</th>
               </tr>
-            ))}
-          </tbody>
-        </table>
-      </Reveal>
-      {/* Stacked rows on phones */}
-      <ul className="mt-10 space-y-3 md:hidden">
-        {planComparison.map((row) => (
-          <li key={row.feature} className="card-surface rounded-2xl p-5">
-            <p className="font-semibold text-fg">{row.feature}</p>
-            <dl className="mt-3 grid gap-3 text-sm">
-              <div>
-                <dt className="text-xs font-medium tracking-wide text-fg-subtle uppercase">Growth</dt>
-                <dd className="mt-1"><Cell text={row.growth} /></dd>
-              </div>
-              <div>
-                <dt className="text-xs font-medium tracking-wide text-accent uppercase">Premium</dt>
-                <dd className="mt-1"><Cell text={row.premium} /></dd>
-              </div>
-            </dl>
-          </li>
-        ))}
-      </ul>
-      <Reveal className="mt-10 flex flex-col items-center gap-3 sm:flex-row sm:justify-center">
-        <Button href={cta.getStarted}>Book Appointment</Button>
-        <Button href={cta.contact} variant="secondary">Contact Us</Button>
-      </Reveal>
-    </Section>
-  );
-}
-
-export function BestFit() {
-  return (
-    <Section id="who-its-for" labelledBy="fit-title" className="bg-surface-2">
-      <SectionHeader
-        id="fit-title"
-        eyebrow="Who it's for"
-        title="Built for businesses with 2 to 5 locations."
-        description="Google gives each real location its own listing, so these plans fit businesses with several offices, shops or branches."
-      />
-      <ul className="mt-14 grid gap-4 sm:grid-cols-2">
-        {bestFit.map((b, i) => (
-          <Reveal as="li" key={b.who} delay={i * 60}>
-            <div className="card-surface flex h-full flex-col rounded-3xl p-6">
-              <h3 className="text-lg font-semibold text-fg">{b.who}</h3>
-              <p className="mt-1.5 text-sm text-fg-muted">{b.why}</p>
-              <p className="mt-4 inline-flex self-start rounded-full bg-gradient-to-r from-amp-500 to-volt-500 px-3 py-1 text-xs font-semibold text-white">
-                Best plan: {b.plan}
-              </p>
-            </div>
-          </Reveal>
-        ))}
-      </ul>
-      <Reveal>
-        <p className="mx-auto mt-8 max-w-2xl text-center text-sm leading-relaxed text-fg-muted">
-          One location? Growth still helps you get found and win more reviews and calls. We only list real locations, never virtual offices or mailboxes, which Google doesn&apos;t allow.
-        </p>
-      </Reveal>
-    </Section>
-  );
-}
-
-export function Onboarding() {
-  return (
-    <Section id="getting-started" labelledBy="onboarding-title">
-      <SectionHeader id="onboarding-title" eyebrow="Getting started" title="Your first 30 days." />
-      <ol className="mt-14 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
-        {onboardingSteps.map((s, i) => (
-          <Reveal as="li" key={s.title} delay={i * 60}>
-            <div className="card-surface h-full rounded-3xl p-6">
-              <span className="flex size-11 items-center justify-center rounded-2xl bg-gradient-to-br from-amp-500 to-volt-500 font-mono text-sm font-semibold text-white">
-                0{i + 1}
-              </span>
-              <h3 className="mt-5 text-lg font-semibold text-fg">{s.title}</h3>
-              <p className="mt-1.5 text-sm text-fg-muted">{s.text}</p>
-            </div>
-          </Reveal>
-        ))}
-      </ol>
-    </Section>
-  );
-}
-
-const promiseIcons = [ShieldCheck, BadgeDollarSign, Ban, DoorOpen, Star];
-
-export function Promises() {
-  return (
-    <Section id="our-promises" labelledBy="promises-title" className="bg-surface-2">
-      <SectionHeader
-        id="promises-title"
-        eyebrow="Terms"
-        title="Clear terms. No surprises."
-        description="No setup fee. Plans start with a 90-day term, then continue month to month with 30 days' notice."
-      />
-      <ul className="mt-14 grid gap-4 sm:grid-cols-2 lg:grid-cols-5">
-        {pricingPromises.map((p, i) => {
-          const Icon = promiseIcons[i];
-          return (
-            <Reveal as="li" key={p.title} delay={i * 50}>
-              <div className="card-surface h-full rounded-3xl p-6">
-                <span className="flex size-11 items-center justify-center rounded-2xl bg-gradient-to-br from-amp-500 to-volt-500 text-white">
-                  <Icon aria-hidden className="size-5" />
-                </span>
-                <h3 className="mt-5 font-semibold text-fg">{p.title}</h3>
-                <p className="mt-1.5 text-sm text-fg-muted">{p.text}</p>
-              </div>
-            </Reveal>
-          );
-        })}
-      </ul>
-    </Section>
+            </thead>
+            <tbody>
+              {planComparison.map((row) => (
+                <tr key={row.feature} className="border-b border-line last:border-0">
+                  <th scope="row" className="px-4 py-3.5 align-top font-normal text-fg-muted sm:px-6">{row.feature}</th>
+                  <td className="px-3 py-3.5 align-top sm:px-6"><Cell text={row.essential} /></td>
+                  <td className="bg-tint px-3 py-3.5 align-top sm:px-6"><Cell text={row.premium} /></td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </Reveal>
+        <Reveal className="mt-10 flex flex-col items-center gap-3 sm:flex-row sm:justify-center">
+          <Button href={cta.getStarted}>Book Appointment</Button>
+          <Button href={cta.contact} variant="secondary">Contact Us</Button>
+        </Reveal>
+      </div>
+    </section>
   );
 }

@@ -119,11 +119,11 @@ export const services: Service[] = [
 /* Proposed starting prices — edit them here. */
 
 export interface Plan {
-  id: "growth" | "premium";
+  id: "essential" | "premium";
   name: string;
   tagline: string;
   price: number;
-  locations: string;
+  profiles: string;
   featured?: boolean;
   badge?: string;
   includesLabel?: string;
@@ -133,96 +133,72 @@ export interface Plan {
 
 export const plans: Plan[] = [
   {
-    id: "growth",
-    name: "Growth",
-    tagline: "Get found on Google and turn more searches into calls.",
+    id: "essential",
+    name: "Essential",
+    tagline: "The core work to get found on Google and earn more reviews.",
     price: 1200,
-    locations: "Up to 3 locations",
+    profiles: "3 Google Business Profiles",
     features: [
-      "Your Google listing set up and kept up to date",
-      "Regular posts and photo updates",
-      "Automatic review requests to your customers",
-      "Replies to your reviews",
-      "Website improvements to help you show up in search",
-      "Your business details kept accurate across the web",
-      "Automatic text-back when you miss a call",
-      "A simple monthly results report",
-      "A strategy call every 3 months",
+      "Basic profile optimization",
+      "2 Google posts per profile a month",
+      "Basic keyword research",
+      "Basic local SEO",
+      "Basic website SEO",
+      "Basic competitor analysis",
+      "Review monitoring",
+      "Automated review requests",
+      "Basic CRM integration",
+      "Monthly reporting",
     ],
-    cta: "Choose Growth",
+    cta: "Choose Essential",
   },
   {
     id: "premium",
     name: "Premium",
-    tagline: "Everything in Growth, plus AI that answers and books for you.",
+    tagline: "Advanced SEO plus AI and automation that follow up for you.",
     price: 2000,
-    locations: "Up to 5 locations",
+    profiles: "5 Google Business Profiles",
     featured: true,
     badge: "Most complete",
-    includesLabel: "Everything in Growth, plus",
+    includesLabel: "Everything in Essential, upgraded to",
     features: [
-      "More posts, and a regular look at your competitors",
-      "Faster review replies",
-      "Deeper website improvements for search",
-      "New pages for your services and cities every month",
-      "More places online that list and link to your business",
-      "An AI assistant that answers questions and books appointments",
-      "AI that answers your calls after hours",
-      "A report on where your new leads come from",
-      "A strategy call every month",
+      "Advanced profile optimization",
+      "4 Google posts per profile a month",
+      "Advanced keyword research and local SEO",
+      "Expanded website SEO",
+      "2 location pages optimized a month",
+      "Advanced competitor analysis",
+      "AI review assistance",
+      "AI website chatbot",
+      "Missed-call text-back",
+      "Automated lead follow-up",
+      "Advanced CRM integration and reporting",
+      "Priority support",
     ],
     cta: "Choose Premium",
   },
 ];
 
-/** Side-by-side comparison, in plain language. */
-export const planComparison: { feature: string; growth: string; premium: string }[] = [
-  { feature: "Locations", growth: "Up to 3", premium: "Up to 5" },
-  { feature: "Google listing kept up to date", growth: "Included", premium: "Included, plus a regular competitor check" },
-  { feature: "Posts and photos", growth: "Twice a month per location", premium: "Every week per location" },
-  { feature: "Review requests", growth: "Included", premium: "Included" },
-  { feature: "Review replies", growth: "Within 2 business days", premium: "Within 1 business day" },
-  { feature: "Website improvements for search", growth: "The basics on your main pages", premium: "Deeper improvements across more pages" },
-  { feature: "New website pages", growth: "Not included", premium: "2 new pages a month" },
-  { feature: "Business details across the web", growth: "Kept accurate", premium: "Kept accurate, plus new listings every month" },
-  { feature: "Missed-call text-back", growth: "Included", premium: "Included" },
-  { feature: "AI assistant that books appointments", growth: "Not included", premium: "Included" },
-  { feature: "AI call answering after hours", growth: "Not included", premium: "Included" },
-  { feature: "Monthly results report", growth: "Calls, reviews and rankings", premium: "Same, plus where your leads come from" },
-  { feature: "Strategy call", growth: "Every 3 months", premium: "Every month" },
-];
-
-export const bestFit: { who: string; why: string; plan: string }[] = [
-  { who: "Dental, med spa and physical therapy offices", why: "Each office can have its own Google listing.", plan: "Growth or Premium" },
-  { who: "Law firms and medical practices", why: "Offices, plus eligible practitioners, can each be listed.", plan: "Premium" },
-  { who: "HVAC, plumbing and roofing companies", why: "Each branch can have its own Google listing.", plan: "Growth or Premium" },
-  { who: "Auto repair and tire shops", why: "Each shop can have its own Google listing.", plan: "Growth" },
-];
-
-export const onboardingSteps = [
-  { title: "Sign up", text: "Sign the agreement, pay your first month and fill in one short form." },
-  { title: "Give us access", text: "Add WebAmp as a manager on your Google listings. You stay the owner." },
-  { title: "Measure where you start", text: "We record your calls, reviews and rankings so you can see the progress." },
-  { title: "Fix the basics", text: "Your listings, website basics and business details, done in the first 14 days." },
-  { title: "Turn it on", text: "Review requests and missed-call text-back go live. On Premium, we test the AI assistant before it goes live." },
-  { title: "First report", text: "Your first monthly report arrives on day 30." },
-];
-
-export const pricingPromises = [
-  { title: "You own your listings", text: "Your Google listings always stay yours. We only manage them for you." },
-  { title: "Google's listing is free", text: "Google doesn't charge for it. You pay us for managing it, and it's shown on every invoice." },
-  { title: "No ranking guarantees", text: "No one can promise top spots on Google, and we're not Google. We show you real calls and reviews instead." },
-  { title: "Easy to leave", text: "If you leave, we hand back full control within 7 business days." },
-  { title: "Honest reviews only", text: "We ask every customer for a review. We never buy reviews or offer rewards for them." },
-];
-
-export const pricingFaqs: { q: string; a: string }[] = [
-  { q: "Is there a setup fee?", a: "No. You pay the monthly price and nothing else to get started." },
-  { q: "Is there a contract?", a: "Plans start with a 90-day term, then continue month to month. Cancel any time after that with 30 days' notice." },
-  { q: "How am I billed?", a: "Monthly, in advance, by card or bank transfer. No payment is taken on this website." },
-  { q: "I only have one location. Can I sign up?", a: "Yes. Growth still helps you get found and get more reviews and calls. Google allows one listing per real location, so you'll use one." },
-  { q: "What if I have more locations?", a: "Additional locations can be added to either plan for $350 a month each." },
-  { q: "Do you guarantee rankings?", a: "No. No one can guarantee placement on Google. We focus on the work that brings in calls and show you the results every month." },
+/** Plan comparison, exactly as listed in the pricing plan. "—" = not included, "Yes" = included. */
+export const planComparison: { feature: string; essential: string; premium: string }[] = [
+  { feature: "Monthly price", essential: "$1,200", premium: "$2,000" },
+  { feature: "Google Business Profiles", essential: "3", premium: "5" },
+  { feature: "Profile optimization", essential: "Basic", premium: "Advanced" },
+  { feature: "Google posts/profile", essential: "2/mo", premium: "4/mo" },
+  { feature: "Keyword research", essential: "Basic", premium: "Advanced" },
+  { feature: "Local SEO", essential: "Basic", premium: "Advanced" },
+  { feature: "Website SEO", essential: "Basic", premium: "Expanded" },
+  { feature: "Location page optimization", essential: "—", premium: "2/mo" },
+  { feature: "Competitor analysis", essential: "Basic", premium: "Advanced" },
+  { feature: "Review monitoring", essential: "Yes", premium: "Yes" },
+  { feature: "Automated review requests", essential: "Yes", premium: "Yes" },
+  { feature: "AI review assistance", essential: "—", premium: "Yes" },
+  { feature: "AI website chatbot", essential: "—", premium: "Yes" },
+  { feature: "Missed-call text-back", essential: "—", premium: "Yes" },
+  { feature: "Automated lead follow-up", essential: "—", premium: "Yes" },
+  { feature: "CRM integration", essential: "Basic", premium: "Advanced" },
+  { feature: "Monthly reporting", essential: "Yes", premium: "Advanced" },
+  { feature: "Priority support", essential: "—", premium: "Yes" },
 ];
 
 /* ────────────────────────────── Shared lists ────────────────────────────── */
