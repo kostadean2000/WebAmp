@@ -95,8 +95,8 @@ const pathOf = (u) => { const x = new URL(u); return x.pathname + x.search; };
     ["/", "Explore Services", "/services"],
     ["/services", "Contact WebAmp", "/contact"],
     ["/about", "Let's Work Together", "/contact"],
-    ["/pricing", "Choose Growth", "/contact?package=growth"],
-    ["/pricing", "Choose Dominate", "/contact?package=dominate"],
+    ["/pricing", "Choose Growth", "/book"],
+    ["/pricing", "Choose Premium", "/book"],
     ["/pricing", "Contact Us", "/contact"],
   ];
   for (const [page, text, expect] of expectations) {
@@ -122,7 +122,7 @@ const pathOf = (u) => { const x = new URL(u); return x.pathname + x.search; };
   /* 5. Contact form preselection from links. */
   for (const [query, check] of [
     ["?package=growth", async () => (await p.inputValue("#package")) === "growth" && (await p.isVisible("text=Selected package"))],
-    ["?package=dominate", async () => (await p.inputValue("#package")) === "dominate"],
+    ["?package=premium", async () => (await p.inputValue("#package")) === "premium"],
     ["?service=seo", async () => (await p.inputValue("#service")) === "seo"],
     ["?service=google-business-profile", async () => (await p.inputValue("#service")) === "google-business-profile"],
   ]) {

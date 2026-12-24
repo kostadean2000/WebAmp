@@ -15,9 +15,8 @@ export const serviceOptions = [
 
 export const packageOptions = [
   { value: "", label: "No package selected" },
-  { value: "starter", label: "Starter — $297/month" },
-  { value: "growth", label: "Growth — $497/month" },
-  { value: "dominate", label: "Dominate — $997/month" },
+  { value: "growth", label: "Growth — $1,200/month" },
+  { value: "premium", label: "Premium — $2,000/month" },
 ] as const;
 
 export interface ContactPayload {

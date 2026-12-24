@@ -119,82 +119,125 @@ export const services: Service[] = [
 /* Proposed starting prices — edit them here. */
 
 export interface Plan {
-  id: "starter" | "growth" | "dominate";
+  id: "growth" | "premium";
   name: string;
   tagline: string;
   price: number;
-  /** One-time setup fee in USD. null = not decided yet (shown as a placeholder). 0 = no setup fee. */
-  setupFee: number | null;
+  /** One-time setup fee in USD. */
+  setupFee: number;
+  profiles: string;
   featured?: boolean;
+  badge?: string;
   includesLabel?: string;
   features: string[];
   cta: string;
 }
 
+/* Both plans work out to $400 per Google Business Profile. */
 export const plans: Plan[] = [
-  {
-    id: "starter",
-    name: "Starter",
-    tagline: "Establish your online presence.",
-    price: 297,
-    setupFee: null,
-    features: [
-      "Google Business Profile setup",
-      "Business information optimization",
-      "Category selection",
-      "Description optimization",
-      "Initial profile improvements",
-      "Basic profile maintenance",
-    ],
-    cta: "Book Appointment",
-  },
   {
     id: "growth",
     name: "Growth",
-    tagline: "Improve your local visibility.",
-    price: 497,
-    setupFee: null,
-    featured: true,
-    includesLabel: "Everything in Starter, plus",
+    tagline: "More calls from Search and Maps for every location.",
+    price: 1200,
+    setupFee: 750,
+    profiles: "Up to 3 Google Business Profiles",
     features: [
-      "Ongoing profile optimization",
-      "Google Maps visibility improvements",
-      "Service and product optimization",
-      "Photo and content updates",
-      "Local SEO support",
-      "Monthly performance reporting",
+      "Profile setup and upkeep",
+      "2 posts per profile a month",
+      "Automated review requests by text and email",
+      "Review replies within 2 business days",
+      "Basic SEO on up to 5 website pages",
+      "Core directory listings set up and corrected",
+      "Missed-call text-back",
+      "Monthly report: calls, reviews, rankings",
+      "Quarterly 30-minute strategy call",
     ],
     cta: "Choose Growth",
   },
   {
-    id: "dominate",
-    name: "Dominate",
-    tagline: "A complete digital growth system.",
-    price: 997,
-    setupFee: null,
+    id: "premium",
+    name: "Premium",
+    tagline: "Deeper SEO and AI that answers and books for you.",
+    price: 2000,
+    setupFee: 1250,
+    profiles: "Up to 5 Google Business Profiles",
+    featured: true,
+    badge: "Advanced SEO + AI",
     includesLabel: "Everything in Growth, plus",
     features: [
-      "Advanced local SEO",
-      "Website design or optimization",
-      "AI automation",
-      "Lead capture and follow-up",
-      "Reputation management workflows",
-      "Advanced reporting",
-      "Priority support",
+      "4 posts per profile a month",
+      "Quarterly competitor review",
+      "AI-drafted review replies, approved by a person, within 1 business day",
+      "Advanced SEO on up to 10 pages",
+      "2 new service or city pages a month",
+      "5 new listings or local links a month",
+      "AI chat and text assistant that books appointments",
+      "After-hours AI call answering, up to 200 minutes a month",
+      "Leads by source and an AI visibility check",
+      "Monthly 30-minute strategy call",
     ],
-    cta: "Choose Dominate",
+    cta: "Choose Premium",
   },
 ];
 
-export const usageNote =
-  "AI automation usage (calls, texts, AI messages) is billed separately based on actual usage. We'll estimate it with you before you start.";
+/** Full side-by-side comparison. */
+export const planComparison: { feature: string; growth: string; premium: string }[] = [
+  { feature: "Google Business Profiles", growth: "Up to 3", premium: "Up to 5" },
+  { feature: "Profile setup and upkeep", growth: "Categories, services, photos, hours", premium: "Same, plus quarterly competitor review" },
+  { feature: "Posts per profile", growth: "2 a month", premium: "4 a month" },
+  { feature: "Review requests", growth: "Automated text and email", premium: "Same" },
+  { feature: "Review replies", growth: "Drafted from templates, 2 business days", premium: "AI-drafted and approved by a person, 1 business day" },
+  { feature: "SEO", growth: "Basic: titles, descriptions and contact details on up to 5 existing pages", premium: "Advanced: Growth work on up to 10 pages, technical fixes, schema, internal links" },
+  { feature: "New content", growth: "Not included", premium: "2 service or city pages a month" },
+  { feature: "Directory listings", growth: "Core listings set up and corrected", premium: "Same, plus 5 new listings or local links a month" },
+  { feature: "Missed-call text-back", growth: "Included", premium: "Included" },
+  { feature: "AI chat and text assistant", growth: "Not included", premium: "Answers common questions and books appointments" },
+  { feature: "AI call answering", growth: "Not included", premium: "After hours, up to 200 minutes a month" },
+  { feature: "Reporting", growth: "Monthly: calls, reviews, rankings", premium: "Same, plus leads by source and AI visibility check" },
+  { feature: "Strategy call", growth: "Quarterly, 30 minutes", premium: "Monthly, 30 minutes" },
+];
+
+export const addOns: { item: string; price: string; note?: string }[] = [
+  { item: "Growth setup", price: "$750", note: "One time" },
+  { item: "Premium setup", price: "$1,250", note: "One time" },
+  { item: "Extra profile", price: "$350", note: "Per month, on either plan" },
+  { item: "Extra service or city page", price: "$200", note: "Each" },
+  { item: "Suspended profile appeal", price: "$500", note: "Each, no guaranteed result" },
+  { item: "Website build or paid ads", price: "Quoted", note: "Separately" },
+];
+
+export const bestFit: { who: string; why: string; plan: string }[] = [
+  { who: "Dental, med spa and physical therapy groups", why: "Each staffed office can have its own profile.", plan: "Growth or Premium" },
+  { who: "Law firms and medical practices", why: "Offices, plus eligible public-facing practitioners.", plan: "Premium" },
+  { who: "HVAC, plumbing and roofing companies", why: "Each branch with its own staff and service area.", plan: "Growth or Premium" },
+  { who: "Auto repair and tire shops", why: "Each shop can have its own profile.", plan: "Growth" },
+];
+
+export const onboardingSteps = [
+  { title: "Sign and start", text: "Sign the agreement, pay setup and the first month, and fill in one intake form." },
+  { title: "Give us access", text: "Add WebAmp as a manager on each profile. You stay the owner." },
+  { title: "Record your starting point", text: "We log your calls, reviews and rankings so progress can be proven." },
+  { title: "Fix the basics", text: "Profiles, website basics and core listings, done in the first 14 days." },
+  { title: "Go live", text: "Review requests and missed-call text-back turn on. Premium's AI assistant is tested on 20 sample questions first." },
+  { title: "First report", text: "Your first monthly report arrives on day 30." },
+];
+
+export const pricingPromises = [
+  { title: "You own your profiles", text: "You always keep ownership of every profile. We only ever work as a manager." },
+  { title: "Google Business Profile is free", text: "Google doesn't charge for it. Our fee is for managing it, and it's shown on every invoice." },
+  { title: "No ranking guarantees", text: "No one can promise top placement, and we're not Google. We report real calls and reviews instead." },
+  { title: "Easy to leave", text: "Ask to leave and we return full control and remove our access within 7 business days." },
+  { title: "Honest reviews only", text: "Review requests go to every customer. We never buy reviews or offer rewards for them." },
+];
 
 export const pricingFaqs: { q: string; a: string }[] = [
-  { q: "Is there a setup fee?", a: "[Setup fee placeholder — state the amount for each plan, or that there is none.]" },
-  { q: "Are there other costs?", a: usageNote },
-  { q: "Is there a contract?", a: "[Policy placeholder — term length, notice period and cancellation.]" },
-  { q: "Can I change plans?", a: "Yes. You can move up or down as your needs change." },
-  { q: "Do you guarantee rankings?", a: "No one can guarantee Google rankings. We focus on the work that improves visibility and report on progress." },
+  { q: "Is there a setup fee?", a: "Yes, one time: $750 for Growth and $1,250 for Premium." },
+  { q: "Is there a contract?", a: "Plans start with a 90-day term, then continue month to month with 30 days' notice." },
+  { q: "How am I billed?", a: "Monthly, in advance, by card or bank transfer. No payment is taken on this website." },
+  { q: "I only have one location. Can I sign up?", a: "Yes. Growth still gives you the SEO, review and lead features, but Google allows one profile per real location, so you'll use one profile." },
+  { q: "Can I add more profiles?", a: "Yes, $350 a month for each extra profile on either plan, for real locations only. If you need 5 profiles, Premium costs about the same as Growth plus two extras and includes much more." },
+  { q: "Do you guarantee rankings?", a: "No. No one can guarantee placement on Google. We focus on the work that earns calls and show you the results every month." },
 ];
 
 /* ────────────────────────────── Shared lists ────────────────────────────── */
