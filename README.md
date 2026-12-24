@@ -22,7 +22,7 @@ Five main pages, each its own route, plus two legal pages linked from the footer
 | `/` Home | Hero with a local-search illustration, four services (Google Business Profile featured), Why WebAmp, How it works, call to action |
 | `/services` | Google Business Profile (featured), SEO, Website Design and AI Automation, each with a Get Started button that preselects the service |
 | `/about` | Intro, mission, three-step approach, Why WebAmp, call to action |
-| `/pricing` | Growth $1,200 (up to 3 profiles) and Premium $2,000 (up to 5); comparison table, setup fees and add-ons, best-fit businesses, first 30 days, terms, FAQ |
+| `/pricing` | Growth $1,200 (up to 3 locations) and Premium $2,000 (up to 5), no setup fee; plain-language comparison, best-fit businesses, first 30 days, terms, FAQ |
 | `/contact` | Inquiry form and contact details |
 | `/privacy`, `/terms` | Templates that need legal review |
 

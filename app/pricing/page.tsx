@@ -1,14 +1,14 @@
 import type { Metadata } from "next";
 import { pricingFaqs, cta } from "@/lib/site";
 import { PageHero } from "@/components/sections/PageHero";
-import { PricingCards, PerProfileNote, ComparePlans, AddOns, BestFit, Onboarding, Promises } from "@/components/sections/Pricing";
+import { PricingCards, PerProfileNote, ComparePlans, BestFit, Onboarding, Promises } from "@/components/sections/Pricing";
 import { FAQ } from "@/components/sections/FAQ";
 import { CTABand } from "@/components/sections/CTABand";
 
 export const metadata: Metadata = {
   title: "Pricing — Google Business Profile Plans for Multi-Location Businesses",
   description:
-    "Growth $1,200/month for up to 3 Google Business Profiles. Premium $2,000/month for up to 5, with advanced SEO and AI. Built for local businesses with 2 to 5 locations.",
+    "Growth $1,200/month for up to 3 locations. Premium $2,000/month for up to 5, with AI that answers and books for you. No setup fee.",
   alternates: { canonical: "/pricing" },
   openGraph: { url: "/pricing", title: "WebAmp Pricing" },
 };
@@ -23,7 +23,7 @@ export default function PricingPage() {
             Two plans. <span className="text-gradient">More calls to every location.</span>
           </>
         }
-        description="Google Business Profile management for local businesses with several locations."
+        description="We help local businesses get found on Google and get more calls, for every location."
       />
       <section aria-label="Plans" className="mx-auto max-w-7xl px-5 pt-6 pb-16 sm:px-8">
         <PricingCards />
@@ -32,7 +32,6 @@ export default function PricingPage() {
         </div>
       </section>
       <ComparePlans />
-      <AddOns />
       <BestFit />
       <Onboarding />
       <Promises />

@@ -1,5 +1,5 @@
 import { Check, Minus, Sparkles, MapPin, ShieldCheck, BadgeDollarSign, Ban, DoorOpen, Star, Info } from "lucide-react";
-import { plans, planComparison, addOns, bestFit, onboardingSteps, pricingPromises, cta } from "@/lib/site";
+import { plans, planComparison, bestFit, onboardingSteps, pricingPromises, cta } from "@/lib/site";
 import { Section, SectionHeader } from "@/components/ui/Section";
 import { Reveal } from "@/components/ui/Reveal";
 import { Button } from "@/components/ui/Button";
@@ -34,9 +34,9 @@ export function PricingCards() {
               <span className="text-5xl font-semibold tracking-tight text-fg tabular-nums">{money(plan.price)}</span>
               <span className="mb-1.5 text-fg-subtle">/month</span>
             </p>
-            <p className="mt-2 text-sm font-medium text-fg">+ {money(plan.setupFee)} one-time setup</p>
+            <p className="mt-2 text-sm font-medium text-fg">No setup fee</p>
             <p className="mt-4 inline-flex items-center gap-2 self-start rounded-full border border-line bg-tint px-3 py-1.5 text-sm font-medium text-fg">
-              <MapPin aria-hidden className="size-4 text-accent" /> {plan.profiles}
+              <MapPin aria-hidden className="size-4 text-accent" /> {plan.locations}
             </p>
             <p className="mt-4 text-fg-muted">{plan.tagline}</p>
 
@@ -67,7 +67,7 @@ export function PerProfileNote() {
     <Reveal>
       <p className="mx-auto flex max-w-2xl items-start justify-center gap-2.5 text-center text-sm leading-relaxed text-fg-muted">
         <Info aria-hidden className="mt-0.5 size-4 shrink-0 text-accent" />
-        <span>Both plans work out to $400 per profile. Premium adds deeper SEO and AI, not a volume discount. No payment is taken on this website.</span>
+        <span>Pick the plan that matches how many locations you have. No payment is taken on this website.</span>
       </p>
     </Reveal>
   );
@@ -92,7 +92,7 @@ function Cell({ text }: { text: string }) {
 export function ComparePlans() {
   return (
     <Section id="compare" labelledBy="compare-title" className="bg-surface-2">
-      <SectionHeader id="compare-title" eyebrow="Compare" title="Every feature, side by side." />
+      <SectionHeader id="compare-title" eyebrow="Compare" title="Compare the plans." />
       {/* Table on larger screens */}
       <Reveal className="card-surface mt-14 hidden overflow-hidden rounded-3xl md:block">
         <table className="w-full text-left text-sm">
@@ -147,32 +147,6 @@ export function ComparePlans() {
   );
 }
 
-export function AddOns() {
-  return (
-    <Section id="add-ons" labelledBy="add-ons-title">
-      <SectionHeader id="add-ons-title" eyebrow="Fees and add-ons" title="Setup fees and extras." />
-      <ul className="mt-14 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
-        {addOns.map((a, i) => (
-          <Reveal as="li" key={a.item} delay={i * 50}>
-            <div className="card-surface flex h-full items-start justify-between gap-4 rounded-3xl p-6">
-              <div>
-                <h3 className="font-semibold text-fg">{a.item}</h3>
-                {a.note && <p className="mt-1 text-sm text-fg-muted">{a.note}</p>}
-              </div>
-              <p className="shrink-0 text-2xl font-semibold tracking-tight text-fg tabular-nums">{a.price}</p>
-            </div>
-          </Reveal>
-        ))}
-      </ul>
-      <Reveal>
-        <p className="mx-auto mt-8 max-w-2xl text-center text-sm leading-relaxed text-fg-muted">
-          Need 5 profiles? Growth with two extra profiles is $1,900 a month. Premium covers 5 for $2,000 and adds advanced SEO and AI.
-        </p>
-      </Reveal>
-    </Section>
-  );
-}
-
 export function BestFit() {
   return (
     <Section id="who-its-for" labelledBy="fit-title" className="bg-surface-2">
@@ -180,7 +154,7 @@ export function BestFit() {
         id="fit-title"
         eyebrow="Who it's for"
         title="Built for businesses with 2 to 5 locations."
-        description="Google allows one profile per real location, so these plans fit businesses with several offices, shops or branches."
+        description="Google gives each real location its own listing, so these plans fit businesses with several offices, shops or branches."
       />
       <ul className="mt-14 grid gap-4 sm:grid-cols-2">
         {bestFit.map((b, i) => (
@@ -197,7 +171,7 @@ export function BestFit() {
       </ul>
       <Reveal>
         <p className="mx-auto mt-8 max-w-2xl text-center text-sm leading-relaxed text-fg-muted">
-          One location? Growth still gives you the SEO, review and lead features, using one profile. We never create profiles at virtual offices, mailboxes or made-up addresses: they aren&apos;t allowed and can get a business suspended.
+          One location? Growth still helps you get found and win more reviews and calls. We only list real locations, never virtual offices or mailboxes, which Google doesn&apos;t allow.
         </p>
       </Reveal>
     </Section>
@@ -234,7 +208,7 @@ export function Promises() {
         id="promises-title"
         eyebrow="Terms"
         title="Clear terms. No surprises."
-        description="Plans start with a 90-day term, then continue month to month with 30 days' notice. Billed monthly in advance by card or bank transfer."
+        description="No setup fee. Plans start with a 90-day term, then continue month to month with 30 days' notice."
       />
       <ul className="mt-14 grid gap-4 sm:grid-cols-2 lg:grid-cols-5">
         {pricingPromises.map((p, i) => {
